@@ -15,7 +15,7 @@ const bare = (message: string) => printed(message).map(line => line.map(({ text 
 /** What the last command prints when all are typed in a directory with only the sources. */
 async function session(lines: string[]): Promise<string> {
   return within(async dir => {
-    for (const part of ['compiler', 'library']) await symlink(join(checkout, part), join(dir, part))
+    for (const part of ['compiler', 'library', 'packages']) await symlink(join(checkout, part), join(dir, part))
     let last = ''
     for (const line of lines) {
       const [command = '', ...rest] = line.split(' ')

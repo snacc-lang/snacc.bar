@@ -33,7 +33,7 @@ export function crawl(checkout: string): Map<string, Guide> {
     found.set(file, guide)
     for (const to of guide.leads) {
       if (!existsSync(join(checkout, to))) wrong.push(`${file} links to ${to}, which is not there`)
-      else if (!asked.includes(to)) asked.push(to)
+      else if (isPage(to) && !asked.includes(to)) asked.push(to)
     }
   }
   for (const guide of found.values()) {
@@ -85,6 +85,12 @@ export function target(from: string, url: string): { file: string; part: string 
   const file = normalize(join(dirname(from), path))
   return { file: path.endsWith('/') ? join(file, 'README.md') : file, part }
 }
+
+/** Where the texts of the codes are, which one page of the manual has all of. */
+export const TEXTS = 'compiler/check/codes/'
+
+/** Whether a file is a page of the manual. Another one, such as an example, is only linked. */
+export const isPage = (file: string) => file.endsWith('.md') && !file.startsWith(TEXTS)
 
 /** A heading that is nothing but code is named by that code, such as `change.name.immutable`. */
 export function own(heading: Heading): string | undefined {

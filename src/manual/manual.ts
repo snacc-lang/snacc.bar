@@ -1,7 +1,8 @@
 import type { Heading, RootContent } from 'mdast'
 import { checkout } from '../site/checkout'
+import { words } from '../site/words'
 import { all, CODES, TITLE, type Code } from './codes'
-import { addresses, crawl, links, plain, span, target, type Guide } from './guides'
+import { addresses, crawl, isPage, links, plain, span, target, TEXTS, type Guide } from './guides'
 import { library, slug, type Module } from './library'
 
 /** A place in the contents: a page, or a heading of one with pages below it. `to` is its address, and `about` what the page above says of it. */
@@ -47,9 +48,18 @@ export class Manual {
   /** The address on the site of what a guide links to. */
   address(from: string, url: string): string | undefined {
     const to = target(from, url)
+    if (to?.file.startsWith(TEXTS)) return this.area(to.file.slice(TEXTS.length).replace(/\.md$/, ''))
+    if (to && !isPage(to.file)) return `${words.source}/blob/main/${to.file}`
     const guide = to && this.guides.get(to.file)
     if (!to || !guide) return undefined
     return `/${this.place(guide)}/${to.part ? `#${guide.names.get(to.part) ?? to.part}` : ''}`
+  }
+
+  /** Where the page of codes has those of a file, such as `checks/cost` or `type/values`. */
+  private area(file: string): string {
+    const areas = new Set(this.codes.map(({ code }) => code.split('.')[0]))
+    const [area] = file.split('/').toReversed().filter(part => areas.has(part))
+    return `/${CODES}/${area ? `#${area}` : ''}`
   }
 
   /** The Markdown of a guide behind its title, with the addresses of the site. `instead` has what stands in the place of a block. */
