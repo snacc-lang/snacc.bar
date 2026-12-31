@@ -2,7 +2,7 @@ import { z } from 'astro/zod'
 import { checkout, compiler, run } from '../site/checkout'
 
 /** Where the source of the library is in the checkout. */
-export const HOME = 'compiler'
+export const HOME = 'library'
 
 const Entry = z.object({
   module: z.string(),

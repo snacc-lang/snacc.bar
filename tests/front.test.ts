@@ -12,10 +12,10 @@ const page = read('index.html')
 const [acorns, animals] = [await source('acorns'), await source('animals')]
 const bare = (message: string) => printed(message).map(line => line.map(({ text }) => text).join('')).join('\n')
 
-/** What the last command prints when all are typed in a directory with only the source of the compiler. */
+/** What the last command prints when all are typed in a directory with only the sources. */
 async function session(lines: string[]): Promise<string> {
   return within(async dir => {
-    await symlink(join(checkout, 'compiler'), join(dir, 'compiler'))
+    for (const part of ['compiler', 'library']) await symlink(join(checkout, part), join(dir, part))
     let last = ''
     for (const line of lines) {
       const [command = '', ...rest] = line.split(' ')
