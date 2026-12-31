@@ -1,5 +1,6 @@
 import type { Loader } from 'astro/loaders'
 import { words } from '../site/words'
+import { CODES, explained, TITLE } from './codes'
 import { entrance } from './entrance'
 import { HOME, slug } from './library'
 import { Manual } from './manual'
@@ -8,7 +9,7 @@ import { reference, sentence } from './reference'
 /** Letters of a description, of which most searches show fewer. */
 const LONGEST = 200
 
-type Page = { id: string; data: { title: string; description: string; module?: true; lead?: string; editUrl: string | false; tableOfContents?: false }; body: string }
+type Page = { id: string; data: { title: string; description: string; module?: true; lead?: string; editUrl: string | false; tableOfContents?: false | { minHeadingLevel: number; maxHeadingLevel: number } }; body: string }
 
 /** The docs and the library of a checkout of snacc as pages of the manual. */
 export function manualLoader(): Loader {
@@ -50,6 +51,7 @@ export function pages(manual: Manual): Page[] {
       const about = sentence(module.about)
       return { id: slug(module.name), data: { title: module.name, description: short(about), module: true, ...(guide ? {} : { lead: about }), editUrl: source(guide?.file ?? `${HOME}/${module.file}`) }, body: reference(manual, module) }
     }),
+    { id: CODES, data: { title: TITLE, description: 'Every code of an error, a panic or a check of snacc, what it means, and a program that gets it.', editUrl: false, tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 } }, body: explained(manual.codes) },
     ...directories(modules.map(({ name }) => name)).map((name): Page => ({
       id: slug(name),
       data: { title: name, description: `All modules of ${name}, each with what it is for.`, editUrl: false },

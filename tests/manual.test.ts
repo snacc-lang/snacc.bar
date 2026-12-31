@@ -20,6 +20,12 @@ test('a module has all its names, each once', () => {
   }
 })
 
+test('every code of the compiler is explained, each once', () => {
+  const ids = read('manual/errors/index.html').elements.flatMap(one => one.attrs.filter(({ name }) => name === 'id').map(({ value }) => value))
+  expect(manual.codes.length).toBeGreaterThan(200)
+  expect(manual.codes.filter(({ code }) => ids.filter(id => id === code).length !== 1)).toEqual([])
+})
+
 test('code has its colours', () => {
   const page = read('manual/tour/index.html')
   expect(page.all('div.ec-line').length).toBeGreaterThan(50)

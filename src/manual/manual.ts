@@ -1,10 +1,14 @@
 import type { Heading, RootContent } from 'mdast'
 import { checkout } from '../site/checkout'
+import { all, CODES, TITLE, type Code } from './codes'
 import { addresses, crawl, links, plain, span, target, type Guide } from './guides'
 import { library, slug, type Module } from './library'
 
 /** A place in the contents: a page, or a heading of one with pages below it. `to` is its address, and `about` what the page above says of it. */
 export type Part = { title: string; to: string; file?: string; about?: string | undefined; parts: Part[] }
+
+/** The guides to the tools, below which the codes stand. */
+const TOOLS = 'docs/tools/README.md'
 
 /** The docs and the library of a checkout as one: what there is, where it is on the site, and in which order. */
 export class Manual {
@@ -14,6 +18,7 @@ export class Manual {
   private constructor(
     readonly guides: Map<string, Guide>,
     readonly modules: Map<string, Module>,
+    readonly codes: Code[],
   ) {
     for (const guide of guides.values()) {
       const module = this.about(guide)
@@ -24,7 +29,7 @@ export class Manual {
   }
 
   static async read() {
-    return new Manual(crawl(checkout), await library())
+    return new Manual(crawl(checkout), ...(await Promise.all([library(), all()])))
   }
 
   /** The module that a guide is about, which its title says. Both are one page. */
@@ -73,6 +78,7 @@ export class Manual {
   /** The address of what code within a text names: a module, or a name with its module in front, such as `maps.Map`. */
   named(code: string): string | undefined {
     if (this.modules.has(code)) return `/${slug(code)}/`
+    if (this.codes.some(one => one.code === code)) return `/${CODES}/#${code}`
     const dot = code.lastIndexOf('.')
     const [front, name] = [code.slice(0, dot), code.slice(dot + 1)]
     for (const module of dot > 0 ? this.modules.values() : []) {
@@ -110,7 +116,9 @@ export class Manual {
         ;(heading?.parts ?? parts).push({ ...this.part(below, guide), about })
       }
     }
-    return { title: guide.title, to: `/${this.place(guide)}/`, file: guide.file, parts: parts.filter(part => part.file || part.parts.length > 0) }
+    const there = parts.filter(part => part.file || part.parts.length > 0)
+    if (guide.file === TOOLS) there.push({ title: TITLE, to: `/${CODES}/`, parts: [] })
+    return { title: guide.title, to: `/${this.place(guide)}/`, file: guide.file, parts: there }
   }
 }
 
