@@ -11,6 +11,7 @@ from head import MADE, WORDS
 
 HERE = Path(__file__).parent
 PAGES = HERE / 'pages'
+FOOTER = HERE / 'footer.html'  # of every page of ours
 LINK = re.compile(r'((?:href="|src="|srcset="|url\("))\.\./\.\./made/([^"#]+)"')
 FONT = re.compile(r'url\("([^"]+)"\)')
 # These get a name that changes with what is in them, so that a browser may keep them for good.
@@ -56,7 +57,8 @@ class Site:
         """All that is text."""
         ours = head.ours()
         for file in sorted(PAGES.iterdir()):
-            text = LINK.sub(lambda found: f'{found[1]}{self.place(found[2])}"', file.read_text())
+            text = file.read_text().replace('<footer></footer>\n', FOOTER.read_text())
+            text = LINK.sub(lambda found: f'{found[1]}{self.place(found[2])}"', text)
             if file.suffix == '.html': self.put(ours[file.stem], paint.page(text, messages, self.snacc))
             else: self.write(file.name, text)
         self.manual()

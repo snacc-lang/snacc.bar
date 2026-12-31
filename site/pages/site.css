@@ -16,12 +16,20 @@ h2 { font-size: 1.75rem; }
 h1 + p { margin-top: 1.3rem; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
 ::selection { background: var(--glow); color: var(--ink); }
 
-nav { display: flex; align-items: baseline; gap: 1.9rem; padding-block: 1.7rem; }
+body > nav { display: flex; align-items: baseline; gap: 1.9rem; padding-block: 1.7rem; }
 nav a { white-space: nowrap; color: inherit; text-decoration-color: transparent; }
 nav a:hover, nav a[aria-current]:not(.word) { text-decoration-color: currentColor; }
 .word { margin-right: auto; font-size: 1.7rem; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
-footer { margin-top: 5rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--hair); font-size: 0.94rem; line-height: 1.55; }
-footer p { max-width: 48rem; }
+/* The chipmunk sits on the line, and the links stand in the columns of a book below it. */
+footer { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 1.75rem 4.5rem; margin-top: 4rem; padding-bottom: 4rem; font-size: 1rem; line-height: 1.5; }
+footer picture { grid-column: 1 / -1; padding-right: 1rem; border-bottom: 1px solid var(--hair); }
+footer img { width: 9rem; margin-left: auto; }
+footer .name { font-size: 1.7rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+footer .name + p { margin-top: 0.75rem; }
+footer .name a { color: inherit; text-decoration: none; }
+footer nav { display: grid; align-content: start; }
+footer nav h2 { margin-bottom: 0.4rem; font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+footer nav a { padding-block: 0.25rem; }
 
 /* The front page. The word stands in the forest, and the chipmunks stand before the word. */
 .front { width: 100%; overflow-x: clip; }
@@ -150,7 +158,7 @@ details pre { --side: 0.8rem; padding-block: 0.7rem; }
 .terminal { --side: clamp(1rem, 3cqi, 2.5rem); overflow: hidden; padding: var(--side); outline: 1px solid var(--hair); background: var(--ink); color: var(--paper); font: min(1.5rem, (100cqi - 2*var(--side)) / 49) / 1.15 monospace; }
 
 @media (max-width: 68rem) {
-    nav { flex-wrap: wrap; gap: 0.2rem 1.3rem; }
+    body > nav { flex-wrap: wrap; gap: 0.2rem 1.3rem; }
     .front nav p, .word { width: 100%; }
     body { width: min(100% - 2*var(--edge), 38rem); }
     .spread { grid-template-columns: minmax(0, 1fr); }
@@ -174,10 +182,13 @@ details pre { --side: 0.8rem; padding-block: 0.7rem; }
     .rules li + li { margin-top: 0.7rem; }
     .tiles, .colours { grid-template-columns: 1fr 1fr; }
     .tiles { gap: 1.6rem 1.25rem; }
-    footer { margin-top: 3.5rem; }
+    footer { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem; margin-top: 2.5rem; }
+    footer div { grid-column: 1 / -1; }
+    footer nav a { padding-block: 0.6rem; }
 }
 @media (max-width: 34rem) {
-    nav { padding-block: 1.3rem; }
+    body > nav { padding-block: 1.3rem; }
+    footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plate pre { margin-inline: calc(-1*var(--edge)); padding-inline: var(--edge); font-size: min(1rem, 100cqi / 27.8); }
     .plate .message, details .message { font-size: min(1rem, 100cqi / 27.8); white-space: pre-wrap; }
     .plate .listing { padding-left: 0.4rem; }
