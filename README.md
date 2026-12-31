@@ -30,6 +30,8 @@ The build runs the programs on the front page and puts in what they print, so th
 
 `draw` also wants TeX Gyre Schola and Latin Modern installed.
 
+You don't have to publish anything: what lands on `main` and passes the tests goes online by itself, and every night the site picks up what's new in snacc's docs.
+
 Need a card for a post? `./brand/title "Title" "Note" card.png`. For slides, copy `brand/templates/talk.typ` and run `typst compile --root . brand/templates/talk.typ`.
 
 ## Where the chipmunks come from
