@@ -1,0 +1,32 @@
+import { expect, test } from 'vitest'
+import { short } from '../src/manual/loader'
+import { Manual } from '../src/manual/manual'
+import { files, read } from './page'
+
+const manual = await Manual.read()
+
+test('every guide and every module has its page', () => {
+  const built = new Set(files.map(file => file.replace(/\/index\.html$/, '')))
+  const wanted = [...[...manual.guides.values()].map(manual.place), ...[...manual.modules.keys()].map(name => `manual/${name.replaceAll('.', '/')}`)]
+  expect(wanted.filter(place => !built.has(place))).toEqual([])
+  expect(built.has('manual/std/nothing')).toBe(false)
+})
+
+test('a module has all its names, each once', () => {
+  for (const [name, module] of manual.modules) {
+    const ids = read(`manual/${name.replaceAll('.', '/')}/index.html`).elements.flatMap(one => one.attrs.filter(({ name: key }) => key === 'id').map(({ value }) => value))
+    const names = [...module.types, ...module.functions, ...module.values, ...[...module.methods.values()].flat()].map(entry => entry.name)
+    expect(names.filter(one => ids.filter(id => id === one).length !== 1), name).toEqual([])
+  }
+})
+
+test('code has its colours', () => {
+  const page = read('manual/tour/index.html')
+  expect(page.all('div.ec-line').length).toBeGreaterThan(50)
+  expect(page.html).toMatch(/class="var-[0-9a-z]+">main/)
+})
+
+test('a description ends with a sentence', () => {
+  expect(short('One is `here`. Two is there:')).toBe('One is here. Two is there.')
+  expect(short(`First. Second ${'word '.repeat(60)}`)).toBe('First.')
+})
