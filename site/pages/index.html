@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../../made/web/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../made/web/schola-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../made/web/brand.css">
+<link rel="stylesheet" href="site.css">
+<script src="dive.js" defer></script>
+
+<body class="front">
+
+<nav>
+  <p>A friendly little programming language</p>
+  <a href="#introduction">Introduction</a>
+  <a href="#start">Getting started</a>
+  <a href="manual/index.html">Documentation</a>
+  <a href="pictures.html">Brand</a>
+  <a href="https://github.com/snacc-lang/snacc">Source</a>
+</nav>
+
+<main>
+<header class="dive">
+  <div class="stage">
+    <picture class="forest"><source media="(prefers-color-scheme: dark)" srcset="../../made/web/forest-dark.webp"><img src="../../made/web/forest.webp" alt="" width="2400" height="1439"></picture>
+    <h1 aria-label="snacc"><span>s</span><span>n</span><span>a</span><span>c</span><span>c</span></h1>
+    <picture class="scene"><source media="(prefers-color-scheme: dark)" srcset="../../made/web/scene-dark.webp"><img src="../../made/web/scene.webp" alt="An old engraving of three chipmunks in a forest. One looks out, one eats an acorn, and one stands in front." width="2400" height="1439"></picture>
+  </div>
+</header>
+
+<div class="book">
+<div class="hold">
+<span id="introduction"></span>
+<section class="opening">
+<div class="spread">
+  <div>
+    <h2 class="plain">Introduction</h2>
+    <p>Welcome! snacc is a small programming language for Linux, macOS and Windows. Here are two short programs, one mistake, and a compiler that compiles itself.</p>
+    <p>The compiler is one file with the library inside, and the programs it makes need nothing installed to run. They reach the outside only through a value called <code>sys</code>, so you can see which functions do.</p>
+  </div>
+  <ol class="contents">
+    <li><a href="#variables">Variables and loops</a></li>
+    <li><a href="#enums">Enums and matching</a></li>
+    <li><a href="#diagnostics">When you make a mistake</a></li>
+    <li><a href="#self-hosting">A compiler written in itself</a></li>
+    <li><a href="#principles">What we care about</a></li>
+    <li><a href="#start">Getting started</a></li>
+  </ol>
+</div>
+</section>
+</div>
+
+<section class="spread" id="variables">
+<div class="text">
+<h2>Variables and loops</h2>
+<p>A chipmunk finds one acorn on the first day, two on the second, three on the third. How many does it have after ten days?</p>
+<p data-line="1">Every program starts at <code>main</code>. It gets <code>sys</code>, which is its way to the outside world. A function that wants to print or read a file has to ask for it, so you can tell from its first line.</p>
+<p data-line="2"><code>:=</code> makes a variable. It keeps its value for good, unless you write <code>mut</code>. The pile of acorns grows, so it needs one.</p>
+<p data-line="3"><code>1..11</code> goes from 1 to 10. The last number is left out, as in Python and Rust.</p>
+<p data-line="4">Put a variable in braces inside a string, and its value is printed there.</p>
+<div class="exercise"><p><b>Exercise 1.</b> How many acorns are there after three days? You only have to change line 3.</p>
+<details><summary>Answer</summary><p>Write <code>1..4</code>. It prints "the chipmunk has 6 acorns", which is 1 + 2 + 3.</p></details></div>
+</div>
+<figure class="plate">
+<figcaption><b>Program 1.</b> Ten days of acorns.</figcaption>
+<pre class="listing" tabindex="0"><span>main := (sys: System) {</span><span>    mut acorns := 0</span><span>    for day in 1..11 { acorns += day }</span><span>    sys.stdout.print(&quot;the chipmunk has {acorns} acorns&quot;)</span><span>}</span></pre>
+<pre class="output" tabindex="0">the chipmunk has 55 acorns</pre>
+</figure>
+</section>
+
+<section class="spread" id="enums">
+<div class="text">
+<h2>Enums and matching</h2>
+<p>Not everybody likes acorns. Let's ask each animal what it eats.</p>
+<p data-line="1"><code>Animal</code> is an enum. An animal is either a <code>Chipmunk</code> or a <code>Hare</code>, and never anything else.</p>
+<p data-line="3"><code>eats</code> takes an animal and gives back a <code>str</code>, a piece of text.</p>
+<p data-line="4"><code>is</code> looks at which animal it got, and picks the answer next to it.</p>
+<div class="exercise"><p><b>Exercise 2.</b> Take out line 6. The program only asks about the chipmunk, so does it still compile?</p>
+<details><summary>Answer</summary><p>No. A match has to have an answer for every animal, and the compiler tells you which one you forgot:</p><pre class="message" tabindex="0">✗ not covered: Hare  match.arm.missing
+  ╭ main.sn:4:5
+4 │ animal is {
+  ╰ try add what is missing
+6 + Hare =&gt; panic("unexpected Hare")</pre></details></div>
+</div>
+<figure class="plate">
+<figcaption><b>Program 2.</b> What animals eat.</figcaption>
+<pre class="listing" tabindex="0"><span>Animal := Chipmunk | Hare</span><span></span><span>eats := (animal: Animal) -&gt; str {</span><span>    animal is {</span><span>        Chipmunk =&gt; &quot;acorns&quot;</span><span>        Hare =&gt; &quot;clover&quot;</span><span>    }</span><span>}</span><span></span><span>main := (sys: System) {</span><span>    sys.stdout.print(&quot;a chipmunk eats {eats(Chipmunk)}&quot;)</span><span>}</span></pre>
+<pre class="output" tabindex="0">a chipmunk eats acorns</pre>
+<p>The hare is a wave to <a href="https://harelang.org">Hare</a>, whose mascot we like very much.</p>
+</figure>
+</section>
+
+<section class="spread" id="diagnostics">
+<div class="text">
+<h2>When you make a mistake</h2>
+<p>It is easy to forget a <code>mut</code>. Here is what the compiler says when Program 1 doesn't have it.</p>
+<p>It shows you the line, says what is wrong with it, and points to where the variable was made. At the end is a line you can copy to fix it.</p>
+<p>The name behind it, <code>change.name.immutable</code>, is the same every time. <code>snacc explain change.name.immutable</code> tells you more, and so does <a href="manual/compiler/codes/change.html#change.name.immutable">its page</a>.</p>
+</div>
+<figure class="plate">
+<figcaption><b>Message 1.</b> A forgotten <code>mut</code>.</figcaption>
+<pre class="message" tabindex="0">✗ cannot change immutable `acorns`  change.name.immutable
+  ╭ main.sn:3:24
+2 │ acorns := 0
+  │ ╰─ declared here
+3 │ for day in 1..11 { acorns += day }
+  ╰ try use `mut`
+2 + mut acorns := 0</pre>
+</figure>
+</section>
+
+<section class="spread" id="self-hosting">
+<div class="text">
+<h2>A compiler written in itself</h2>
+<p>The snacc compiler is a snacc program. It compiles itself in less than a second, and it writes the finished executable without libc or a linker.</p>
+<p class="before">So what compiled it the first time? An older copy of it, the seed, which is kept in the repository. <code>./build</code> starts from the seed and compiles the source three times. The last two results have to be the same, byte for byte.</p>
+<div class="exercise"><p><b>Exercise 3.</b> You teach the compiler to make smaller programs. Then you compile it with the old one. Is your new compiler smaller too?</p>
+<details><summary>Answer</summary><p>Not yet. The old compiler made it, and the old one doesn't know your trick. Let the new one compile itself, and the result is smaller.</p></details></div>
+</div>
+<figure class="plate">
+<figcaption><b>Listing 1.</b> The compiler compiles itself, and then the copy does it again.</figcaption>
+<pre class="code session" tabindex="0">snacc build compiler --out one
+./one build compiler --out two
+cmp one two</pre>
+<p><code>cmp</code> prints nothing, which is good news: the two files are identical.</p>
+<p><b>Table 1.</b> The compiler at a glance.</p>
+<dl class="card">
+  <div><dt>Targets</dt><dd>x86-64, AArch64</dd></div>
+  <div><dt>Systems</dt><dd>Linux, macOS, Windows</dd></div>
+  <div><dt>Binary size</dt><dd>About 7 MB</dd></div>
+  <div><dt>Hello world</dt><dd>About 20 KB</dd></div>
+  <div><dt>License</dt><dd>Boost Software License 1.0</dd></div>
+</dl>
+</figure>
+</section>
+
+<section class="spread" id="principles">
+<div class="text">
+<h2>What we care about</h2>
+</div>
+
+<ol class="rules across">
+  <li><span>There is one way to write each thing. If you try another, the compiler shows you the one it knows.</span></li>
+  <li><span>A symbol means the same everywhere. <code>:</code> declares, <code>=</code> gives a value, and <code>:=</code> does both.</span></li>
+  <li><span>You can see it in the code when a value changes, a list is copied, a call can fail or a function is left early.</span></li>
+  <li><span>The library gets no special treatment. Even <code>bool</code>, <code>str</code> and <code>+</code> are defined there, and you can go and read them.</span></li>
+  <li><span>What you write all the time is short, and what you rarely need is spelled out. We look at real programs to tell which is which.</span></li>
+  <li><span>A program that goes wrong stops and says so. It never carries on with a wrong result.</span></li>
+</ol>
+</section>
+
+<section class="spread" id="start">
+<div class="text">
+<h2>Getting started</h2>
+<p>You need a copy of the <a href="https://github.com/snacc-lang/snacc">repository</a>, and Linux to build it on. Build the compiler, put it in your path, and make your first program.</p>
+<p><code>snacc package new hello</code> makes a folder with <code>hello/main.sn</code> in it, and a first test. Open it and change something.</p>
+<p><code>snacc test hello</code> runs the test. When you are happy with it, <code>snacc build hello</code> writes the executable.</p>
+<p>To use somebody else's library, <code>snacc package add</code> gets it from its Git repository and pins the exact commit.</p>
+<p>For your editor there is a language server, <code>snacc lsp</code>. The <a href="manual/docs/tour.html">tour</a> shows the rest of the language.</p>
+<p>snacc is young and still changing, so a program from today may need a small fix later. Have fun with it!</p>
+</div>
+<figure class="plate">
+<figcaption><b>Listing 2.</b> From the source to your first program.</figcaption>
+<pre class="code" tabindex="0">git clone https://github.com/snacc-lang/snacc
+cd snacc
+./build
+cp bin/snacc ~/.local/bin/</pre>
+<pre class="code session" tabindex="0">snacc package new hello
+snacc run hello</pre>
+<pre class="output" tabindex="0">hello world</pre>
+<p><code>snacc --help</code> shows everything else it can do.</p>
+</figure>
+</section>
+</div>
+</main>
+
+<footer><p>Eastern chipmunks (<i>Tamias striatus</i>), engraved by Gustav Mützel for Brehms Tierleben. Set in TeX Gyre Schola.</p></footer>

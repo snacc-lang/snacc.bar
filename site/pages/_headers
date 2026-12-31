@@ -1,0 +1,12 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Pictures and papers, which a browser shows with a page of its own.
+/made/*
+  ! Content-Security-Policy
+
+# Their names change with what is in them.
+/still/*
+  Cache-Control: public, max-age=31536000, immutable

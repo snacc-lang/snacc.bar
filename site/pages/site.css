@@ -1,0 +1,190 @@
+/* The front page is a scene, and behind it a textbook. Colours and typefaces come from brand.css. */
+:root { --hair: color-mix(in srgb, var(--text) 24%, transparent); --tint: light-dark(color-mix(in srgb, var(--glow) 13%, var(--paper)), color-mix(in srgb, var(--paper) 8%, var(--ink))); --left: 34rem; --right: 36rem; --fold: 4.5rem; --edge: 1.25rem; }
+* { box-sizing: border-box; margin: 0; }
+html { font-size: clamp(100%, 0.7rem + 0.38vw, 140%); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { width: min(100% - 2*var(--edge), var(--left) + var(--fold) + var(--right)); margin-inline: auto; font-size: 1.09rem; line-height: 1.6; }
+img, picture { display: block; }
+img { width: 100%; height: auto; }
+ol { padding: 0; list-style: none; }
+a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+code { font-size: 1.04em; }
+h1, h2 { letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: 3.3rem; }
+h2 { font-size: 1.75rem; }
+h1 + p { margin-top: 1.3rem; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+::selection { background: var(--glow); color: var(--ink); }
+
+nav { display: flex; align-items: baseline; gap: 1.9rem; padding-block: 1.7rem; }
+nav a { white-space: nowrap; color: inherit; text-decoration-color: transparent; }
+nav a:hover, nav a[aria-current]:not(.word) { text-decoration-color: currentColor; }
+.word { margin-right: auto; font-size: 1.7rem; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+footer { margin-top: 5rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--hair); font-size: 0.94rem; line-height: 1.55; }
+footer p { max-width: 48rem; }
+
+/* The front page. The word stands in the forest, and the chipmunks stand before the word. */
+.front { width: 100%; overflow-x: clip; }
+.front nav, .front footer, .book { width: min(100% - 2*var(--edge), var(--left) + var(--fold) + var(--right)); margin-inline: auto; }
+.front nav p { margin-right: auto; }
+.stage { container-type: inline-size; position: relative; overflow: hidden; }
+.stage picture { padding-top: 11.5cqi; }
+.stage .scene { position: absolute; inset: 0 0 auto; z-index: 2; }
+.stage h1 { position: absolute; inset: 0 0 auto; z-index: 1; padding-top: 1cqi; text-align: center; font-size: 29cqi; line-height: 0.6; letter-spacing: -0.03em; }
+
+/* The letters come up behind the animals while dive.js cuts the plate. Until it is there the plate is not, so that nothing flashes. */
+@media (prefers-reduced-motion: no-preference) {
+    @media (scripting: enabled) { html:not(.live) .stage { animation: wait 1.5s step-end; } }
+    .stage h1 span { animation: rise 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+    .stage h1 span:nth-child(1) { animation-delay: 0.55s; } .stage h1 span:nth-child(2) { animation-delay: 0.63s; } .stage h1 span:nth-child(3) { animation-delay: 0.71s; } .stage h1 span:nth-child(4) { animation-delay: 0.79s; } .stage h1 span:nth-child(5) { animation-delay: 0.87s; }
+}
+@keyframes wait { from { opacity: 0; } }
+@keyframes rise { from { translate: 0 0.62em; clip-path: inset(-0.3em -0.1em 0.62em); } to { translate: 0 0; clip-path: inset(-0.3em -0.1em -0.4em); } }
+.stage h1 span { display: inline-block; }
+
+/* The way down, which dive.js draws on a canvas over the window. The book lies above the plate, and is seen through a hole in the pupil until it fills the window. */
+.live .dive { position: relative; z-index: 1; overflow: clip; background: var(--ground); }
+.live .stage { position: sticky; overflow: visible; }
+.live .stage { will-change: opacity; }
+.live .stage > * { will-change: transform; }
+.cover { position: fixed; inset: 0; z-index: 4; width: 100vw; height: 100vh; height: var(--high); pointer-events: none; visibility: hidden; }
+.hold { position: relative; z-index: 2; }
+.live .hold { margin-top: calc(-1*var(--high) - var(--held)); pointer-events: none; }
+.live .opening { pointer-events: auto; }
+.live .hold::after { content: ""; display: block; height: var(--held); }
+.live #introduction { position: absolute; top: var(--held); }
+.live .opening { position: sticky; top: 0; min-height: var(--high); background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
+
+/* The first pages of the book fill the window. */
+.opening { display: grid; align-items: center; padding-block: 4rem; }
+.opening .spread { align-items: center; }
+.opening .spread h2 { margin-bottom: 1.8rem; font-size: 4.4rem; line-height: 1; letter-spacing: -0.03em; }
+.opening p { font-size: 1.35rem; line-height: 1.5; text-wrap: pretty; }
+.opening p + p { margin-top: 1rem; }
+.opening .contents { border-top: 1px solid var(--hair); font-size: 1.35rem; }
+.opening .contents li { padding-block: 0.75rem; border-bottom: 1px solid var(--hair); }
+.opening .contents a { text-decoration-color: transparent; justify-self: stretch; }
+.opening .contents a:hover { text-decoration-color: currentColor; }
+
+/* The introduction: a textbook lying open, the text on the left page and what it talks about on the right. */
+.spread { display: grid; grid-template-columns: minmax(0, var(--left)) minmax(0, var(--right)); column-gap: var(--fold); }
+.title { align-items: start; padding-block: 2.6rem 4rem; }
+.contents, .rules { counter-reset: part; }
+.contents li, .rules li { counter-increment: part; display: grid; grid-template-columns: 1.8rem 1fr; }
+.contents li::before, .rules li::before { content: counter(part); }
+.contents a { color: inherit; text-decoration-color: var(--hair); justify-self: start; }
+main { counter-reset: lesson; }
+section.spread { padding-block: 3rem 3.5rem; border-top: 1px solid var(--hair); }
+.hold + section.spread { border-top: 0; }
+.spread h2 { counter-increment: lesson; margin-bottom: 0.9rem; padding-left: 1.35em; text-indent: -1.35em; }
+.spread h2::before { content: counter(lesson); display: inline-block; width: 1.35em; text-indent: 0; }
+.spread h2.plain { counter-increment: none; padding: 0; text-indent: 0; }
+.spread h2.plain::before { content: none; }
+.text > p + p { margin-top: 0.85rem; }
+.exercise { margin-top: 1.5rem; padding-left: 1.1rem; border-left: 3px double var(--link); }
+.exercise b { color: var(--link); }
+
+/* The right page stays in sight while the left one is read. */
+.plate, details { container-type: inline-size; }
+.plate { align-self: start; position: sticky; top: 2rem; display: grid; gap: 1.1rem; padding-top: 0.55rem; font-size: 0.94rem; line-height: 1.5; }
+/* A message is 64 characters wide at most, and is never cut off. On a phone it wraps. */
+.plate pre, details pre { --side: 1.2rem; overflow-x: auto; padding: 1rem var(--side); background: var(--tint); font-size: min(1.04rem, (100cqi - 2*var(--side)) / 27.8); line-height: 1.5; }
+.plate .message, details .message { font-size: min(1.04rem, (100cqi - 2*var(--side)) / 34); line-height: 1.32; }
+.plate .listing { counter-reset: line; padding-left: 0.5rem; }
+.listing span { counter-increment: line; display: block; padding-left: 4.6ch; text-indent: -4.6ch; white-space: pre-wrap; }
+.listing span::before { content: counter(line); display: inline-block; width: 2.6ch; margin-right: 2ch; text-indent: 0; text-align: right; color: var(--link); }
+pre i { font-style: normal; }
+.code-word { color: var(--code-word); } .code-text { color: var(--code-text); } .code-type { color: var(--code-type); } .code-note { opacity: 0.7; } .under { text-decoration: underline; text-underline-offset: 0.2em; }
+.plate .output { margin-top: -0.6rem; }
+.output::before { content: "Output: "; font-family: var(--serif); font-style: italic; color: var(--link); }
+
+/* Point at a paragraph about a line, and the line lights up. */
+section:has([data-line="1"]:hover) .listing span:nth-child(1),
+section:has([data-line="2"]:hover) .listing span:nth-child(2),
+section:has([data-line="3"]:hover) .listing span:nth-child(3),
+section:has([data-line="4"]:hover) .listing span:nth-child(4) { background: color-mix(in srgb, var(--glow) 45%, transparent); }
+
+/* A label from a museum drawer: two facts in a row, and the animal in the place that is left. */
+.card { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; border: 3px double var(--text); }
+.card div, .card::after { padding: 0.8rem 1.1rem 0.9rem; border: 0 solid var(--hair); }
+.card div:nth-child(odd) { border-right-width: 1px; }
+.card div:nth-child(n+3), .card::after { border-top-width: 1px; }
+.card::after { content: ""; background: url("../../made/web/single.webp") center / contain no-repeat content-box; }
+@media (prefers-color-scheme: dark) { .card::after { background-image: url("../../made/web/single-dark.webp"); } }
+.card span { white-space: nowrap; }
+.card dt { color: var(--link); font-size: 1rem; font-style: italic; }
+.card dd { margin: 0.15rem 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+
+.across { grid-column: 1 / -1; }
+.rules { display: grid; grid-template-columns: subgrid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; row-gap: 0.8rem; margin-top: 1.4rem; }
+details { margin-top: 0.6rem; }
+summary { width: fit-content; color: var(--link); font-style: italic; cursor: pointer; }
+details > :not(summary) { margin-top: 0.6rem; }
+details p { font-size: 1rem; line-height: 1.5; }
+details pre { --side: 0.8rem; padding-block: 0.7rem; }
+
+/* The pictures. */
+.kit { container-type: inline-size; padding-block: 3rem 3.5rem; border-top: 1px solid var(--hair); }
+.kit header { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+.kit header p, .kit figcaption { font-size: 0.94rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 2rem; }
+.tiles figure > a, .halves { display: block; outline: 1px solid var(--hair); }
+.tiles figcaption { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 0.6rem; }
+.tiles figcaption b { margin-right: auto; }
+.tiles figure > a { aspect-ratio: 3 / 2; }
+.tiles figure > a img { height: 100%; object-fit: contain; }
+.avatars { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; aspect-ratio: 3 / 2; padding: 0 6%; outline: 1px solid var(--hair); }
+.avatars a:first-child img { border-radius: 50%; }
+.tiles figcaption span { flex-basis: 100%; }
+.tiles .night { background: var(--ink); padding: 5%; }
+.tiles .halves { display: grid; grid-template-columns: 1fr 1fr; }
+.halves a { display: grid; place-items: center; aspect-ratio: 1; padding: 9%; }
+.halves a:first-child { background: var(--day); } .halves a:last-child { background: var(--dusk); }
+.midnight { --day: var(--paper); --dusk: var(--ink); } .mono { --day: #fff; --dusk: #000; }
+.halves img { max-height: 100%; object-fit: contain; }
+.colours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.colours div { min-height: 12rem; padding: 1.1rem; display: grid; align-content: space-between; outline: 1px solid var(--hair); }
+.on-ink { background: var(--ink); color: var(--paper); } .on-paper { background: var(--paper); color: var(--ink); } .on-accent { background: var(--accent); color: var(--paper); } .on-glow { background: var(--glow); color: var(--ink); }
+.colours span { font-size: 0.94rem; line-height: 1.45; }
+.colours code { user-select: all; }
+.terminal { --side: clamp(1rem, 3cqi, 2.5rem); overflow: hidden; padding: var(--side); outline: 1px solid var(--hair); background: var(--ink); color: var(--paper); font: min(1.5rem, (100cqi - 2*var(--side)) / 49) / 1.15 monospace; }
+
+@media (max-width: 68rem) {
+    nav { flex-wrap: wrap; gap: 0.2rem 1.3rem; }
+    .front nav p, .word { width: 100%; }
+    body { width: min(100% - 2*var(--edge), 38rem); }
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    .title h1 { font-size: clamp(2.1rem, 9vw, 3.1rem); }
+    h1 + p { margin-top: 1rem; font-size: 1.13rem; }
+    .front nav, .front footer, .book { width: min(100% - 2*var(--edge), 38rem); }
+    .opening { padding-block: 2.5rem; }
+    .opening .spread { row-gap: 2rem; }
+    .opening .spread h2 { margin-bottom: 1.1rem; font-size: clamp(2.6rem, 11vw, 3.6rem); }
+    .opening p, .opening .contents { font-size: 1.13rem; }
+    .opening .contents li { padding-block: 0.55rem; }
+    .title { padding-block: 1rem 2.5rem; row-gap: 1.6rem; }
+    /* one page now: the plate goes after the paragraph that announces it */
+    section.spread { display: flex; flex-direction: column; padding-block: 2.5rem; }
+    .text { display: contents; }
+    .text > * { order: 2; }
+    .text > h2, .text > h2 + p, .text > .before { order: 0; }
+    .plate { order: 1; align-self: stretch; position: static; margin: 1.4rem 0; padding: 0; }
+    .across { order: 3; }
+    .rules { display: block; }
+    .rules li + li { margin-top: 0.7rem; }
+    .tiles, .colours { grid-template-columns: 1fr 1fr; }
+    .tiles { gap: 1.6rem 1.25rem; }
+    footer { margin-top: 3.5rem; }
+}
+@media (max-width: 34rem) {
+    nav { padding-block: 1.3rem; }
+    .plate pre { margin-inline: calc(-1*var(--edge)); padding-inline: var(--edge); font-size: min(1rem, 100cqi / 27.8); }
+    .plate .message, details .message { font-size: min(1rem, 100cqi / 27.8); white-space: pre-wrap; }
+    .plate .listing { padding-left: 0.4rem; }
+    .card div, .card::after { padding: 0.7rem 0.8rem 0.8rem; }
+    .card dd { font-size: 1.06rem; }
+    .tiles:has(.halves) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* From page to page the name moves to its new place. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } .stage h1, .word { view-transition-name: name; } }
