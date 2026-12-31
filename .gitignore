@@ -1,8 +1,9 @@
-# `brand/draw` and `site/pack.py` make these. Kept is only what this repository needs without drawing.
-brand/cut/prints/
+node_modules/
+dist/
+.astro/
+.wrangler/
+# `brand/draw` makes these. Kept is only what is shown without drawing.
 made/*
-!made/terminal.txt
-!made/web/
 !made/midnight/
 made/midnight/*
 !made/midnight/logo.png
@@ -10,5 +11,3 @@ made/midnight/*
 !made/social/
 made/social/*
 !made/social/card.png
-.wrangler/
-__pycache__/

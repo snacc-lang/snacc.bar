@@ -122,16 +122,16 @@ Clear space: the width of the letter n on every side. The name is always lowerca
   [Page, readme], [`midnight/logo`, `small`, `word`], [Logos, each with a `-dark` version],
   [Figure], [`midnight/pair`, `single`, `portrait`], [Animals, transparent background],
   [One colour], [`mono/`], [The same in black and white],
-  [Web], [`web/`], [Icons, `brand.css`, fonts],
-  [Website], [`site/`], [Source of snacc.bar],
+  [Icons], [`public/`], [Favicon, touch icon, icons of the web manifest],
+  [Website], [`src/`], [Source of snacc.bar],
   [Social media], [`social/`], [Banner, link preview, `avatar` for sites that cut a circle, `square` for the others],
   [Post, release], [`./brand/title "Title" "Note" file`], [Card with a custom title],
   [Talk], [`brand/templates/slides.typ`], [Slides, example in `talk.typ`],
   [Report, letter], [`brand/templates/paper.typ`], [Document, example in `report.typ`],
   [Shirt, sticker], [`print/`], [Vector PDF. Stickers have 3 mm bleed],
   [Wallpaper], [`desk/`], [4K and phone],
-  [Terminal], [`terminal.txt`], [Mascot in braille],
+  [Terminal], [`src/assets/brand/chipmunk.txt`], [Mascot in braille],
   table.hline(stroke: 0.5pt),
 )
 #v(1fr)
-#note[Generated files are in `made`, sources in `brand`. `./brand/draw` regenerates everything.]
+#note[Files without a folder are in `made`, and `pnpm draw` makes them from `brand`.]
