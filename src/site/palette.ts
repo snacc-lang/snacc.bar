@@ -40,10 +40,10 @@ export function theme(time: Time, tone: Tone = 'full'): ThemeRegistration {
     settings: [
       { settings: { foreground: text, background: ground } },
       scopes(['comment', 'punctuation.definition.comment'], note[time], 'italic'),
-      scopes(['keyword', 'storage', 'variable.language', 'entity.name.function.decorator'], code.word[time].hex),
+      scopes(['keyword', 'storage', 'variable.language', 'meta.attribute', 'meta.attribute entity.name.type'], code.word[time].hex),
       scopes(['string', 'constant'], code.text[time].hex),
       scopes(['entity.name.type', 'support.type', 'support.class'], type),
-      scopes(['keyword.operator', 'meta.embedded', 'string.unquoted.argument.shell'], text),
+      scopes(['keyword.operator', 'storage.type.function.arrow', 'meta.embedded', 'punctuation.section', 'string.unquoted.argument.shell'], text),
       scopes(['entity.name.command.shell'], code.word[time].hex),
       scopes(['constant.other.option.shell', 'constant.other.option.dash.shell', 'string.unquoted.argument constant.other.option'], type),
     ],
