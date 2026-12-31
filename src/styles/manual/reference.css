@@ -1,0 +1,26 @@
+/* A module: an overview, and then each name with its signature. */
+.overview { display: grid; gap: var(--space-6); }
+.overview table:not(:where(.not-content *)) { margin: 0; table-layout: fixed; }
+.overview th:first-child { width: 34%; }
+.overview td:first-child { overflow-wrap: anywhere; }
+.entry { position: relative; }
+.entry + .entry.depth-3 { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--hair); }
+.entry.depth-4 { margin-top: var(--space-4); padding-inline-start: var(--space-6); }
+/* The signature begins with the name, so that the heading is for those who jump from one to the next. */
+.entry > :is(h3, h4) { position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
+.says { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; margin: 0 !important; }
+.signature { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; overflow-x: auto; font-size: var(--code); line-height: 1.5; }
+.signature code { padding: 0; }
+.signature :is(.code-type, .code-word) { color: inherit; }
+.signature .name { color: inherit; text-decoration: none; -webkit-text-stroke: 0.03em currentColor; }
+.signature .name:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+.signature a.code-type { text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.signature a.code-type:hover { color: var(--link); text-decoration-color: currentColor; }
+.source { color: var(--quiet) !important; font-size: var(--small); text-decoration: none; opacity: 0; }
+.entry:hover > .says > .source, .source:focus-visible { opacity: 1; }
+.source:hover { text-decoration: underline; }
+/* Where nobody can point, each type has it once, and not each of its methods. */
+@media (hover: none) { .depth-3 > .says > .source { margin-block: calc(-1 * var(--space-3)); padding-block: var(--space-3); opacity: 1; } .depth-4 > .says > .source { display: none; } }
+.entry > .says + * { margin-top: var(--space-1) !important; }
+.entry:has(:target) > .says .name { color: var(--link); }
+@media (max-width: 49.99rem) { .signature { white-space: pre-wrap; overflow-wrap: anywhere; } }

@@ -1,0 +1,22 @@
+/* The entrance is a list of all there is, over the width that other pages give to their own contents too. */
+@media (min-width: 72rem) { .main-pane:has(.parts) .sl-container { max-width: none; } }
+.main-pane:has(.parts) p { max-width: var(--measure); }
+.parts { display: grid; gap: var(--space-8); margin-top: var(--space-8) !important; }
+.parts section { margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--hair); }
+.parts h2 { margin: 0 !important; font-size: var(--third) !important; }
+.parts h2 a { color: inherit !important; text-decoration: none; }
+.parts h2 a:hover { text-decoration: underline; }
+.parts p { margin: var(--space-1) 0 0 !important; color: var(--quiet); font-size: var(--code); line-height: 1.5; }
+.parts ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 var(--space-6); margin: var(--space-4) 0 0 !important; padding: 0 !important; font-size: var(--code); line-height: 1.5; list-style: none; }
+.parts li { margin: 0 !important; }
+.parts li a { display: block; padding-block: var(--space-1); color: inherit !important; text-decoration: none; }
+.parts li a:hover { color: var(--link) !important; text-decoration: underline; }
+@media (max-width: 49.99rem) {
+    .parts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts li a { padding-block: var(--space-3); }
+}
+
+.site { font-size: var(--code); }
+.site nav h2 { font-size: var(--code); }
+.site nav a { color: var(--quiet); text-decoration: none; }
+.site nav a:hover { color: var(--text); text-decoration: underline; }

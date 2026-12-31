@@ -1,0 +1,69 @@
+/* The header and the columns. All pages have the same ones, so that nothing moves from one to the next. */
+.site-title { color: inherit; font-size: var(--second); font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-decoration: none; }
+.site-links { display: flex; gap: var(--space-6); font-size: var(--small); }
+.site-links a { padding-block: var(--space-2); color: var(--quiet); text-decoration: none; white-space: nowrap; }
+.site-links a:hover, .site-links a[aria-current] { color: var(--text); }
+.site-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.4em; }
+.header .social-icons::after { content: none; }
+@media (max-width: 64rem) { .right-group { display: none !important; } }
+
+site-search > button { border-color: var(--hair) !important; border-radius: 2px !important; background: transparent !important; color: var(--quiet) !important; font-size: var(--small) !important; }
+site-search > button:hover { border-color: var(--quiet) !important; color: var(--text) !important; }
+site-search kbd { background: none !important; font-family: var(--serif) !important; }
+
+.sidebar-pane, .right-sidebar { border: 0 !important; }
+.content-panel { padding: 0 !important; border: 0 !important; }
+.content-panel + .content-panel { margin-top: var(--space-6); }
+.main-pane { padding-block: var(--space-8) var(--space-16); }
+.sidebar-content { gap: 0; }
+
+@media (min-width: 50rem) {
+    .page > .header { padding-inline: var(--edge) !important; }
+    .page > .header > .header { grid-template-columns: var(--contents) minmax(0, 20rem) minmax(0, 1fr); gap: var(--gap); }
+    .right-group { justify-content: end; }
+    /* The words begin where the logo does, and the ground of a row a little before. */
+    .sidebar-pane { inset-inline-start: calc(var(--edge) - var(--space-2)); width: calc(var(--contents) + var(--space-2)) !important; scrollbar-width: thin; scrollbar-color: var(--hair) transparent; }
+    .sidebar-content { padding: calc(var(--space-8) - 0.375rem) 0 var(--space-8) !important; }
+    .main-frame { padding-inline: calc(var(--edge) + var(--contents) + var(--gap)) var(--edge); }
+    .sl-container { margin-inline: 0 !important; }
+}
+@media (max-width: 49.99rem) { .main-pane { padding-inline: var(--space-4); } }
+@media (min-width: 72rem) {
+    .main-frame > div { display: flex; gap: var(--gap); }
+    .main-pane { flex: 1; width: auto !important; min-width: 0; }
+    .right-sidebar-container { flex: none; width: var(--beside) !important; margin: 0 !important; }
+    .right-sidebar { position: sticky; top: var(--sl-nav-height); height: calc(100vh - var(--sl-nav-height)); padding: 0; }
+    .right-sidebar-panel { padding: calc(var(--space-8) - var(--space-1)) 0 var(--space-8); }
+    .right-sidebar-panel .sl-container { width: auto; max-width: none; }
+}
+
+/* On a narrow page what is on it is behind one line below the header. */
+mobile-starlight-toc summary { padding-inline: var(--space-4); }
+@media (min-width: 50rem) {
+    mobile-starlight-toc nav { inset-inline: calc(var(--edge) + var(--contents) + var(--gap)) 0 !important; }
+    mobile-starlight-toc summary { padding-inline: 0; }
+}
+mobile-starlight-toc .toggle { padding: 0 !important; border: 0 !important; }
+mobile-starlight-toc .display-current { color: var(--quiet); }
+starlight-menu-button button, .sl-menu-button { border-radius: 2px !important; background: transparent !important; color: var(--text) !important; }
+
+/* The search, flat like the rest. */
+site-search { --sl-search-corners: 2px; }
+site-search dialog { border: 1px solid var(--hair) !important; border-radius: 2px !important; background: var(--ground) !important; }
+site-search dialog::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+site-search .pagefind-ui { --pagefind-ui-border-radius: 2px; --pagefind-ui-image-border-radius: 2px; --pagefind-ui-tag: var(--tint); --pagefind-ui-primary: var(--text); }
+site-search .pagefind-ui__message { font-weight: 400 !important; }
+site-search .pagefind-ui__result-link { color: var(--text) !important; }
+site-search mark { background: none !important; color: inherit !important; font-weight: 700; }
+
+/* The end of a page: where to go from here. */
+footer.sl-flex { gap: var(--space-6) !important; }
+footer .meta { margin-top: var(--space-16) !important; }
+footer .meta a { color: var(--quiet); text-decoration: none; }
+footer .meta a:hover { color: var(--text); text-decoration: underline; }
+.pagination-links:not(:has(a)) { display: none; }
+.pagination-links { padding-top: var(--space-4); border-top: 1px solid var(--hair); font-size: var(--small); }
+.pagination-links a { padding: 0 !important; border: 0 !important; color: var(--quiet) !important; line-height: 1.5; }
+.pagination-links svg { display: none; }
+.pagination-links .link-title { font-size: var(--body) !important; }
+.pagination-links a:hover .link-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }

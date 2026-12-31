@@ -1,6 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro'
 import Site from '../Footer.astro'
+import { start } from './title'
 ---
 <Default />
-<Site />
+{Astro.locals.starlightRoute.entry.id === start && <Site />}

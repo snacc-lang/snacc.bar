@@ -1,0 +1,24 @@
+/* The two lists beside the text. All rows are alike, and only the one where the reader is stands out. */
+.sidebar-content a, .sidebar-content summary { padding: 0.375rem var(--space-2) !important; border-radius: 2px !important; font-size: var(--small); line-height: 1.25rem; }
+.sidebar-content .top-level > li + li { margin-top: 0; }
+.sidebar-content .large { color: var(--text); font-size: var(--small); font-weight: 400; }
+.sidebar-content :is(a, summary):hover { background: var(--tint); }
+.sidebar-content ul ul li { margin-inline-start: var(--space-2) !important; padding-inline-start: var(--space-1) !important; }
+.sidebar-content ul ul a { color: var(--quiet); }
+.sidebar-content ul ul a:hover { color: var(--text); }
+.sidebar-content a[aria-current="page"], .sidebar-content a[aria-current="page"]:is(:hover, :focus) { background: var(--tint); color: var(--link); font-weight: 700; }
+.sidebar-content .caret { width: 1rem; height: 1rem; color: var(--quiet); }
+@media (max-width: 49.99rem) {
+    .sidebar-content { padding-inline: var(--space-2) !important; }
+    .sidebar-content a, .sidebar-content summary { padding-block: var(--space-3) !important; font-size: var(--body); }
+    .sidebar-content .large { font-size: var(--body); }
+}
+.sidebar-content .site-links { flex-wrap: wrap; gap: 0 var(--space-4); }
+.sidebar-content .site-links a[aria-current="page"] { background: none; color: var(--text); font-weight: 400; }
+.mobile-preferences { border-color: var(--hair) !important; }
+
+.right-sidebar-panel h2 { margin: 0 0 var(--space-1) !important; padding-block: var(--space-1); color: var(--text); font-size: var(--small) !important; font-weight: 400 !important; line-height: 1.25rem !important; }
+starlight-toc > nav > ul { border-inline-start: 1px solid var(--hair); }
+starlight-toc a { --pad-inline: var(--space-3) !important; margin-inline-start: -1px; border-inline-start: 1px solid transparent; border-radius: 0 !important; color: var(--quiet) !important; line-height: 1.25rem !important; }
+starlight-toc a:hover { color: var(--text) !important; }
+starlight-toc a[aria-current="true"] { border-color: var(--link); color: var(--link) !important; }

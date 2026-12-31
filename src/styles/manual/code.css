@@ -1,0 +1,18 @@
+/* policy.ts has made classes of the colours of each token. */
+.ec-line span[class^="var-"] { color: var(--0); font-style: var(--0fs, inherit); }
+@media (prefers-color-scheme: dark) { .ec-line span[class^="var-"] { color: var(--1); font-style: var(--1fs, inherit); } }
+.expressive-code { border-radius: 2px; }
+.sl-markdown-content .expressive-code + *:not(h2, h3, h4) { margin-top: var(--space-4); }
+
+/* What a program prints belongs to it. */
+.sl-markdown-content .expressive-code + .expressive-code:has([data-language="output"]) { margin-top: 0; }
+.expressive-code [data-language="output"] { border-top: 1px solid var(--hair) !important; }
+.expressive-code [data-language="output"] code::before { content: "Output"; display: block; padding-inline: var(--space-4); color: var(--quiet); font-family: var(--serif); font-size: var(--small); }
+.expressive-code:has([data-language="output"]) .copy { display: none; }
+
+.expressive-code .copy button { width: 2rem; height: 2rem; }
+.expressive-code .copy button div::before { border: 0 !important; }
+@media (hover: hover) {
+    .expressive-code .copy button { opacity: 0; }
+    .expressive-code:hover .copy button, .expressive-code .copy button:focus-visible { opacity: 1; }
+}

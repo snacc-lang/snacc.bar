@@ -8,7 +8,7 @@ import { reference, sentence } from './reference'
 /** Letters of a description, of which most searches show fewer. */
 const LONGEST = 200
 
-type Page = { id: string; data: { title: string; description: string; lead?: string; editUrl: string | false; tableOfContents?: false }; body: string }
+type Page = { id: string; data: { title: string; description: string; module?: true; lead?: string; editUrl: string | false; tableOfContents?: false }; body: string }
 
 /** The docs and the library of a checkout of snacc as pages of the manual. */
 export function manualLoader(): Loader {
@@ -48,7 +48,7 @@ export function pages(manual: Manual): Page[] {
     ...modules.map(module => {
       const [guide] = manual.of(module)
       const about = sentence(module.about)
-      return { id: slug(module.name), data: { title: module.name, description: short(about), lead: about, editUrl: source(guide?.file ?? `${HOME}/${module.file}`) }, body: reference(manual, module) }
+      return { id: slug(module.name), data: { title: module.name, description: short(about), module: true, ...(guide ? {} : { lead: about }), editUrl: source(guide?.file ?? `${HOME}/${module.file}`) }, body: reference(manual, module) }
     }),
     ...directories(modules.map(({ name }) => name)).map((name): Page => ({
       id: slug(name),

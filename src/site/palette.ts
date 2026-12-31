@@ -25,9 +25,13 @@ export type Time = 'day' | 'night'
 /** What a comment is written in: the text, nearer to its ground. */
 export const note: Record<Time, string> = { day: mixed(ink.hex, paper.hex, 0.7), night: mixed(paper.hex, ink.hex, 0.7) }
 
+/** A page with one program shows all colours. One with twenty stays calm, and leaves types and options in that of the text. */
+export type Tone = 'full' | 'calm'
+
 /** The scopes of the grammar for editors that have a colour. The rest has that of the text. */
-export function theme(time: Time): ThemeRegistration {
+export function theme(time: Time, tone: Tone = 'full'): ThemeRegistration {
   const [text, ground] = time === 'day' ? [ink.hex, paper.hex] : [paper.hex, ink.hex]
+  const type = tone === 'full' ? code.type[time].hex : text
   const scopes = (scope: string[], foreground: string, fontStyle = '') => ({ scope, settings: { foreground, fontStyle } })
   return {
     name: `snacc-${time}`,
@@ -38,10 +42,10 @@ export function theme(time: Time): ThemeRegistration {
       scopes(['comment', 'punctuation.definition.comment'], note[time], 'italic'),
       scopes(['keyword', 'storage', 'variable.language', 'entity.name.function.decorator'], code.word[time].hex),
       scopes(['string', 'constant'], code.text[time].hex),
-      scopes(['entity.name.type', 'support.type', 'support.class'], code.type[time].hex),
+      scopes(['entity.name.type', 'support.type', 'support.class'], type),
       scopes(['keyword.operator', 'meta.embedded', 'string.unquoted.argument.shell'], text),
       scopes(['entity.name.command.shell'], code.word[time].hex),
-      scopes(['constant.other.option.shell', 'constant.other.option.dash.shell', 'string.unquoted.argument constant.other.option'], code.type[time].hex),
+      scopes(['constant.other.option.shell', 'constant.other.option.dash.shell', 'string.unquoted.argument constant.other.option'], type),
     ],
   }
 }

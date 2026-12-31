@@ -30,7 +30,7 @@ export default defineConfig({
         ThemeProvider: nothing,
         ThemeSelect: nothing,
       },
-      customCss: ['./src/styles/manual.css'],
+      customCss: ['scale', 'frame', 'contents', 'text', 'code', 'reference', 'entrance'].map(name => `./src/styles/manual/${name}.css`),
       disable404Route: true,
       markdown: { headingLinks: false },
       editLink: { baseUrl: words.source },
@@ -38,7 +38,7 @@ export default defineConfig({
       sidebar: sidebar(manual),
       plugins: [links()],
       expressiveCode: {
-        themes: [theme('day'), theme('night')],
+        themes: [theme('day', 'calm'), theme('night', 'calm')],
         useStarlightDarkModeSwitch: false,
         themeCssSelector: false,
         useDarkModeMediaQuery: true,
@@ -46,7 +46,7 @@ export default defineConfig({
         shiki: { langs: [snacc], langAlias: { output: 'txt', grammar: 'txt', refused: 'txt' } },
         defaultProps: { frame: 'none' },
         styleOverrides: {
-          borderRadius: '0', borderWidth: '0', codeBackground: 'var(--tint)', codeFontFamily: 'var(--mono)', codeFontSize: '0.98rem', codeLineHeight: '1.55', codePaddingBlock: '0.9rem', codePaddingInline: '1.1rem',
+          borderRadius: '0', borderWidth: '0', codeBackground: 'var(--tint)', codeFontFamily: 'var(--mono)', codeFontSize: 'var(--code)', codeLineHeight: '1.6', codePaddingBlock: 'var(--space-3)', codePaddingInline: 'var(--space-4)',
           uiFontFamily: 'var(--serif)', focusBorder: 'var(--link)',
           frames: { frameBoxShadowCssValue: 'none', inlineButtonForeground: 'var(--text)', inlineButtonBorder: 'transparent', tooltipSuccessBackground: 'var(--text)', tooltipSuccessForeground: 'var(--ground)' },
         },

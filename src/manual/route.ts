@@ -32,7 +32,7 @@ export const onRequest = defineRouteMiddleware(async context => {
   const above = entry.id.slice(0, entry.id.lastIndexOf('/') + 1)
   const beside = pages.filter(({ id }) => id.startsWith(above) && !id.slice(above.length).includes('/')).toSorted((a, b) => (a.id < b.id ? -1 : 1))
   if (beside.length < 2) return
-  const short = (name: string) => (entry.data.lead === undefined ? name : (name.split('.').at(-1) ?? name))
+  const short = (name: string) => (!entry.data.module ? name : (name.split('.').at(-1) ?? name))
   sidebar.push({
     type: 'group',
     label: title(above.slice(0, -1)) ?? above.split('/').slice(1, -1).join('/'),
