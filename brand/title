@@ -1,0 +1,7 @@
+#!/bin/sh
+# A card with a title, for a post, a talk or a release: `./brand/title "Title" "Note" card.png`.
+set -eu
+[ $# -eq 3 ] || { echo 'usage: title "Title" "Note" file.png' >&2; exit 2; }
+case $3 in /*) to=$3 ;; *) to=$PWD/$3 ;; esac
+cd "$(dirname "$0")"
+exec typst compile --root .. --ppi 144 --input piece=title --input title="$1" --input note="$2" pieces.typ "$to"

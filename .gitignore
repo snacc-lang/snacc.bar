@@ -1,0 +1,14 @@
+# `brand/draw` and `site/pack.py` make these. Kept is only what this repository needs without drawing.
+brand/cut/prints/
+made/*
+!made/terminal.txt
+!made/web/
+!made/midnight/
+made/midnight/*
+!made/midnight/logo.png
+!made/midnight/logo-dark.png
+!made/social/
+made/social/*
+!made/social/card.png
+.wrangler/
+__pycache__/

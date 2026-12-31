@@ -1,0 +1,70 @@
+{
+  "midnight": {
+    "paper": {
+      "name": "skimmed milk white",
+      "hex": "#e6e1c9"
+    },
+    "ink": {
+      "name": "Prussian blue",
+      "hex": "#1c1949"
+    },
+    "accent": {
+      "name": "arterial blood red",
+      "hex": "#711518"
+    },
+    "glow": {
+      "name": "gamboge yellow",
+      "hex": "#e6d058"
+    }
+  },
+  "mono": {
+    "paper": {
+      "name": "white",
+      "hex": "#ffffff"
+    },
+    "ink": {
+      "name": "black",
+      "hex": "#000000"
+    },
+    "accent": {
+      "name": "black",
+      "hex": "#000000"
+    },
+    "glow": {
+      "name": "white",
+      "hex": "#ffffff"
+    }
+  },
+  "code": {
+    "word": {
+      "day": {
+        "name": "arterial blood red",
+        "hex": "#711518"
+      },
+      "night": {
+        "name": "gamboge yellow",
+        "hex": "#e6d058"
+      }
+    },
+    "text": {
+      "day": {
+        "name": "duck green",
+        "hex": "#33431e"
+      },
+      "night": {
+        "name": "emerald green",
+        "hex": "#93b778"
+      }
+    },
+    "type": {
+      "day": {
+        "name": "deep orange-coloured brown",
+        "hex": "#864735"
+      },
+      "night": {
+        "name": "orpiment orange",
+        "hex": "#d17c3f"
+      }
+    }
+  }
+}

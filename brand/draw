@@ -1,0 +1,44 @@
+#!/bin/sh
+# Makes everything in `made`: the prints first, then all pictures, then what is put together from them.
+set -eu
+cd "$(dirname "$0")"
+made=../made
+mkdir -p $made/midnight $made/mono $made/web $made/social $made/print $made/desk $made/pages
+uv run -q cut/scene.py & scene=$!
+uv run -q cut/trace.py
+
+# One line for each picture: palette, piece, pixels for an inch, file.
+list() {
+    for palette in midnight mono; do
+        for piece in word logo small pair single portrait; do
+            for kind in "" -dark; do
+                echo $palette $piece$kind 72 $palette/$piece$kind.svg
+                echo $palette $piece$kind 216 $palette/$piece$kind.png
+            done
+        done
+        echo $palette icon 144 $palette/icon.png
+        for kind in "" -dark; do echo $palette print$kind 72 print/$palette$kind.pdf; done
+        echo $palette stickers 72 print/stickers-$palette.pdf
+    done
+    for kind in "" -dark; do
+        echo midnight letter$kind 72 web/.letter$kind.svg
+        for piece in avatar square; do echo midnight $piece$kind 288 social/$piece$kind.png; done
+        for piece in card banner; do echo midnight $piece$kind 144 social/$piece$kind.png; done
+        echo midnight desk$kind 144 desk/desk$kind.png
+        echo midnight phone$kind 144 desk/phone$kind.png
+    done
+    echo midnight letter 144 web/.letter.png
+    echo midnight avatar 288 web/.avatar.png
+    echo midnight maskable 288 web/.maskable.png
+}
+list | xargs -P 4 -L 1 sh -c 'typst compile --root .. --input palette=$0 --input piece=$1 --ppi $2 pieces.typ ../made/$3'
+
+uv run -q web.py
+uv run -q terminal.py
+for piece in guide templates/talk templates/report; do typst compile --root .. $piece.typ $made/${piece##*/}.pdf; done
+
+# Pages as pictures, for `site/pages/pictures.html`.
+for piece in guide templates/talk templates/report; do typst compile --root .. --ppi 110 $piece.typ "$made/pages/${piece##*/}-{p}.png"; done
+typst compile --root .. --ppi 200 --input piece=stickers pieces.typ "$made/pages/stickers-{p}.png"
+
+wait $scene
