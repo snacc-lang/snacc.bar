@@ -156,7 +156,10 @@ main h1.code { font-size: 2.3rem; overflow-wrap: anywhere; }
 }
 .expressive-code .copy button { width: 1.9rem; height: 1.9rem; }
 .expressive-code .copy button div::before { border: 0 !important; }
-@media (max-width: 48rem) { .signature { white-space: pre-wrap; overflow-wrap: anywhere; } }
+@media (max-width: 48rem) {
+    .signature { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .sl-markdown-content td code { overflow-wrap: anywhere !important; }
+}
 
 /* The search, flat and with sharp corners like the rest. */
 site-search { --sl-search-corners: 0px; }
@@ -170,3 +173,6 @@ site-search mark { background: none !important; color: var(--link) !important; f
 .pagination-links a { padding: 1rem 0 !important; border: 0 !important; border-radius: 0 !important; }
 .pagination-links a:hover .link-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .pagination-links .link-title { font-size: 1.25rem !important; }
+.sidebar-content .site-links { flex-wrap: wrap; gap: 0 1.6rem; }
+.mobile-preferences { border-color: var(--hair) !important; }
+.sidebar-content .site-links a { padding-block: 0.6rem; }

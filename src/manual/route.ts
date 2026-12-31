@@ -19,19 +19,25 @@ function folded(entries: Entries): Entries {
   })
 }
 
-/** A module that the contents do not have is shown with those beside it, since all of them on every page would be more than the page. */
+/** What the contents do not have, as most modules, is shown with what is beside it, since all of it on every page would be more than the page. */
 export const onRequest = defineRouteMiddleware(async context => {
   const route = context.locals.starlightRoute
   route.sidebar = folded(route.sidebar)
-  const { entry, sidebar } = route
-  if (entry.data.lead === undefined || isThere(sidebar)) return
+  const { entry, sidebar, pagination } = route
+  const pages = await getCollection('docs')
+  const title = (id: string) => pages.find(page => page.id === id)?.data.title
+  // An index is called an overview in its group, and says nothing on its own.
+  for (const link of [pagination.prev, pagination.next]) if (link) link.label = title(link.href.replaceAll(/^\/|\/$/g, '')) ?? link.label
+  if (isThere(sidebar)) return
   const above = entry.id.slice(0, entry.id.lastIndexOf('/') + 1)
-  const beside = (await getCollection('docs', ({ id }) => id.startsWith(above) && !id.slice(above.length).includes('/'))).toSorted((a, b) => (a.id < b.id ? -1 : 1))
+  const beside = pages.filter(({ id }) => id.startsWith(above) && !id.slice(above.length).includes('/')).toSorted((a, b) => (a.id < b.id ? -1 : 1))
+  if (beside.length < 2) return
+  const short = (name: string) => (entry.data.lead === undefined ? name : (name.split('.').at(-1) ?? name))
   sidebar.push({
     type: 'group',
-    label: above.split('/').slice(1, -1).join('.'),
+    label: title(above.slice(0, -1)) ?? above.split('/').slice(1, -1).join('/'),
     collapsed: false,
     badge: undefined,
-    entries: beside.map(({ id, data }) => ({ type: 'link', label: data.title.split('.').at(-1) ?? data.title, href: `/${id}/`, isCurrent: id === entry.id, badge: undefined, attrs: {} })),
+    entries: beside.map(({ id, data }) => ({ type: 'link', label: short(data.title), href: `/${id}/`, isCurrent: id === entry.id, badge: undefined, attrs: {} })),
   })
 })

@@ -38,7 +38,7 @@ const table = (title: string, entries: Entry[]) =>
 
 function described(manual: Manual, module: Module, entry: Entry, depth: number): string {
   const lead = (type: string, front: string) => leads(manual, module, type, front)
-  const source = h('a', { class: 'source', href: `${words.source}/blob/main/${HOME}/${entry.at.file}#L${entry.at.line}`, ariaLabel: `Source of ${entry.name}` }, 'source')
+  const source = h('a', { class: 'source', dataPagefindIgnore: '', href: `${words.source}/blob/main/${HOME}/${entry.at.file}#L${entry.at.line}`, ariaLabel: `Source of ${entry.name}` }, 'source')
   const head = hastToHtml(h('div', { class: 'says' }, [signature(entry.name, entry.says, lead), source]))
   return [`<section class="entry depth-${depth}">`, `${'#'.repeat(depth)} \`${entry.name}\``, head, entry.doc, '</section>'].filter(Boolean).join('\n\n')
 }
