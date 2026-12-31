@@ -23,21 +23,27 @@ jobs:
         with: { path: snacc.bar, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { repository: snacc-lang/snacc, path: snacc, persist-credentials: false }
-      - name: What the pictures and the pages are made with
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with: { package_json_file: snacc.bar/package.json }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: pnpm, cache-dependency-path: snacc.bar/pnpm-lock.yaml }
+      - name: What the pictures are made with
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends potrace fontconfig fonts-texgyre fonts-lmodern >/dev/null
-          get() { curl -fsSL -o "$1" "$3" && echo "$2  $1" | sha256sum -c; }
+          sudo apt-get install -y -qq --no-install-recommends fontconfig fonts-texgyre fonts-lmodern >/dev/null
           cd "$RUNNER_TEMP" && mkdir -p tools
-          get typst.tar.xz a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
-          get uv.tar.gz 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9 https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz
-          get tree-sitter.gz 20a1f39ec1c45f2211492dcb8881c802b643b554bb196869a29ac3778277fa77 https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.0/tree-sitter-linux-x64.gz
+          curl -fsSL -o typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  typst.tar.xz" | sha256sum -c
           tar -xJf typst.tar.xz --strip-components 1 -C tools
-          tar -xzf uv.tar.gz --strip-components 1 -C tools
-          gzip -dc tree-sitter.gz > tools/tree-sitter
-          chmod +x tools/tree-sitter
           echo "$PWD/tools" >> "$GITHUB_PATH"
       - run: snacc/build
-      - run: python3 snacc.bar/site/check.py snacc
-      - run: snacc.bar/brand/draw
-      - run: python3 snacc.bar/site/pack.py snacc
+      - run: pnpm install --frozen-lockfile
+        working-directory: snacc.bar
+      - run: pnpm draw
+        working-directory: snacc.bar
+      - run: pnpm check
+        working-directory: snacc.bar
+      - run: pnpm build
+        working-directory: snacc.bar
+      - run: pnpm test
+        working-directory: snacc.bar
