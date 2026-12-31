@@ -4,7 +4,7 @@ import { own } from './guides'
 import type { Manual } from './manual'
 
 /** The languages of blocks that are snacc: those without a name, and the programs that the suite of snacc runs. */
-const SNACC = new Set(['', 'test', 'tests', 'parts'])
+const SNACC = new Set(['', 'test', 'tests', 'parts', 'wrong'])
 
 /** Makes the Markdown of a checkout fit the site: headings have their names, code leads to what it names, and has its colours. */
 export function fitted(manual: Manual): MdastPluginEntry {
