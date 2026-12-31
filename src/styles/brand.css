@@ -1,0 +1,30 @@
+/* The typefaces and what the colours of brand/palettes.json are for. TeX Gyre Schola and Latin Modern are free, under the GUST Font License. */
+@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "snacc mono"; src: url("../assets/fonts/mono-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+    color-scheme: light dark;
+    --serif: "snacc serif", "Century Schoolbook", Georgia, serif;
+    --mono: "snacc mono", ui-monospace, monospace;
+    --ground: light-dark(var(--paper), var(--ink));
+    --text: light-dark(var(--ink), var(--paper));
+    --link: light-dark(var(--accent), var(--glow));
+    --quiet: color-mix(in srgb, var(--text) 74%, var(--ground));
+    --hair: color-mix(in srgb, var(--text) 24%, transparent);
+    --tint: light-dark(color-mix(in srgb, var(--glow) 13%, var(--paper)), color-mix(in srgb, var(--paper) 8%, var(--ink)));
+}
+html { font-size: clamp(100%, 0.7rem + 0.38vw, 140%); -webkit-text-size-adjust: 100%; }
+/* Below everything that a page has to say itself. */
+@layer brand, starlight;
+@layer brand {
+    body { background: var(--ground); color: var(--text); font-family: var(--serif); }
+    a { color: var(--link); }
+    code, pre { font-family: var(--mono); }
+}
+::selection { background: var(--glow); color: var(--ink); }
+.code-word { color: var(--code-word); }
+.code-text { color: var(--code-text); }
+.code-type { color: var(--code-type); }
+.code-note { opacity: 0.7; }

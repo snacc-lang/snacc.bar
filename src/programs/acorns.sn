@@ -1,0 +1,5 @@
+main := (sys: System) {
+    mut acorns := 0
+    for day in 1..11 { acorns += day }
+    sys.stdout.print("the chipmunk has {acorns} acorns")
+}

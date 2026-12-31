@@ -1,0 +1,6 @@
+---
+import { nav } from '../../site/links'
+---
+<nav class="site-links" aria-label="Site">
+  {nav.map(({ label, to }) => <a href={to} aria-current={to === '/manual/' ? 'page' : undefined}>{label}</a>)}
+</nav>

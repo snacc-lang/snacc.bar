@@ -1,0 +1,5 @@
+---
+import Head from '../Head.astro'
+const { id, data } = Astro.locals.starlightRoute.entry
+---
+<Head page={{ path: `/${id}/`, title: data.full, about: data.description }} />

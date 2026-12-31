@@ -8,26 +8,40 @@ The website and the brand of [snacc](https://github.com/snacc-lang/snacc), a fri
 | Path | What's in it |
 |---|---|
 | `words.toml` | the name, the headline and what each page says about itself. Change them here, nowhere else |
+| `src/` | the pages, with [Astro](https://astro.build). `src/manual` turns a snacc checkout into the docs, with [Starlight](https://starlight.astro.build) |
 | `brand/` | colours, the engraving, the guide, templates for slides and documents |
-| `site/` | the pages (`site/pages`) and the scripts that check them and pack them |
-| `made/` | everything the two above produce. Only a few files are committed |
-
+| `made/` | what `brand/` produces. Only a few files are committed |
+| `tests/` | checks of the built site, against the real compiler |
 
 ## Building it
 
-You need a checkout of snacc with its compiler built (`./build` in there), since the docs come from it.
+You need Node 24, pnpm, [Typst](https://typst.app), and a checkout of snacc next to this one with its compiler built (`./build` in there), since the docs come from it.
 
 ```sh
-./brand/draw                 # all pictures, about 40 seconds
-python3 site/check.py ../snacc  # are the pages still true?
-python3 site/pack.py ../snacc   # the whole site, in made/site
+pnpm install
+pnpm draw     # all pictures, a few seconds
+pnpm build    # the whole site, in dist
+pnpm test     # is it still true?
 ```
 
-`check.py` compiles and runs the programs on the front page, then compares what they print with what the page says (the language still changes, this breaks more often than you'd think). A second argument picks another compiler than `../snacc/bin/snacc`.
+`pnpm dev` shows it while you work, `pnpm check` looks at the types and the style. Set `SNACC` if your checkout lives somewhere else than `../snacc`, and `SNACC_COMPILER` for another compiler than its `bin/snacc`.
 
-`draw` wants [Typst](https://typst.app), [uv](https://docs.astral.sh/uv), potrace, fontconfig, TeX Gyre Schola and Latin Modern. `check.py` and `pack.py` want Python 3.12 and [tree-sitter](https://tree-sitter.github.io).
+The build runs the programs on the front page and puts in what they print, so the page can't lie about that. The tests check the rest: the messages, the sizes, the commands, every link, and that each page says what it is (the language still changes, this breaks more often than you'd think).
+
+`draw` also wants TeX Gyre Schola and Latin Modern installed.
 
 Need a card for a post? `./brand/title "Title" "Note" card.png`. For slides, copy `brand/templates/talk.typ` and run `typst compile --root . brand/templates/talk.typ`.
+
+## Where the chipmunks come from
+
+`brand/cut/plate.jpg` is a scan of the engraving. Some things were made from it once, and only the results are here:
+
+- The cut-outs next to it (`pair.png`, `single.png`, `third.png`, `acorns.png`) are from SAM 2.1, which found the animals, and ViTMatte, which did the fur hair by hair.
+- The prints in `brand/cut/prints` are those cut-outs traced with potrace, once for light and once for dark grounds.
+- The layers of the front page (`src/assets/scene`) are the same scan, taken apart into the forest and the animals.
+- The braille chipmunk is `src/assets/brand/chipmunk.txt`.
+
+The favicon is the `letter` piece of `brand/pieces.typ`. If the engraving or the colours change, these have to be made again.
 
 ## License
 
@@ -35,4 +49,4 @@ The code is under the Boost Software License 1.0, see [LICENSE](LICENSE).
 
 The chipmunks were engraved by Gustav Mützel (1839 to 1893) for Brehms Tierleben, and the engraving is in the public domain.
 
-The fonts are TeX Gyre Schola and Latin Modern Mono, under the [GUST Font License](brand/GUST-FONT-LICENSE.txt). The ones in `made/web` are the same fonts, converted to WOFF2.
+The fonts are TeX Gyre Schola and Latin Modern Mono, under the [GUST Font License](brand/GUST-FONT-LICENSE.txt). The ones in `src/assets/fonts` are the same fonts, most of them converted to WOFF2.

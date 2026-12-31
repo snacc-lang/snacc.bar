@@ -1,0 +1,39 @@
+---
+// What every page says of itself to browsers, search engines and previews, and the look that all share.
+import '../styles/brand.css'
+import bold from '../assets/fonts/schola-bold.woff2?url'
+import regular from '../assets/fonts/schola-regular.woff2?url'
+import { about, address, facts, preview, titled, type Page } from '../site/head'
+import { ink, paper, variables } from '../site/palette'
+import { words } from '../site/words'
+
+interface Props { page: Page }
+const { page } = Astro.props
+const card = preview(page)
+const tags = {
+  'og:type': page.path === '/' ? 'website' : 'article', 'og:url': address(page), 'og:site_name': words.name, 'og:title': page.title, 'og:description': about(page),
+  'og:image': card.href, 'og:image:type': 'image/png', 'og:image:width': card.width, 'og:image:height': card.height, 'og:image:alt': card.alt,
+}
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titled(page)}</title>
+<meta name="description" content={about(page)}>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={paper.hex}>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={ink.hex}>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href={regular} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={bold} as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={variables}></style>
+{page.lost ? <meta name="robots" content="noindex"> : (
+  <>
+    <link rel="canonical" href={address(page)}>
+    <link rel="sitemap" href="/sitemap-index.xml">
+    {Object.entries(tags).map(([property, content]) => <meta property={property} content={String(content)}>)}
+    <meta name="twitter:card" content="summary_large_image">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(facts(page)).replaceAll('</', '<\\/')} />
+  </>
+)}

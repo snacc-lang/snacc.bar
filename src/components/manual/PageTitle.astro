@@ -1,0 +1,40 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data'
+import { PAGE_TITLE_ID } from './title'
+
+const { entry, sidebar } = Astro.locals.starlightRoute
+
+type Entries = StarlightRouteData['sidebar']
+/** The groups that the page is in, from the outermost. */
+function trail(entries: Entries): Entries | undefined {
+  for (const one of entries) {
+    if (one.type === 'link') {
+      if (one.isCurrent) return []
+      continue
+    }
+    const below = trail(one.entries)
+    if (below) return [one, ...below]
+  }
+  return undefined
+}
+const above = (trail(sidebar) ?? []).map(group => ({ label: group.label, to: group.type === 'group' ? group.entries.find(one => one.type === 'link')?.href : group.href }))
+const isStart = entry.id === 'manual'
+---
+{above.length > 0 && <nav class="trail" aria-label="Where this page is"><ol>{above.map(({ label, to }) => <li>{to ? <a href={to}>{label}</a> : label}</li>)}</ol></nav>}
+<h1 id={PAGE_TITLE_ID} class:list={{ code: entry.data.lead !== undefined }}>{entry.data.title}</h1>
+{entry.data.lead && <p class="lead">{entry.data.lead.split('`').map((part, i) => i % 2 ? <code>{part}</code> : part)}</p>}
+{isStart && <button class="ask" data-ask>Search the manual <kbd>Ctrl K</kbd></button>}
+<script>
+  // The same search as that of the header.
+  document.querySelector('[data-ask]')?.addEventListener('click', event => {
+    event.stopPropagation()
+    document.querySelector<HTMLButtonElement>('button[data-open-modal]')?.click()
+  })
+  // A slash opens it too, as on most sites with documentation.
+  addEventListener('keydown', event => {
+    const typing = event.target instanceof HTMLElement && event.target.matches('input, textarea, [contenteditable]')
+    if (event.key !== '/' || typing) return
+    event.preventDefault()
+    document.querySelector<HTMLButtonElement>('button[data-open-modal]')?.click()
+  })
+</script>

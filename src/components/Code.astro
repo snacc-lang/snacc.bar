@@ -1,0 +1,11 @@
+---
+// Coloured code, with a line of its own for each line of a program.
+import type { Part } from '../site/code'
+
+interface Props { lines: Part[][]; class: string; numbered?: boolean }
+const { lines, class: name, numbered = false } = Astro.props
+const inner = lines.map(line => line.map(({ text, kind }) => ({ text, name: kind?.split(' ').map(one => (one === 'under' ? one : `code-${one}`)).join(' ') })))
+---
+<pre class={name} tabindex="0">{inner.map((line, i) => numbered
+  ? <span>{line.map(({ text, name }) => name ? <i class={name}>{text}</i> : text)}</span>
+  : <>{i > 0 && '\n'}{line.map(({ text, name }) => name ? <i class={name}>{text}</i> : text)}</>)}</pre>

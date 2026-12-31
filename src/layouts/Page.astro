@@ -1,0 +1,25 @@
+---
+// A page beside the manual: the front, the brand, and what is not there.
+import '../styles/site.css'
+import Footer from '../components/Footer.astro'
+import Head from '../components/Head.astro'
+import type { Page } from '../site/head'
+import { nav } from '../site/links'
+import { words } from '../site/words'
+
+interface Props { page: Page }
+const { page } = Astro.props
+const front = page.path === '/'
+---
+<!doctype html>
+<html lang="en">
+  <head><Head {page} /></head>
+  <body class:list={{ front }}>
+    <nav aria-label="Site">
+      {front ? <p>{words.line.replace(/\.$/, '')}</p> : <a class="word" href="/">{words.name}</a>}
+      {nav.map(({ label, to }) => <a href={front ? to.replace(/^\/#/, '#') : to} aria-current={to === page.path ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>

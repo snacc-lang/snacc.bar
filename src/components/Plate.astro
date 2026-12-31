@@ -1,0 +1,15 @@
+---
+// A print in the two colours of the day and of the night. The largest one stays as it was drawn.
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
+interface Props { light: ImageMetadata; dark: ImageMetadata; alt: string; widths: number[]; sizes: string; class?: string; loading?: 'lazy' | 'eager' }
+const { light, dark, alt, widths, sizes, class: name, loading = 'eager' } = Astro.props
+
+async function sources(src: ImageMetadata) {
+  const smaller = await Promise.all(widths.filter(width => width < src.width).map(async width => `${(await getImage({ src, width, format: 'webp', quality: 82 })).src} ${width}w`))
+  return [...smaller, `${src.src} ${src.width}w`].join(', ')
+}
+const [day, night] = await Promise.all([sources(light), sources(dark)])
+---
+<picture class={name}><source media="(prefers-color-scheme: dark)" srcset={night} {sizes}><img src={light.src} srcset={day} {sizes} {alt} width={light.width} height={light.height} {loading}></picture>

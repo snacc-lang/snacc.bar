@@ -1,0 +1,105 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import chipmunk from '../assets/brand/chipmunk.txt?raw'
+import Page from '../layouts/Page.astro'
+import { accent, glow, ink, paper } from '../site/palette'
+import { words } from '../site/words'
+
+const drawn = import.meta.glob<{ default: ImageMetadata }>('/made/**/*.png', { eager: true })
+/** The picture that `brand/draw` made, small enough for a tile. */
+function picture(name: string): ImageMetadata {
+  const found = drawn[`/made/${name}.png`]
+  if (!found) throw new Error(`brand/draw has not made made/${name}.png yet`)
+  return found.default
+}
+
+const colours = [
+  { class: 'on-ink', colour: ink, use: 'Text on light, dark background' },
+  { class: 'on-paper', colour: paper, use: 'Light background, text on dark' },
+  { class: 'on-accent', colour: accent, use: 'Links and captions, on light' },
+  { class: 'on-glow', colour: glow, use: 'Links and captions, on dark' },
+]
+const palettes = [{ name: 'midnight', title: 'Midnight', note: 'Default palette' }, { name: 'mono', title: 'Mono', note: 'One-colour use' }]
+const pieces = [
+  { file: 'logo', name: 'Logo' }, { file: 'small', name: 'Logo, small', alt: 'Small logo' }, { file: 'word', name: 'Wordmark' },
+  { file: 'pair', name: 'Pair' }, { file: 'single', name: 'Single' }, { file: 'portrait', name: 'Portrait' },
+]
+const media: { name: string; file: string; shows?: string; others: Record<string, string> }[] = [
+  { name: 'Link preview', file: 'social/card.png', others: { Dark: 'social/card-dark.png' } },
+  { name: 'Banner', file: 'social/banner.png', others: { Dark: 'social/banner-dark.png' } },
+  { name: 'Wallpaper', file: 'desk/desk-dark.png', others: { Light: 'desk/desk.png', Phone: 'desk/phone.png', 'Phone, dark': 'desk/phone-dark.png' } },
+  { name: 'Guide', file: 'guide.pdf', shows: 'pages/guide-3', others: {} },
+  { name: 'Slides', file: 'talk.pdf', shows: 'pages/talk-1', others: {} },
+  { name: 'Report', file: 'report.pdf', shows: 'pages/report-1', others: {} },
+]
+const prints: { name: string; file: string; shows: string; night?: boolean; others: Record<string, string> }[] = [
+  { name: 'Stickers', file: 'print/stickers-midnight.pdf', shows: 'pages/stickers-3', others: { Mono: 'print/stickers-mono.pdf' } },
+  { name: 'Shirt', file: 'print/midnight-dark.pdf', shows: 'midnight/logo-dark', night: true, others: { Light: 'print/midnight.pdf', Mono: 'print/mono.pdf' } },
+]
+const tile = { width: 640, sizes: '(max-width: 34rem) 100vw, 24rem' }
+const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+---
+<Page page={{ path: '/pictures/', ...words.page.pictures }}>
+<header class="title spread">
+  <div>
+    <h1>Brand assets</h1>
+    <p>Each image links to its source file.</p>
+  </div>
+</header>
+
+<section class="kit">
+  <header><h2>Colours</h2><p>From Werner's Nomenclature of Colours</p></header>
+  <div class="colours">
+    {colours.map(({ class: name, colour, use }) => <div class={name}><b>{upper(colour.name)}</b><span>{use}<br><code>{colour.hex}</code></span></div>)}
+  </div>
+</section>
+
+{palettes.map(palette => (
+  <section class="kit">
+    <header><h2>{palette.title}</h2><p>{palette.note}</p></header>
+    <div class="tiles">
+      {pieces.map(({ file, name, alt = name }) => (
+        <figure>
+          <div class={`halves ${palette.name}`}>
+            {[{ end: '', on: 'light' }, { end: '-dark', on: 'dark' }].map(({ end, on }) => (
+              <a href={`/made/${palette.name}/${file}${end}.svg`}><Image src={picture(`${palette.name}/${file}${end}`)} alt={`${alt}, on ${on}`} width={420} /></a>
+            ))}
+          </div>
+          <figcaption><b>{name}</b><a href={`/made/${palette.name}/${file}.png`}>PNG</a><a href={`/made/${palette.name}/${file}-dark.png`}>PNG, dark</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+))}
+
+<section class="kit">
+  <header><h2>Media and templates</h2></header>
+  <div class="tiles">
+    {media.map(({ name, file, shows = file.replace('.png', ''), others }) => (
+      <figure>
+        <a href={`/made/${file}`}><Image src={picture(shows)} alt={name} {...tile} /></a>
+        <figcaption><b>{name}</b>{Object.entries(others).map(([label, to]) => <a href={`/made/${to}`}>{label}</a>)}</figcaption>
+      </figure>
+    ))}
+    <figure>
+      <div class="avatars">
+        <a href="/made/social/avatar.png"><Image src={picture('social/avatar')} alt="Avatar, round" width={320} /></a>
+        <a href="/made/social/square.png"><Image src={picture('social/square')} alt="Avatar, square" width={320} /></a>
+      </div>
+      <figcaption><b>Avatar</b><a href="/made/social/avatar-dark.png">Round, dark</a><a href="/made/social/square-dark.png">Square, dark</a><span>Round for sites that cut a circle, square for the others.</span></figcaption>
+    </figure>
+    {prints.map(({ name, file, shows, night, others }) => (
+      <figure>
+        <a href={`/made/${file}`} class:list={{ night }}><Image src={picture(shows)} alt={name} {...tile} /></a>
+        <figcaption><b>{name}</b>{Object.entries(others).map(([label, to]) => <a href={`/made/${to}`}>{label}</a>)}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="kit">
+  <header><h2>Terminal</h2><p>Braille, 64 columns</p></header>
+  <pre class="terminal" role="img" aria-label="The chipmunk, in braille">{chipmunk.trimEnd()}</pre>
+</section>
+</Page>

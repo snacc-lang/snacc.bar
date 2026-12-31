@@ -1,0 +1,12 @@
+Animal := Chipmunk | Hare
+
+eats := (animal: Animal) -> str {
+    animal is {
+        Chipmunk => "acorns"
+        Hare => "clover"
+    }
+}
+
+main := (sys: System) {
+    sys.stdout.print("a chipmunk eats {eats(Chipmunk)}")
+}

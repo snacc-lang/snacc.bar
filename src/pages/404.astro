@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro'
+import { words } from '../site/words'
+const { title, about } = words.page[404]
+---
+<Page page={{ path: '/404', title, about, lost: true }}>
+  <header class="spread title">
+    <div>
+      <h1>{title}</h1>
+      <p>{about} <a href="/">Back to the start</a>.</p>
+    </div>
+  </header>
+</Page>
