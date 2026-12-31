@@ -26,7 +26,7 @@
 // The preview of a link: 1280 by 640 pixels.
 #let card(dark, size, body, note) = {
   set page(..sheet(640pt, 320pt, dark))
-  place(right + horizon, dx: 74pt, animal("portrait", dark: dark, width: 372pt))
+  edge(dark: dark)
   place(left + top, dx: 44pt, dy: 60pt, wordmark(if size > 20pt { 44pt } else { 92pt }, fill: front(dark)))
   place(left + top, dx: 46pt, dy: if size > 20pt { 124pt } else { 156pt }, block(width: 270pt, text(font: serif, size: size, fill: front(dark), body)))
   place(left + bottom, dx: 46pt, dy: -40pt, block(width: 270pt, text(font: serif, size: 14pt, fill: if dark { glow } else { accent }, note)))

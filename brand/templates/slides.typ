@@ -13,7 +13,7 @@
   show link: set text(fill: accent)
   show heading.where(level: 1): it => { pagebreak(weak: true); block(below: 1em, text(size: 27pt, tracking: -0.02em, it.body)) }
   page(margin: 0pt, fill: ink, footer: none)[
-    #place(right + horizon, dx: 26mm, animal("portrait", dark: true, width: 150mm))
+    #edge(dark: true, dx: 26mm)
     #place(left + horizon, dx: 18mm, block(width: 112mm, text(fill: paper)[
       #par(leading: 0.45em, text(size: 34pt, weight: "bold", tracking: -0.02em, title))
       #text(size: 14pt, fill: glow, note)

@@ -22,6 +22,9 @@
   stack(spacing: -0.02 * size, box(width: wide, align(center, animal(name, dark: dark, width: 0.88 * wide))), word)
 }
 
+// The head at the right edge of a page, from top to bottom. A little larger than it, so that the ground it sits on stays outside.
+#let edge(dark: false, dx: 0pt) = place(right + top, dx: dx, animal("square", dark: dark, height: 107%))
+
 #let portrait(size) = box(width: size, height: size, fill: paper, radius: 50%, clip: true, animal("portrait", width: size))
 
 // For where an animal is too fine.

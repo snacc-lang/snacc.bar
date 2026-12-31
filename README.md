@@ -12,7 +12,6 @@ The website and the brand of [snacc](https://github.com/snacc-lang/snacc), a fri
 | `site/` | the pages (`site/pages`) and the scripts that check them and pack them |
 | `made/` | everything the two above produce. Only a few files are committed |
 
-Why things are the way they are is in [decisions](docs/decisions.md).
 
 ## Building it
 

@@ -15,7 +15,7 @@
 
 // Cover
 #page(margin: 0pt)[
-  #place(right + horizon, dx: 24mm, animal("portrait", width: 158mm))
+  #edge(dx: 24mm)
   #place(left + horizon, dx: 18mm, dy: -4mm, wordmark(82pt))
   #place(left + bottom, dx: 18mm, dy: -16mm, note[Brand guide])
 ]
