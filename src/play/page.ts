@@ -182,7 +182,6 @@ async function fetched() {
     return
   }
   turn('loading', 'Loading the compiler')
-  bar.value = 0
   try {
     machine = new Machine(await load(compiler, part => { bar.value = part }), hear)
     turn('ready')

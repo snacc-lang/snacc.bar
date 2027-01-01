@@ -195,6 +195,26 @@ describe.runIf(existsSync(MODULE))('the playground', () => {
     await context.close()
   })
 
+  test.each([1, 2])('asks a silent server once more, and then says so: silent %i times', async silent => {
+    const context = await browser.newContext(DESK)
+    const page = await context.newPage()
+    await page.clock.install()
+    let asked = 0
+    await page.route('**/*.wasm', async route => { if (++asked > silent) await route.continue() })
+    await page.goto(`${address}/play/`)
+    for (let i = 1; i <= silent; i++) {
+      await expect.poll(() => asked).toBe(i)
+      await page.clock.fastForward(LIMITS.silence + 1)
+    }
+    if (silent > 1) {
+      await page.waitForFunction(() => document.querySelector('#output')?.textContent?.includes('the server sent nothing for 10 s'))
+      await page.click('#run')
+    }
+    await page.waitForFunction(() => document.querySelector('.play')?.getAttribute('data-state') === 'ready')
+    expect(asked).toBe(silent + 1)
+    await context.close()
+  })
+
   test.each([['light', DESK], ['dark', DESK], ['light', PHONE], ['dark', PHONE]] as const)('can be read and used: %s, %j', (colorScheme, options) => visit(async page => {
     await write(page, wrong)
     await play(page)
