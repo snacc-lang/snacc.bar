@@ -2,7 +2,7 @@
   "name": "snacc.bar",
   "private": true,
   "type": "module",
-  "license": "BSL-1.0",
+  "license": "Unlicense",
   "packageManager": "pnpm@12.15.0",
   "engines": {
     "node": ">=24"

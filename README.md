@@ -51,7 +51,7 @@ The favicon is the `letter` piece of `brand/pieces.typ`. If the engraving or the
 
 ## License
 
-The code is under the Boost Software License 1.0, see [LICENSE](LICENSE).
+The code is under [the Unlicense](LICENSE).
 
 The chipmunks were engraved by Gustav Mützel (1839 to 1893) for Brehms Tierleben, and the engraving is in the public domain.
 
