@@ -1,5 +1,5 @@
 import { readdir, readFile, stat, symlink, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { install, itself, scripts, shipped, typed, windows } from '../src/programs/sessions'
 import { checkout, compiler, run } from '../src/site/checkout'
@@ -110,6 +110,13 @@ describe('what is typed works', () => {
   ])('%j', async (typing, said) => {
     const got = await session(typing)
     if (said !== undefined) expect(got).toBe(said)
+  })
+  test('the short addresses lead to the release, and nothing goes into a shell unread', async () => {
+    const rules = (await readFile('public/_redirects', 'utf8')).split('\n')
+    for (const script of scripts) expect(rules).toContain(`/${basename(script)} ${script} 302`)
+    const blind = /\|\s*(sudo\s+)?(sh|bash|zsh|iex)\b/
+    for (const text of page.texts('pre.code')) expect(text).not.toMatch(blind)
+    expect('curl https://snacc.bar | sh').toMatch(blind)
   })
   // Nobody can install what is not published, so that CI does not publish a page that says so.
   test.runIf(process.env['CI'])('and the release has what installs it', async () => {
