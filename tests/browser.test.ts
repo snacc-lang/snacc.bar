@@ -222,7 +222,7 @@ describe.runIf(existsSync(MODULE))('the playground', () => {
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
     const page = await context.newPage()
     const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-    for (const path of ['/', '/pictures/', '/manual/', '/manual/guide/coming/', '/manual/std/lists/']) {
+    for (const path of ['/', '/pictures/', '/manual/', '/manual/guide/coming/rust/', '/manual/std/lists/']) {
       await page.goto(address + path)
       expect(await wide(), path).toBe(0)
       expect(await page.locator('.expressive-code').evaluateAll(all => all.filter(({ clientWidth, parentElement }) => clientWidth > (parentElement?.clientWidth ?? 0)).length), path).toBe(0)

@@ -47,7 +47,7 @@ test('no table has a first column that takes the room of the others', () => {
 })
 
 test('a program of another language has the one in snacc beside it', () => {
-  const pairs = read('manual/guide/coming/index.html').all('div.versus').map(pair => pair.childNodes.filter(one => 'tagName' in one).length)
+  const pairs = ['rust', 'go', 'python', 'c'].flatMap(name => read(`manual/guide/coming/${name}/index.html`).all('div.versus')).map(pair => pair.childNodes.filter(one => 'tagName' in one).length)
   expect(pairs.length).toBeGreaterThan(5)
   expect(pairs.filter(count => count !== 2)).toEqual([])
 })
