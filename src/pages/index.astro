@@ -12,7 +12,7 @@ import { coloured } from '../site/code'
 import { changed, output, refusal, source } from '../site/program'
 import { printed } from '../site/terminal'
 import { words } from '../site/words'
-import { install, itself, shipped, typed } from '../programs/sessions'
+import { install, itself, shipped, typed, windows } from '../programs/sessions'
 
 // What the programs print, and what the compiler has against them, is asked while the page is made.
 const [acorns, snacks, count, basket] = await Promise.all([source('acorns'), source('snacks'), source('words'), source('basket')])
@@ -175,7 +175,7 @@ const commands = [
 <div class="text">
 <h2>Written in itself</h2>
 <p>The compiler is a snacc program, and it compiles itself in about a second.</p>
-<p>So what compiled it the first time? An older copy, the seed, which is kept in the repository. <code>./build</code> starts from it and compiles the source three times. The last two results have to be the same, byte for byte.</p>
+<p>So what compiled it the first time? An older release. The repository names it with its hash, and <code>./build</code> downloads it, checks it, and compiles the source three times. The last two results have to be the same, byte for byte.</p>
 </div>
 <div class="beside">
 <figure class="plate">
@@ -202,18 +202,22 @@ const commands = [
 <div class="lesson">
 <div class="text">
 <h2>Getting started</h2>
-<p>For now you need Linux, on x86-64 or 64-bit ARM. Get the <a href="https://github.com/snacc-lang/snacc">source</a>, build it, and put the result in your path.</p>
+<p>One line installs {words.version} on Linux, macOS or Windows. You can also <a href="/manual/contributing/building/">build it yourself</a>.</p>
 <p><code>snacc package new hello</code> makes a folder with <code>hello/main.sn</code> and a first test in it. <code>snacc test hello</code> runs the test, and <code>snacc build hello</code> writes the executable.</p>
 <p>The <a href="/manual/tour/">tour</a> shows the rest of the language on one page, and <a href="/manual/guide/coming/">coming from Rust, Go, Python or C</a> says what your habits are called here. To look around first, there is the <a href="/play/">playground</a>.</p>
 <p>snacc is young. A program from today may need a small fix tomorrow, and if something breaks or reads badly, we'd love to <a href="https://github.com/snacc-lang/snacc/issues">hear about it</a>. Have fun!</p>
 </div>
 <div class="beside">
 <figure class="plate">
-<figcaption><b>Listing 3</b> Build the compiler <Copy /></figcaption>
-<Code class="code" lines={coloured(install, 'sh')} />
+<figcaption><b>Listing 3</b> Linux and macOS <Copy /></figcaption>
+<Code class="code install" lines={coloured(install, 'sh')} />
 </figure>
 <figure class="plate">
-<figcaption><b>Listing 4</b> Your first program <Copy /></figcaption>
+<figcaption><b>Listing 4</b> Windows, in PowerShell <Copy /></figcaption>
+<Code class="code install" lines={coloured(windows, 'sh')} />
+</figure>
+<figure class="plate">
+<figcaption><b>Listing 5</b> Your first program <Copy /></figcaption>
 <Code class="code session" lines={coloured(typed, 'sh')} />
 <pre class="output" tabindex="0">hello world</pre>
 </figure>

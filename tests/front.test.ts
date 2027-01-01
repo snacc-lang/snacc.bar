@@ -1,7 +1,7 @@
 import { readdir, readFile, stat, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { install, itself, shipped, typed } from '../src/programs/sessions'
+import { install, itself, scripts, shipped, typed, windows } from '../src/programs/sessions'
 import { checkout, compiler, run } from '../src/site/checkout'
 import { changed, output, refusal, source, within } from '../src/site/program'
 import { printed } from '../src/site/terminal'
@@ -96,7 +96,7 @@ describe('the sizes', () => {
 describe('what is typed works', () => {
   const lines = typed.split('\n')
   test('as the page has it', () => {
-    expect(page.texts('pre.code')).toEqual([shipped, itself, install, typed])
+    expect(page.texts('pre.code')).toEqual([shipped, itself, install, windows, typed])
   })
   test.each([
     [itself.split('\n'), ''],
@@ -110,6 +110,12 @@ describe('what is typed works', () => {
   ])('%j', async (typing, said) => {
     const got = await session(typing)
     if (said !== undefined) expect(got).toBe(said)
+  })
+  // Nobody can install what is not published, so that CI does not publish a page that says so.
+  test.runIf(process.env['CI'])('and the release has what installs it', async () => {
+    const isThere = async (address: string) => (await fetch(address, { method: 'HEAD' })).ok
+    expect(await Promise.all(scripts.map(isThere))).toEqual(scripts.map(() => true))
+    expect(await isThere(`${scripts[0]}.nothing`)).toBe(false)
   })
   test('and what does not is told', async () => {
     await expect(session(['snacc nonsense'])).rejects.toThrow('snacc nonsense fails')

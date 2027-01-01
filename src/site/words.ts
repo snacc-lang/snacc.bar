@@ -10,6 +10,7 @@ const Words = z.object({
   about: z.string(),
   address: z.url(),
   source: z.url(),
+  version: z.string().regex(/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/),
   license: z.url(),
   card: z.object({ alt: z.string() }),
   page: z.object({ index: Page, pictures: Page, play: Page, 404: Page, manual: Page }),
