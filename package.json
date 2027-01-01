@@ -9,6 +9,7 @@
   },
   "scripts": {
     "draw": "brand/draw",
+    "playground": "node src/play/make.ts",
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && oxlint --deny-warnings",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
@@ -19,6 +20,11 @@
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/starlight": "^0.43.4",
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
     "astro": "^7.5.5",
     "github-slugger": "^2.0.0",
     "hastscript": "^9.0.3",
@@ -28,7 +34,8 @@
     "sharp": "^0.35.6",
     "shiki": "^4.8.3",
     "smol-toml": "^1.9.1",
-    "starlight-links-validator": "^0.27.2"
+    "starlight-links-validator": "^0.27.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -36,6 +43,7 @@
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.12",
     "oxlint": "^1.100.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "wrangler": "4.127.1"

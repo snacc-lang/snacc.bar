@@ -9,6 +9,7 @@ The website and the brand of [snacc](https://github.com/snacc-lang/snacc), a fri
 |---|---|
 | `words.toml` | the name, the headline and what each page says about itself. Change them here, nowhere else |
 | `src/` | the pages, with [Astro](https://astro.build). `src/manual` turns a snacc checkout into the docs, with [Starlight](https://starlight.astro.build) |
+| `src/play/` | the playground: snacc itself as a WebAssembly module, which compiles and runs programs in the browser |
 | `brand/` | colours, the engraving, the guide, templates for slides and documents |
 | `made/` | what `brand/` produces. Only a few files are committed |
 | `tests/` | checks of the built site, against the real compiler |
@@ -20,6 +21,7 @@ You need Node 24, pnpm, [Typst](https://typst.app), and a checkout of snacc next
 ```sh
 pnpm install
 pnpm draw     # all pictures, a few seconds
+pnpm playground   # the compiler for /play/, half a minute
 pnpm build    # the whole site, in dist
 pnpm test     # is it still true?
 ```
@@ -27,6 +29,8 @@ pnpm test     # is it still true?
 `pnpm dev` shows it while you work, `pnpm check` looks at the types and the style. Set `SNACC` if your checkout lives somewhere else than `../snacc`, and `SNACC_COMPILER` for another compiler than its `bin/snacc`.
 
 The build runs the programs on the front page and puts in what they print, so the page can't lie about that. The tests check the rest: the messages, the sizes, the commands, every link, and that each page says what it is (the language still changes, this breaks more often than you'd think).
+
+Without `pnpm playground` everything else still works, and `/play/` says what it lacks. Run it again when your checkout has a newer compiler. The tests of the page want a browser, which `pnpm exec playwright-core install --only-shell chromium` gets.
 
 `draw` also wants TeX Gyre Schola and Latin Modern installed.
 

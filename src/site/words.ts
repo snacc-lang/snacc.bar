@@ -12,7 +12,7 @@ const Words = z.object({
   source: z.url(),
   license: z.url(),
   card: z.object({ alt: z.string() }),
-  page: z.object({ index: Page, pictures: Page, 404: Page, manual: Page }),
+  page: z.object({ index: Page, pictures: Page, play: Page, 404: Page, manual: Page }),
 })
 
 export const words = Words.parse(parse(readFileSync('words.toml', 'utf8')))

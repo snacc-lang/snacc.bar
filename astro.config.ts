@@ -5,6 +5,8 @@ import links from 'starlight-links-validator'
 import { Manual } from './src/manual/manual'
 import { anchored, fitted } from './src/manual/plugin'
 import { sidebar } from './src/manual/sidebar'
+import { opened } from './src/play/opened'
+import { isolated, playground } from './src/play/plugin'
 import { snacc } from './src/site/code'
 import { theme } from './src/site/palette'
 import { policy } from './src/site/policy'
@@ -16,6 +18,8 @@ const nothing = './src/components/manual/Nothing.astro'
 export default defineConfig({
   site: words.address,
   trailingSlash: 'always',
+  // As `public/_headers` has it for the playground, so that it is the same while somebody works on it.
+  server: { headers: isolated },
   // A style within a page needs a hash in the policy.
   build: { inlineStylesheets: 'never' },
   markdown: { processor: satteri({ mdastPlugins: [fitted(manual)], hastPlugins: anchored(), features: { smartPunctuation: false, attributes: true } }) },
@@ -38,6 +42,7 @@ export default defineConfig({
       sidebar: sidebar(manual),
       plugins: [links()],
       expressiveCode: {
+        plugins: [opened()],
         themes: [theme('day', 'calm'), theme('night', 'calm')],
         useStarlightDarkModeSwitch: false,
         themeCssSelector: false,
@@ -52,6 +57,7 @@ export default defineConfig({
         },
       },
     }),
+    playground(),
     policy(),
   ],
 })

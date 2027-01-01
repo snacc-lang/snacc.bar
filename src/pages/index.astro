@@ -1,5 +1,6 @@
 ---
 import Code from '../components/Code.astro'
+import Open from '../components/Open.astro'
 import Plate from '../components/Plate.astro'
 import Page from '../layouts/Page.astro'
 import forestDark from '../assets/scene/forest-dark.webp'
@@ -61,7 +62,7 @@ const missing = await refusal(changed(animals, /\n +Hare +=>.*/, ''))
 <details><summary>Answer</summary><p>Write <code>1..4</code>. It prints "{await output(changed(acorns, '1..11', '1..4'))}", which is 1 + 2 + 3.</p></details></div>
 </div>
 <figure class="plate">
-<figcaption><b>Program 1.</b> Ten days of acorns.</figcaption>
+<figcaption><b>Program 1.</b> Ten days of acorns. <Open text={acorns} /></figcaption>
 <Code class="listing" lines={coloured(acorns)} numbered />
 <pre class="output" tabindex="0">{await output(acorns)}</pre>
 </figure>
@@ -78,7 +79,7 @@ const missing = await refusal(changed(animals, /\n +Hare +=>.*/, ''))
 <details><summary>Answer</summary><p>No. A match has to have an answer for every animal, and the compiler tells you which one you forgot:</p><Code class="message" lines={printed(missing)} /></details></div>
 </div>
 <figure class="plate">
-<figcaption><b>Program 2.</b> What animals eat.</figcaption>
+<figcaption><b>Program 2.</b> What animals eat. <Open text={animals} /></figcaption>
 <Code class="listing" lines={coloured(animals)} numbered />
 <pre class="output" tabindex="0">{await output(animals)}</pre>
 <p>The hare is a wave to <a href="https://harelang.org">Hare</a>, whose mascot we like very much.</p>
@@ -93,7 +94,7 @@ const missing = await refusal(changed(animals, /\n +Hare +=>.*/, ''))
 <p>The name behind it, <code>change.name.immutable</code>, is the same every time. <code>snacc explain change.name.immutable</code> tells you more, and so does <a href="/manual/errors/#change.name.immutable">its page</a>.</p>
 </div>
 <figure class="plate">
-<figcaption><b>Message 1.</b> A forgotten <code>mut</code>.</figcaption>
+<figcaption><b>Message 1.</b> A forgotten <code>mut</code>. <Open text={changed(acorns, 'mut acorns', 'acorns')} /></figcaption>
 <Code class="message" lines={printed(forgotten)} />
 </figure>
 </section>

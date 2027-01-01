@@ -1,0 +1,8 @@
+---
+// A link that opens a program in the playground.
+import { address } from '../play/opened'
+
+interface Props { text: string }
+const { text } = Astro.props
+---
+<a class="open" href={await address(text)} title="Open in the playground" aria-label="Open in the playground"></a>

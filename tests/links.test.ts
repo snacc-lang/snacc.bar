@@ -24,6 +24,8 @@ function dead(from: string, page: Page): string[] {
     const { pathname, hash } = new URL(href, `${words.address}${from}`)
     const there = names.get(pathname)
     if (!there) return !isFile(pathname)
+    // A link to the playground has a program there, which its own tests read.
+    if (pathname === '/play/' && hash.startsWith('#code=')) return false
     return hash !== '' && hash !== '#' && !there.has(part(hash.slice(1)))
   })
 }
@@ -53,12 +55,6 @@ test('each old address leads to a page', () => {
   expect(astray('/old /manual/nowhere/ 301\n/manual/tour /manual/ 301')).toHaveLength(2)
 })
 
-test('only the source of snacc is linked on GitHub', () => {
-  const others = (all: Iterable<Page>) => [...all].flatMap(page => page.all('a')).map(one => attribute(one, 'href') ?? '').filter(to => to.startsWith('https://github.com/') && to !== words.source && !to.startsWith(`${words.source}/`))
-  expect(others(['/', '/pictures/'].flatMap(path => pages.get(path) ?? []))).toEqual([])
-  expect(others([new Page('<a href="https://github.com/somebody/snacc">a</a>')])).toHaveLength(1)
-})
-
 /** The rules that the host leaves out: from the first with a star on it counts all as such, and takes 100 of them. */
 const dropped = (rules: string) => {
   const all = rules.split('\n').filter(line => line.startsWith('/'))
@@ -69,4 +65,10 @@ const dropped = (rules: string) => {
 test('the host takes every old address', () => {
   expect(dropped(readFileSync(join(DIST, '_redirects'), 'utf8'))).toEqual([])
   expect(dropped(`/a/* /b/ 301\n${'/c /d/ 301\n'.repeat(100)}`)).toHaveLength(1)
+})
+
+test('only the source of snacc is linked on GitHub', () => {
+  const others = (all: Iterable<Page>) => [...all].flatMap(page => page.all('a')).map(one => attribute(one, 'href') ?? '').filter(to => to.startsWith('https://github.com/') && to !== words.source && !to.startsWith(`${words.source}/`))
+  expect(others(['/', '/pictures/'].flatMap(path => pages.get(path) ?? []))).toEqual([])
+  expect(others([new Page('<a href="https://github.com/somebody/snacc">a</a>')])).toHaveLength(1)
 })

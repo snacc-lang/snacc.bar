@@ -41,6 +41,11 @@ jobs:
       - run: snacc/build
       - run: pnpm install --frozen-lockfile
         working-directory: snacc.bar
+      # The compiler for the playground comes from the same checkout as the docs.
+      - run: pnpm playground
+        working-directory: snacc.bar
+      - run: pnpm exec playwright-core install --with-deps --only-shell chromium
+        working-directory: snacc.bar
       - run: pnpm draw
         working-directory: snacc.bar
       - run: pnpm check

@@ -3,8 +3,8 @@ import { words } from './words'
 export const nav = [
   { label: 'Introduction', to: '/#introduction' },
   { label: 'Getting started', to: '/#start' },
+  { label: 'Playground', to: '/play/' },
   { label: 'Documentation', to: '/manual/' },
-  { label: 'Brand', to: '/pictures/' },
   { label: 'Source', to: words.source },
 ]
 

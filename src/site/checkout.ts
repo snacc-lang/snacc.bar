@@ -16,8 +16,8 @@ for (const path of [join(checkout, 'docs/README.md'), compiler]) {
 export type Said = { code: number; out: string; error: string }
 
 /** What a command says, also when it fails. */
-export async function run(command: string, args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv } = {}): Promise<Said> {
-  const how = { ...options, env: { ...process.env, ...options.env }, timeout: 30_000, maxBuffer: 64 * 1024 * 1024 }
+export async function run(command: string, args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv; timeout?: number } = {}): Promise<Said> {
+  const how = { timeout: 30_000, ...options, env: { ...process.env, ...options.env }, maxBuffer: 64 * 1024 * 1024 }
   try {
     const { stdout, stderr } = await exec(command, args, how)
     return { code: 0, out: stdout, error: stderr }

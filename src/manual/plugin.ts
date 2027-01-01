@@ -1,10 +1,13 @@
 import { satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri'
 import type { HastPluginEntry, MdastPluginDefinition, MdastPluginEntry } from 'satteri'
 import { own } from './guides'
+import { RUNS } from '../play/opened'
+import { isWhole } from '../play/whole'
 import type { Manual } from './manual'
 
 /** The languages of blocks that are snacc: those without a name, and the programs that the suite of snacc runs. */
-const SNACC = new Set(['', 'test', 'tests', 'parts', 'wrong'])
+const PART = 'parts'
+const SNACC = new Set(['', 'snacc', 'sn', 'test', 'tests', PART, 'wrong'])
 
 /** Makes the Markdown of a checkout fit the site: headings have their names, code leads to what it names, and has its colours. */
 export function fitted(manual: Manual): MdastPluginEntry {
@@ -21,7 +24,9 @@ export function fitted(manual: Manual): MdastPluginEntry {
       if (to) context.replaceNode(node, { type: 'link', url: to, children: [{ type: 'inlineCode', value: node.value }] })
     },
     code(node, context) {
-      if (SNACC.has(node.lang ?? '')) context.setField(node, 'lang', 'snacc')
+      if (!SNACC.has(node.lang ?? '')) return
+      if (node.lang !== PART && isWhole(node.value)) context.setField(node, 'meta', RUNS)
+      context.setField(node, 'lang', 'snacc')
     },
   }
   return plugin

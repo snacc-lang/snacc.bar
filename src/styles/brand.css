@@ -16,7 +16,7 @@
         --link: light-dark(var(--accent), var(--glow));
         --quiet: color-mix(in srgb, var(--text) 74%, var(--ground));
         --hair: color-mix(in srgb, var(--text) 24%, transparent);
-        --tint: light-dark(color-mix(in srgb, var(--glow) 13%, var(--paper)), color-mix(in srgb, var(--paper) 8%, var(--ink)));
+        --tint: light-dark(color-mix(in srgb, var(--glow) 13%, var(--paper)), color-mix(in srgb, var(--paper) 6%, var(--ink)));
     }
     html { font-size: clamp(100%, 0.7rem + 0.38vw, 140%); -webkit-text-size-adjust: 100%; }
     body { background: var(--ground); color: var(--text); font-family: var(--serif); }
@@ -28,3 +28,10 @@
 .code-text { color: var(--code-text); }
 .code-type { color: var(--code-type); }
 .code-note { opacity: 0.7; }
+/* Opens a program in the playground. */
+.open { position: relative; display: inline-grid; place-items: center; width: 2rem; height: 2rem; color: var(--quiet); text-decoration: none; vertical-align: middle; }
+.open::before { content: ""; width: 1rem; height: 1rem; background: currentColor; mask: url("../assets/play.svg") center / contain no-repeat; }
+/* As large as a finger. */
+.open::after { content: ""; position: absolute; inset: -0.375rem; }
+.open:hover { color: var(--link); }
+.open:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }

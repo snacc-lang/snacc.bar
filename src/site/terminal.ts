@@ -1,4 +1,4 @@
-import type { Part } from './code'
+import type { Part } from './parts'
 
 // What the colours of the compiler are on a page, which has three and a quiet one.
 const COLOURS: Record<string, string | undefined> = { 31: 'word', 35: 'word', 32: 'text', 33: 'text', 34: 'note', 36: 'type' }

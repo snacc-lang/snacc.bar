@@ -22,6 +22,10 @@ about = "Everything about snacc: how to install it, a tour in short programs, a 
 title = "The snacc brand"
 about = "The chipmunks of snacc, to take along: logos, colours, wallpapers, stickers and templates."
 
+[page.play]
+title = "Playground"
+about = "Write a snacc program and run it in your browser. Nothing is sent anywhere."
+
 [page.404]
 title = "Not found"
 about = "There is no page at this address."

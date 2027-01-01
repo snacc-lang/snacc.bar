@@ -83,6 +83,7 @@ section.spread { padding-block: 3rem 3.5rem; border-top: 1px solid var(--hair); 
 /* The right page stays in sight while the left one is read. */
 .plate, details { container-type: inline-size; }
 .plate { align-self: start; position: sticky; top: 2rem; display: grid; gap: 1.1rem; padding-top: 0.55rem; font-size: 0.94rem; line-height: 1.5; }
+.plate .open { float: right; margin: -0.25rem -0.5rem -0.25rem 0; }
 /* A message is 64 characters wide at most, and is never cut off. On a phone it wraps. */
 .plate pre, details pre { --side: 1.2rem; overflow-x: auto; padding: 1rem var(--side); background: var(--tint); font-size: min(1.04rem, (100cqi - 2*var(--side)) / 27.8); line-height: 1.5; }
 .plate .message, details .message { font-size: min(1.04rem, (100cqi - 2*var(--side)) / 34); line-height: 1.32; }

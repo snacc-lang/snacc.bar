@@ -10,6 +10,12 @@
 .expressive-code [data-language="output"] code::before { content: "Output"; display: block; padding-inline: var(--space-4); color: var(--quiet); font-family: var(--serif); font-size: var(--small); }
 .expressive-code:has([data-language="output"]) .copy { display: none; }
 
+/* A program opens in the playground, beside where it is copied. */
+.expressive-code .frame:has(.open) { position: relative; }
+.expressive-code .open { position: absolute; top: var(--space-2); right: var(--space-2); }
+.expressive-code .frame:has(.open) .copy { inset-inline-end: var(--space-12); }
+.expressive-code .frame:has(.open) .ec-line:first-child .code { padding-inline-end: calc(2 * var(--space-12)); }
+
 .expressive-code .copy button { width: 2rem; height: 2rem; }
 .expressive-code .copy button div::before { border: 0 !important; }
 @media (hover: hover) {

@@ -1,6 +1,6 @@
 ---
 // Coloured code, with a line of its own for each line of a program.
-import type { Part } from '../site/code'
+import type { Part } from '../site/parts'
 
 interface Props { lines: Part[][]; class: string; numbered?: boolean }
 const { lines, class: name, numbered = false } = Astro.props

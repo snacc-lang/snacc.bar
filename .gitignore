@@ -2,6 +2,8 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+# `pnpm playground` makes the compiler in there.
+built/
 # `brand/draw` makes these. Kept is only what is shown without drawing.
 made/*
 !made/midnight/
