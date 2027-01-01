@@ -24,6 +24,10 @@ about = "Install snacc, take the tour, and look up the language, the library and
 title = "The snacc brand"
 about = "Logos, colours, type and templates of snacc, and the chipmunks to go with them."
 
+[page.blog]
+title = "Blog"
+about = "Releases of snacc, and how it is made."
+
 [page.play]
 title = "Playground"
 about = "Write a snacc program and run it in your browser. The whole compiler runs on the page, so nothing is sent anywhere."

@@ -56,3 +56,17 @@ The code is under [the Unlicense](LICENSE).
 The chipmunks were engraved by Gustav Mützel (1839 to 1893) for Brehms Tierleben, and the engraving is in the public domain.
 
 The fonts are TeX Gyre Schola, under the [GUST Font License](brand/fonts/TEX-GYRE-SCHOLA-LICENSE.txt), and [Libre Franklin](brand/fonts/LIBRE-FRANKLIN-LICENSE.txt) and [Commit Mono](brand/fonts/COMMIT-MONO-LICENSE.txt), under the SIL Open Font License. `src/assets/fonts` has the same ones as WOFF2, with only the letters that the site needs.
+
+## Blog
+
+A post is a file in `posts/`, and its name is its address:
+
+```md
+---
+title: The title
+about: One line for the list and the feed.
+date: 2027-01-31
+---
+```
+
+One in `drafts/` shows up in `pnpm dev` only, and git ignores it. Without a post the site has no blog.

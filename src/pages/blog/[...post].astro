@@ -1,0 +1,51 @@
+---
+// The list of posts, and each of them. Without a post there is neither.
+import '../../styles/blog.css'
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+import { day, page, posts, type Post } from '../../site/blog'
+import { BLOG, FEED } from '../../site/links'
+import { words } from '../../site/words'
+
+export const getStaticPaths = (async () => {
+  const all = await posts()
+  if (all.length === 0) return []
+  return [{ params: { post: undefined }, props: { all } }, ...all.map(post => ({ params: { post: post.id }, props: { post } }))]
+}) satisfies GetStaticPaths
+
+interface Props { post?: Post; all?: Post[] }
+const { post, all = [] } = Astro.props
+const { title, about } = words.page.blog
+const Content = post && (await render(post)).Content
+---
+<Page page={post ? page(post) : { path: BLOG, title, about }} kind="plain">
+  {post && Content ? (
+    <article class="post">
+      <header>
+        <a href={BLOG}>{title}</a>
+        <h1>{post.data.title}</h1>
+        <time datetime={day(post.data.date).datetime}>{day(post.data.date).text}</time>
+      </header>
+      <div class="sl-markdown-content"><Content /></div>
+    </article>
+  ) : (
+    <div class="posts">
+      <header>
+        <h1>{title}</h1>
+        <a href={FEED}>RSS</a>
+      </header>
+      <ul>
+        {all.map(one => (
+          <li>
+            <time datetime={day(one.data.date).datetime}>{day(one.data.date).text}</time>
+            <div>
+              <h2><a href={page(one).path}>{one.data.title}</a></h2>
+              <p>{one.data.about}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</Page>

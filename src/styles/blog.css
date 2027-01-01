@@ -1,0 +1,24 @@
+/* The posts, in the type of the manual. */
+@import "./manual/scale.css";
+@import "./manual/text.css";
+@import "./manual/code.css";
+
+.posts, .post { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 0; }
+.posts header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--space-8); }
+.posts li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-2) var(--space-8); padding-block: var(--space-8); border-top: 1px solid var(--hair); }
+.posts h2 { font-size: var(--second); line-height: 1.15; }
+.posts h2 a { color: inherit; text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.posts li p { max-width: var(--line); margin-top: var(--space-2); color: var(--quiet); }
+.posts time, .post time { color: var(--quiet); font-size: var(--code); }
+.posts time { padding-top: 0.5rem; }
+
+/* As in the manual, code is wider than text. */
+.post { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--measure)); }
+.post header { display: grid; justify-items: start; gap: var(--space-4); margin-bottom: var(--space-10); }
+.post .sl-markdown-content > :is(p, ul, ol, blockquote, figure, table) + :is(p, ul, ol, blockquote, figure, table) { margin-top: var(--space-4); }
+.post .sl-markdown-content ul { list-style: disc; }
+@media (max-width: 40rem) { .posts li { grid-template-columns: minmax(0, 1fr); } .posts time { padding: 0; } }
+/* What Starlight says of tables in the manual. */
+.post table { border-collapse: collapse; }
+.post th { text-align: start; }

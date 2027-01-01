@@ -3,13 +3,16 @@
 import '../styles/brand.css'
 import bold from '../assets/fonts/schola-bold.woff2?url'
 import franklin from '../assets/fonts/franklin.woff2?url'
+import { posts } from '../site/blog'
 import { about, address, facts, preview, titled, type Page } from '../site/head'
+import { FEED } from '../site/links'
 import { field, ink, variables } from '../site/palette'
 import { words } from '../site/words'
 
 interface Props { page: Page }
 const { page } = Astro.props
 const card = preview(page)
+const blog = (await posts()).length > 0
 const tags = {
   'og:type': page.path === '/' ? 'website' : 'article', 'og:url': address(page), 'og:site_name': words.name, 'og:title': page.title, 'og:description': about(page),
   'og:image': card.href, 'og:image:type': 'image/png', 'og:image:width': card.width, 'og:image:height': card.height, 'og:image:alt': card.alt,
@@ -31,6 +34,7 @@ const tags = {
 {page.lost ? <meta name="robots" content="noindex"> : (
   <>
     <link rel="canonical" href={address(page)}>
+    {blog && <link rel="alternate" type="application/rss+xml" title={`${words.name}, ${words.page.blog.title}`} href={FEED}>}
     <link rel="sitemap" href="/sitemap-index.xml">
     {Object.entries(tags).map(([property, content]) => <meta property={property} content={String(content)}>)}
     <meta name="twitter:card" content="summary_large_image">

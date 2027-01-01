@@ -4,6 +4,8 @@ dist/
 .wrangler/
 # `pnpm playground` makes the compiler in there.
 built/
+# Posts that nobody is to read yet.
+drafts/
 # `brand/draw` makes these. Kept is only what is shown without drawing.
 made/*
 !made/colour/

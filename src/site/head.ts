@@ -2,7 +2,7 @@ import card from '../../made/social/card.png'
 import { words } from './words'
 
 /** What a page says of itself. A `lost` one stands for addresses that lead nowhere, and is not to be found. */
-export type Page = { path: string; title: string; about?: string | undefined; lost?: boolean }
+export type Page = { path: string; title: string; about?: string | undefined; lost?: boolean; date?: Date }
 
 export const titled = ({ title }: Page) => (title.includes(words.name) ? title : `${title}, ${words.name}`)
 export const about = (page: Page) => page.about ?? words.about
@@ -20,6 +20,9 @@ export const preview = ({ path }: Page) => ({
 export function facts(page: Page) {
   const home = `${words.address}/`
   const site = { '@type': 'WebSite', '@id': `${home}#site`, name: words.name, url: home }
+  if (page.date) {
+    return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: page.title, description: about(page), url: address(page), datePublished: page.date.toISOString(), image: preview(page).href, inLanguage: 'en', isPartOf: site }
+  }
   if (page.path !== '/') {
     return { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: about(page), url: address(page), inLanguage: 'en', isPartOf: site }
   }

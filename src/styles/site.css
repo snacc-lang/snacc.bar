@@ -3,6 +3,9 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body { font-size: 1.0625rem; line-height: 1.6; }
+/* On a short page the foot is at the end of the window all the same. */
+.plain { display: flex; flex-direction: column; min-height: 100dvh; }
+.plain > main { flex: 1; }
 img, picture { display: block; }
 img { width: 100%; height: auto; }
 ul { padding: 0; list-style: none; }
