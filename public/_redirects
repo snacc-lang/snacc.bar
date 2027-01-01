@@ -7,7 +7,6 @@
 /install.ps1 https://github.com/snacc-lang/snacc/releases/download/v0.1.0-alpha.1/install.ps1 302
 
 # Where the pages of the manual were before it was made with Starlight.
-/manual/compiler/* /manual/errors/ 301
 /manual/core.html /manual/core/ 301
 /manual/docs/commands /manual/tools/commands/ 301
 /manual/docs/commands.html /manual/tools/commands/ 301
@@ -512,3 +511,6 @@
 /manual/std/crypto/secp256k1/ /manual/library/crypto/ 301
 /manual/std/crypto/schnorr /manual/library/crypto/ 301
 /manual/std/crypto/schnorr/ /manual/library/crypto/ 301
+
+# A rule with a star stands behind all others: the host takes only 100 from the first of them on.
+/manual/compiler/* /manual/errors/ 301

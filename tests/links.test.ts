@@ -58,3 +58,15 @@ test('only the source of snacc is linked on GitHub', () => {
   expect(others(['/', '/pictures/'].flatMap(path => pages.get(path) ?? []))).toEqual([])
   expect(others([new Page('<a href="https://github.com/somebody/snacc">a</a>')])).toHaveLength(1)
 })
+
+/** The rules that the host leaves out: from the first with a star on it counts all as such, and takes 100 of them. */
+const dropped = (rules: string) => {
+  const all = rules.split('\n').filter(line => line.startsWith('/'))
+  const star = all.findIndex(line => line.split(' ')[0]?.includes('*'))
+  return star < 0 ? [] : all.slice(star + 100)
+}
+
+test('the host takes every old address', () => {
+  expect(dropped(readFileSync(join(DIST, '_redirects'), 'utf8'))).toEqual([])
+  expect(dropped(`/a/* /b/ 301\n${'/c /d/ 301\n'.repeat(100)}`)).toHaveLength(1)
+})
