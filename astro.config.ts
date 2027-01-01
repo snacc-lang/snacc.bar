@@ -41,7 +41,8 @@ export default defineConfig({
       editLink: { baseUrl: words.source },
       routeMiddleware: './src/manual/route.ts',
       sidebar: sidebar(manual),
-      plugins: [links()],
+      // It knows only the pages of the manual. tests/links.test.ts looks at all links on all pages.
+      plugins: [links({ exclude: ({ link }) => link.startsWith('/') && !link.startsWith('/manual/') })],
       expressiveCode: {
         plugins: [opened()],
         themes: [theme],
