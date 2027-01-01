@@ -124,7 +124,7 @@ describe.runIf(existsSync(MODULE))('as a module', async () => {
 
   test('what a module does not have is an error of the program', () => {
     expect(played('main := (sys: System) -> Result {\n    _ = sys.net.listen(8080)?\n    Ok(())\n}').error).toContain('not supported by this system')
-    const full = played('main := (sys: System) {\n    mut all: List(List(int)) = []\n    for i in 0..1_000_000 { all.push!(List.repeat(i, 100_000)) }\n    sys.stdout.print("{all.len()}")\n}')
+    const full = played('main := (sys: System) {\n    mut all: List(List(int)) = []\n    for i in 0..1_000_000 { all.push(List.repeat(i, 100_000)) }\n    sys.stdout.print("{all.len()}")\n}')
     expect([full.end, full.error]).toEqual([{ kind: 'ended', code: 101 }, expect.stringContaining('out of memory')])
     expect(played('deep := (n: int) -> int { n == 0 => 0, 1 + deep(n - 1) + n % 2 }\nmain := (sys: System) { sys.stdout.print("{deep(1_000_000_000)}") }').end).toMatchObject({ kind: 'broke', why: 'stack' })
   })
