@@ -19,7 +19,8 @@ export async function shelves(): Promise<Shelf[]> {
   let title = ''
   for (const node of tour.tree.children) {
     if (node.type === 'heading') title = plain(node)
-    else if (node.type === 'code' && isWhole(node.value)) sections.push({ title, text: `${node.value}\n` })
+    // One that its tests run may want something from who starts it, such as the name of a file.
+    else if (node.type === 'code' && node.lang !== 'test' && isWhole(node.value)) sections.push({ title, text: `${node.value}\n` })
   }
   if (sections.length === 0) throw new Error(`${TOUR} has no program`)
   return [
