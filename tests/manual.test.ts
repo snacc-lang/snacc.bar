@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest'
 import { short } from '../src/manual/loader'
 import { Manual } from '../src/manual/manual'
-import { files, read } from './page'
+import { NARROW } from '../src/manual/plugin'
+import { files, Page, read, text } from './page'
 
 const manual = await Manual.read()
 
@@ -35,4 +36,18 @@ test('code has its colours', () => {
 test('a description ends with a sentence', () => {
   expect(short('One is `here`. Two is there:')).toBe('One is here. Two is there.')
   expect(short(`First. Second ${'word '.repeat(60)}`)).toBe('First.')
+})
+
+test('no table has a first column that takes the room of the others', () => {
+  const cells = (page: Page) => page.all('tr').flatMap(row => row.childNodes.find(cell => 'tagName' in cell && cell.tagName === 'td') ?? [])
+  const wide = (page: Page) => cells(page).flatMap(cell => ('tagName' in cell ? [text(cell)] : [])).filter(said => said.length > NARROW)
+  expect(files.filter(file => file.startsWith('manual/')).flatMap(file => wide(read(file)))).toEqual([])
+  expect(wide(new Page(`<table><tr><td>${'x'.repeat(NARROW + 1)}</td></tr></table>`))).toHaveLength(1)
+  expect(read('manual/std/lists/index.html').all('dl.entries').length).toBeGreaterThan(0)
+})
+
+test('a program of another language has the one in snacc beside it', () => {
+  const pairs = read('manual/guide/coming/index.html').all('div.versus').map(pair => pair.childNodes.filter(one => 'tagName' in one).length)
+  expect(pairs.length).toBeGreaterThan(5)
+  expect(pairs.filter(count => count !== 2)).toEqual([])
 })

@@ -1,18 +1,14 @@
+# A program in the playground waits for what somebody types, with memory that it shares with the page. Browsers give that only to a page that is cut off from those of others. All pages are, since one cannot give way to another smoothly when only one of them is.
 /*
   Content-Security-Policy: POLICY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
 
 # Pictures and papers, which a browser shows with a page of its own.
 /made/*
   ! Content-Security-Policy
-
-# A program in the playground waits for what somebody types, with memory that it shares with the page. Browsers give that only to a page that is cut off from all others, and to its worker.
-/play/
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-/_astro/worker-*
-  Cross-Origin-Embedder-Policy: require-corp
 
 # Their names change with what is in them.
 /_astro/*

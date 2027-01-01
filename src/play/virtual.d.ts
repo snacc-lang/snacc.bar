@@ -4,7 +4,7 @@ declare module 'snacc:playground' {
   import type { Example } from './examples'
 
   export const grammar: LanguageRegistration
-  export const day: ThemeRegistration
+  export const theme: ThemeRegistration & { name: string }
   export const kinds: Record<string, string>
   export const examples: Example[]
   /** Where the compiler is, and how many bytes it has when it is there. */

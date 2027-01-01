@@ -1,0 +1,5 @@
+main := (sys: System) {
+    basket := ["acorn", "hazelnut", "walnut"]
+    pantry := basket
+    sys.stdout.print("{pantry.len()} in the pantry")
+}

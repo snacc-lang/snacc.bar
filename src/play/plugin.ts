@@ -1,7 +1,8 @@
 import { existsSync, statSync } from 'node:fs'
 import type { AstroIntegration } from 'astro'
 import { checkout } from '../site/checkout'
-import { day, kinds, snacc } from '../site/code'
+import { kinds, snacc } from '../site/code'
+import { theme } from '../site/palette'
 import { shelves } from './examples'
 import { DIR, MODULE } from './made'
 
@@ -28,7 +29,7 @@ export function playground(): AstroIntegration {
               resolveId: id => (id === NAME ? `\0${NAME}` : undefined),
               async load(id) {
                 if (id !== `\0${NAME}`) return undefined
-                const values = { grammar: snacc, day, kinds, examples: (await shelves()).flatMap(({ examples }) => examples) }
+                const values = { grammar: snacc, theme, kinds, examples: (await shelves()).flatMap(({ examples }) => examples) }
                 return [
                   ...Object.entries(values).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)}`),
                   ...(isMade() ? [`import address from ${JSON.stringify(`${MODULE}?url`)}`, `export const compiler = { address, size: ${statSync(MODULE).size} }`] : ['export const compiler = undefined']),

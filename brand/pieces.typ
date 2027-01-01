@@ -7,8 +7,8 @@
 
 #let sized = 92mm // makes a logo 280 mm wide, the width of a chest
 #let chipmunk = (caption("Eastern chipmunk", "Tamias striatus", "With acorn."),)
-#let ground(dark) = if dark { ink } else { paper }
-#let front(dark) = if dark { paper } else { ink }
+#let ground(dark) = if dark { ink } else { field }
+#let front(dark) = if dark { field } else { ink }
 #let sheet(width, height, dark) = (width: width, height: height, margin: 0pt, fill: ground(dark))
 
 // Square, and safe to be cut to a circle.
@@ -28,8 +28,8 @@
   set page(..sheet(640pt, 320pt, dark))
   edge(dark: dark)
   place(left + top, dx: 44pt, dy: 60pt, wordmark(if size > 20pt { 44pt } else { 92pt }, fill: front(dark)))
-  place(left + top, dx: 46pt, dy: if size > 20pt { 124pt } else { 156pt }, block(width: 270pt, text(font: serif, size: size, fill: front(dark), body)))
-  place(left + bottom, dx: 46pt, dy: -40pt, block(width: 270pt, text(font: serif, size: 14pt, fill: if dark { glow } else { accent }, note)))
+  place(left + top, dx: 46pt, dy: if size > 20pt { 124pt } else { 156pt }, block(width: 270pt, text(font: if size > 20pt { serif } else { sans }, size: size, fill: front(dark), body)))
+  place(left + bottom, dx: 46pt, dy: -40pt, block(width: 270pt, text(font: sans, size: 14pt, fill: front(dark).transparentize(20%), note)))
 }
 
 // The head of a profile: 1500 by 500. The avatar covers its lower left, and phones cut its sides.
@@ -52,16 +52,16 @@
 #let stickers = {
   let bleed = 3mm
   let sticker(width, height, fill, body) = page(width: width + 2*bleed, height: height + 2*bleed, margin: bleed, fill: fill, align(center + horizon, body))
-  sticker(60mm, 60mm, paper, animal("portrait", width: 54mm))
+  sticker(60mm, 60mm, field, animal("portrait", width: 54mm))
   sticker(60mm, 60mm, ink, animal("portrait", dark: true, width: 54mm))
-  sticker(80mm, 64mm, paper, standing(24mm))
+  sticker(80mm, 64mm, field, standing(24mm))
   sticker(80mm, 64mm, ink, standing(24mm, dark: true))
-  sticker(70mm, 24mm, ink, wordmark(17mm, fill: paper))
+  sticker(70mm, 24mm, ink, wordmark(17mm, fill: field))
 }
 
 #let pieces = (
   word: () => bare(wordmark(100pt)),
-  word-dark: () => bare(wordmark(100pt, fill: paper)),
+  word-dark: () => bare(wordmark(100pt, fill: field)),
   logo: () => bare(standing(100pt), margin: 4pt),
   logo-dark: () => bare(standing(100pt, dark: true), margin: 4pt),
   small: () => bare(standing(100pt, name: "single"), margin: 4pt),

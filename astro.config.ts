@@ -18,7 +18,7 @@ const nothing = './src/components/manual/Nothing.astro'
 export default defineConfig({
   site: words.address,
   trailingSlash: 'always',
-  // As `public/_headers` has it for the playground, so that it is the same while somebody works on it.
+  // As `public/_headers` has it, so that it is the same while somebody works on it.
   server: { headers: isolated },
   // A style within a page needs a hash in the policy.
   build: { inlineStylesheets: 'never' },
@@ -30,7 +30,8 @@ export default defineConfig({
         Head: './src/components/manual/Head.astro',
         Footer: './src/components/manual/Footer.astro',
         PageTitle: './src/components/manual/PageTitle.astro',
-        SocialIcons: './src/components/manual/Links.astro',
+        Header: './src/components/manual/Header.astro',
+        MobileMenuFooter: './src/components/manual/Menu.astro',
         ThemeProvider: nothing,
         ThemeSelect: nothing,
       },
@@ -43,17 +44,16 @@ export default defineConfig({
       plugins: [links()],
       expressiveCode: {
         plugins: [opened()],
-        themes: [theme('day', 'calm'), theme('night', 'calm')],
+        themes: [theme],
         useStarlightDarkModeSwitch: false,
         themeCssSelector: false,
-        useDarkModeMediaQuery: true,
         minSyntaxHighlightingColorContrast: 0,
         shiki: { langs: [snacc], langAlias: { output: 'txt', grammar: 'txt', refused: 'txt' } },
         defaultProps: { frame: 'none' },
         styleOverrides: {
-          borderRadius: '0', borderWidth: '0', codeBackground: 'var(--tint)', codeFontFamily: 'var(--mono)', codeFontSize: 'var(--code)', codeLineHeight: '1.6', codePaddingBlock: 'var(--space-3)', codePaddingInline: 'var(--space-4)',
-          uiFontFamily: 'var(--serif)', focusBorder: 'var(--link)',
-          frames: { frameBoxShadowCssValue: 'none', inlineButtonForeground: 'var(--text)', inlineButtonBorder: 'transparent', tooltipSuccessBackground: 'var(--text)', tooltipSuccessForeground: 'var(--ground)' },
+          borderRadius: 'var(--round)', borderWidth: '0', codeBackground: 'var(--panel)', codeForeground: 'var(--on-panel)', codeFontFamily: 'var(--mono)', codeFontSize: 'var(--code)', codeLineHeight: '1.6', codePaddingBlock: 'var(--space-4)', codePaddingInline: 'var(--space-6)',
+          uiFontFamily: 'var(--sans)', focusBorder: 'var(--link)',
+          frames: { frameBoxShadowCssValue: 'none', inlineButtonForeground: 'var(--panel-quiet)', inlineButtonBorder: 'transparent', tooltipSuccessBackground: 'var(--text)', tooltipSuccessForeground: 'var(--ground)' },
         },
       },
     }),

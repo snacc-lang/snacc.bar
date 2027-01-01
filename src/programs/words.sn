@@ -1,0 +1,12 @@
+use std.(fs, strings)
+
+count := (notes: &fs.Reader, name: str) -> Result(int) {
+    text := fs.read_str(notes, name)?
+    Ok(text.words().len())
+}
+
+main := (sys: System) -> Result {
+    notes := sys.fs.dir("notes")?
+    sys.stdout.print("{count(&notes, "today.md")?} words")
+    Ok(())
+}

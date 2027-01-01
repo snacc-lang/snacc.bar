@@ -1,7 +1,7 @@
 import { readdir, readFile, stat, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { install, itself, typed } from '../src/programs/sessions'
+import { install, itself, shipped, typed } from '../src/programs/sessions'
 import { checkout, compiler, run } from '../src/site/checkout'
 import { changed, output, refusal, source, within } from '../src/site/program'
 import { printed } from '../src/site/terminal'
@@ -9,7 +9,9 @@ import { words } from '../src/site/words'
 import { read } from './page'
 
 const page = read('index.html')
-const [acorns, animals] = [await source('acorns'), await source('animals')]
+const [acorns, snacks, note, basket] = await Promise.all([source('acorns'), source('snacks'), source('words'), source('basket')])
+/** What the page shows of it: the basket after all in it has moved. */
+const moved = changed(basket, '{pantry.len()} in the pantry', '{basket.len()} in the basket')
 const bare = (message: string) => printed(message).map(line => line.map(({ text }) => text).join('')).join('\n')
 
 /** What the last command prints when all are typed in a directory with only the sources. */
@@ -37,24 +39,34 @@ async function laid(text: string): Promise<string> {
 }
 
 test('the programs are on the page, and it has what they print', async () => {
-  expect(page.texts('pre.listing')).toEqual([acorns, animals])
-  expect(page.texts('pre.output')).toEqual([await output(acorns), await output(animals), 'hello world'])
-  expect(page.html).toContain('the chipmunk has 6 acorns')
-  expect(await output(changed(acorns, '1..11', '1..4'))).toBe('the chipmunk has 6 acorns')
+  expect(page.texts('pre.listing')).toEqual([acorns, snacks, note, moved])
+  expect(page.texts('pre.output')).toEqual([await output(acorns), await output(snacks), 'hello world'])
+  expect(await output(note, { 'notes/today.md': 'find more acorns' })).toBe('3 words')
+  expect(await output(basket)).toBe('3 in the pantry')
+  await expect(output(note)).rejects.toThrow('this program fails')
   await expect(output('main := (sys: System) { nothing() }')).rejects.toThrow('this program fails')
 })
 
 test('the messages are those of the compiler', async () => {
-  const said = await Promise.all([refusal(changed(animals, /\n +Hare +=>.*/, '')), refusal(changed(acorns, 'mut acorns', 'acorns'))])
+  const said = await Promise.all([refusal(changed(acorns, 'mut acorns', 'acorns')), refusal(changed(snacks, /\n +Seeds\(n\) =>.*/, '')), refusal(moved)])
   expect(page.texts('pre.message')).toEqual(said.map(bare))
-  expect(said[1]).toContain('change.name.immutable')
+  expect(['change.name.immutable', 'match.arm.missing', 'move.value.used'].map((code, i) => said[i]?.includes(code))).toEqual([true, true, true])
   await expect(refusal(acorns)).rejects.toThrow('the compiler takes this program')
   expect(() => changed(acorns, 'hedgehogs', '')).toThrow('no longer has')
 })
 
 test('the programs are laid out as `snacc format` does it', async () => {
-  for (const text of [acorns, animals]) expect(await laid(text)).toBe(text)
+  for (const text of [acorns, snacks, note, basket]) expect(await laid(text)).toBe(text)
   expect(await laid(acorns.replace(' := ', ':='))).toBe(acorns)
+})
+
+test('every command that is named is one', async () => {
+  const help = (await run(compiler, ['--help'])).out
+  const isCommand = (name: string) => new RegExp(`^ *${name}\\b`, 'm').test(help)
+  const named = page.texts('dt').filter(text => text.startsWith('snacc ')).map(text => text.replace('snacc ', ''))
+  expect(named.length).toBeGreaterThan(5)
+  expect(named.filter(name => !isCommand(name))).toEqual([])
+  expect(isCommand('fly')).toBe(false)
 })
 
 describe('the sizes', () => {
@@ -67,7 +79,7 @@ describe('the sizes', () => {
   const fact = (name: string) => page.texts('dd')[page.texts('dt').indexOf(name)] ?? ''
 
   test('are those of the compiler and of a small program', async () => {
-    expect(near(fact('Binary size'), (await stat(compiler)).size)).toBe(true)
+    expect(near(fact('The compiler'), (await stat(compiler)).size)).toBe(true)
     const small = await within(async dir => {
       await run(compiler, ['package', 'new', 'hello'], { cwd: dir })
       await run(compiler, ['build', 'hello'], { cwd: dir })
@@ -84,7 +96,7 @@ describe('the sizes', () => {
 describe('what is typed works', () => {
   const lines = typed.split('\n')
   test('as the page has it', () => {
-    expect(page.texts('pre.code')).toEqual([itself, install, typed])
+    expect(page.texts('pre.code')).toEqual([shipped, itself, install, typed])
   })
   test.each([
     [itself.split('\n'), ''],

@@ -5,4 +5,4 @@ import { address } from '../play/opened'
 interface Props { text: string }
 const { text } = Astro.props
 ---
-<a class="open" href={await address(text)} title="Open in the playground" aria-label="Open in the playground"></a>
+<a class="open" href={await address(text)} data-tip="Open in the playground" aria-label="Open in the playground"></a>

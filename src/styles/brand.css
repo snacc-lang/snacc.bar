@@ -1,37 +1,114 @@
-/* The typefaces and what the colours of brand/palettes.json are for. TeX Gyre Schola and Latin Modern are free, under the GUST Font License. */
-@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "snacc serif"; src: url("../assets/fonts/schola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "snacc mono"; src: url("../assets/fonts/mono-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* The typefaces, and what the colours of brand/palettes.json are for. Their licences are in brand/fonts. */
+@font-face { font-family: "snacc schola"; src: url("../assets/fonts/schola-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "snacc franklin"; src: url("../assets/fonts/franklin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "snacc franklin"; src: url("../assets/fonts/franklin-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "snacc mono"; src: url("../assets/fonts/commit.woff2") format("woff2"); font-display: swap; }
+/* Frames, marks and arrows, which only few pages have. */
+@font-face { font-family: "snacc mono"; src: url("../assets/fonts/commit-extra.woff2") format("woff2"); font-display: swap; unicode-range: U+100-17F, U+2015-2017, U+2020-2021, U+2190, U+2192, U+2194-21FF, U+2200-2211, U+2213-2214, U+2216-23FF, U+2400-25FF, U+2600-27BF; }
 
 /* Below everything that a page has to say itself. */
 @layer brand, starlight;
 @layer brand {
     :root {
         color-scheme: light dark;
-        --serif: "snacc serif", "Century Schoolbook", Georgia, serif;
+        --serif: "snacc schola", "Century Schoolbook", Georgia, serif;
+        --sans: "snacc franklin", "Franklin Gothic", system-ui, sans-serif;
         --mono: "snacc mono", ui-monospace, monospace;
         --ground: light-dark(var(--paper), var(--ink));
         --text: light-dark(var(--ink), var(--paper));
+        --title: light-dark(var(--ink), var(--field));
         --link: light-dark(var(--accent), var(--glow));
         --quiet: color-mix(in srgb, var(--text) 74%, var(--ground));
-        --hair: color-mix(in srgb, var(--text) 24%, transparent);
-        --tint: light-dark(color-mix(in srgb, var(--glow) 13%, var(--paper)), color-mix(in srgb, var(--paper) 6%, var(--ink)));
+        --hair: color-mix(in srgb, var(--text) 16%, transparent);
+        --tint: light-dark(color-mix(in srgb, var(--field) 22%, var(--paper)), color-mix(in srgb, var(--glow) 7%, var(--ink)));
+        /* The field of the brand. At night it is the ground, a little nearer. */
+        --band: light-dark(var(--field), color-mix(in srgb, var(--glow) 12%, var(--ink)));
+        --on-band: light-dark(var(--ink), var(--field));
+        /* What code stands on. */
+        --panel: light-dark(var(--ink), color-mix(in srgb, black 38%, var(--ink)));
+        --on-panel: var(--paper);
+        /* What somebody has chosen in a list. */
+        --pick: light-dark(var(--field), color-mix(in srgb, var(--glow) 26%, var(--ink)));
+        --panel-quiet: color-mix(in srgb, var(--paper) 68%, var(--ink));
+        /* How wide a page is, and what is left beside it. */
+        --wide: 92rem;
+        --gutter: max(clamp(1.25rem, 5vw, 6rem), (100% - var(--wide)) / 2);
+        /* One that stands on code. */
+        --button: 2.25rem;
+        --round: 0.625rem;
+        --small-round: 0.5rem;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
     }
-    html { font-size: clamp(100%, 0.7rem + 0.38vw, 140%); -webkit-text-size-adjust: 100%; }
-    body { background: var(--ground); color: var(--text); font-family: var(--serif); }
+    /* On a very large screen all of it grows, and not the margins alone. */
+    html { font-size: clamp(100%, 0.8333vw, 150%); -webkit-text-size-adjust: 100%; scrollbar-color: var(--hair) transparent; }
+    body { background: var(--ground); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: var(--link); }
-    code, pre { font-family: var(--mono); }
+    code, pre, kbd { font-family: var(--mono); font-variant-ligatures: none; }
 }
-::selection { background: var(--glow); color: var(--ink); }
+::selection { background: light-dark(var(--field), var(--accent)); color: light-dark(var(--ink), var(--paper)); }
 .code-word { color: var(--code-word); }
 .code-text { color: var(--code-text); }
 .code-type { color: var(--code-type); }
 .code-note { opacity: 0.7; }
+/* Code within a text stands on a ground of its own, so that it does not run into the words beside it. */
+:not(pre, dt, dt > a, .signature, h1, h2, h3, h4, h2 > a) > code { padding: 0.12em 0.25em; border-radius: 0.3em; background: color-mix(in srgb, currentColor 8%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.inline .code-word { color: light-dark(var(--accent), var(--glow)); }
+.inline .code-text { color: light-dark(color-mix(in srgb, var(--code-text) 30%, var(--ink)), var(--code-text)); }
+.inline .code-type { color: light-dark(color-mix(in srgb, var(--code-type) 20%, var(--ink)), var(--code-type)); }
+.inline .code-note { opacity: 1; }
+/* What a program prints stands on the field, where only one colour more can be read. */
+.printed { --code-word: light-dark(var(--accent), var(--glow)); --code-text: currentColor; --code-type: currentColor; background: var(--band); color: var(--on-band); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Opens a program in the playground. */
-.open { position: relative; display: inline-grid; place-items: center; width: 2rem; height: 2rem; color: var(--quiet); text-decoration: none; vertical-align: middle; }
+.open { position: relative; display: inline-grid; place-items: center; width: var(--button); height: var(--button); border-radius: var(--small-round); color: var(--panel-quiet); text-decoration: none; }
 .open::before { content: ""; width: 1rem; height: 1rem; background: currentColor; mask: url("../assets/play.svg") center / contain no-repeat; }
-/* As large as a finger. */
-.open::after { content: ""; position: absolute; inset: -0.375rem; }
-.open:hover { color: var(--link); }
-.open:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.open:hover { background: color-mix(in srgb, var(--paper) 14%, transparent); color: var(--field); }
+.open:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
+
+/* What a button without words does. */
+[data-tip] { position: relative; }
+[data-tip]:is(:hover, :focus-visible)::after { content: attr(data-tip); position: absolute; z-index: 5; inset: calc(100% + 0.5rem) 0 auto auto; width: max-content; padding: 0.375rem 0.625rem; border-radius: 0.375rem; background: var(--paper); color: var(--ink); font: 0.8125rem/1.25rem var(--sans); box-shadow: 0 0.25rem 1rem color-mix(in srgb, black 25%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { [data-tip]::after { animation: appear 0.15s 0.3s var(--ease) backwards; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* The head of every page. */
+.masthead { background: var(--band); color: var(--on-band); }
+.masthead :is(.word, .links a) { color: inherit; text-decoration: none; white-space: nowrap; }
+.masthead .word { font-family: var(--serif); font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.masthead .links { color: inherit; font-size: 0.9375rem; line-height: 1.25rem; }
+.masthead .links a { padding: 0.75rem; border-radius: var(--small-round); transition: background-color 0.15s var(--ease); }
+.masthead .links a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.masthead .links a[aria-current] { font-weight: 600; }
+.masthead .links a.go { background: var(--on-band); color: light-dark(var(--field), var(--ink)); font-weight: 600; }
+.masthead .links a.go:hover { background: color-mix(in srgb, var(--on-band) 86%, var(--band)); }
+.menu { display: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; padding: 0; border: 0; border-radius: var(--small-round); background: none; color: inherit; cursor: pointer; }
+.menu svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+.menu path { transform-origin: center; transition: transform 0.2s var(--ease); }
+.masthead:has(.links:popover-open) .menu path:first-child { transform: translateY(2.5px) rotate(45deg); }
+.masthead:has(.links:popover-open) .menu path:last-child { transform: translateY(-2.5px) rotate(-45deg); }
+@media (min-width: 52rem) {
+    .masthead .links { position: static; display: flex; align-items: center; gap: 0.25rem; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
+    .masthead .links a.go { margin-left: 0.5rem; padding-block: 0.625rem; }
+}
+@media (max-width: 51.99rem) {
+    .menu { display: grid; }
+    .masthead .links { inset: 4.5rem 0.75rem auto; width: auto; margin: 0; padding: 0.5rem; border: 0; border-radius: var(--round); background: light-dark(var(--paper), color-mix(in srgb, var(--glow) 18%, var(--ink))); color: var(--text); font-size: 1.125rem; box-shadow: 0 1rem 3rem color-mix(in srgb, black 35%, transparent); }
+    .masthead .links:popover-open { display: grid; gap: 0.25rem; }
+    .masthead .links a { padding: 0.875rem 1rem; }
+}
+
+/* What opens comes from where it is opened, and a page gives way to the next one while its head stays. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.18s; }
+    .masthead { view-transition-name: masthead; }
+    .sidebar-pane { view-transition-name: contents; }
+    @media (max-width: 51.99rem) {
+        .masthead .links { opacity: 0; translate: 0 -0.5rem; transition: opacity 0.18s var(--ease), translate 0.18s var(--ease), display 0.18s allow-discrete, overlay 0.18s allow-discrete; }
+        .masthead .links:popover-open { opacity: 1; translate: 0 0; }
+        @starting-style { .masthead .links:popover-open { opacity: 0; translate: 0 -0.5rem; } }
+    }
+    :is(.go, .copy, .open, #run):active { scale: 0.96; }
+}
+.masthead :is(a, .menu):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

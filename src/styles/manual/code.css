@@ -1,24 +1,36 @@
 /* policy.ts has made classes of the colours of each token. */
 .ec-line span[class^="var-"] { color: var(--0); font-style: var(--0fs, inherit); }
-@media (prefers-color-scheme: dark) { .ec-line span[class^="var-"] { color: var(--1); font-style: var(--1fs, inherit); } }
-.expressive-code { border-radius: 2px; }
-.sl-markdown-content .expressive-code + *:not(h2, h3, h4) { margin-top: var(--space-4); }
+.sl-markdown-content .expressive-code:not(:where(.not-content *)) { margin-top: var(--space-5); }
+.sl-markdown-content .expressive-code + *:not(h2, h3, h4, .expressive-code) { margin-top: var(--space-5); }
 
-/* What a program prints belongs to it. */
+/* What a program prints hangs below it, on the field. */
+.expressive-code:has(+ .expressive-code [data-language="output"]) pre { border-end-start-radius: 0; border-end-end-radius: 0; }
 .sl-markdown-content .expressive-code + .expressive-code:has([data-language="output"]) { margin-top: 0; }
-.expressive-code [data-language="output"] { border-top: 1px solid var(--hair) !important; }
-.expressive-code [data-language="output"] code::before { content: "Output"; display: block; padding-inline: var(--space-4); color: var(--quiet); font-family: var(--serif); font-size: var(--small); }
+.expressive-code + .expressive-code pre[data-language="output"] { border-start-start-radius: 0; border-start-end-radius: 0; }
+.expressive-code pre[data-language="output"] { background: var(--band); color: var(--on-band); }
+.expressive-code [data-language="output"] :is(code, .ec-line, .ec-line .code, .ec-line span) { color: inherit; }
 .expressive-code:has([data-language="output"]) .copy { display: none; }
 
 /* A program opens in the playground, beside where it is copied. */
 .expressive-code .frame:has(.open) { position: relative; }
 .expressive-code .open { position: absolute; top: var(--space-2); right: var(--space-2); }
-.expressive-code .frame:has(.open) .copy { inset-inline-end: var(--space-12); }
+.expressive-code .copy { inset-block-start: var(--space-2); inset-inline-end: var(--space-2); gap: 0; margin: 0; padding: 0; }
+.expressive-code .frame:has(.open) .copy { inset-inline-end: calc(var(--space-3) + var(--button)); }
 .expressive-code .frame:has(.open) .ec-line:first-child .code { padding-inline-end: calc(2 * var(--space-12)); }
 
-.expressive-code .copy button { width: 2rem; height: 2rem; }
-.expressive-code .copy button div::before { border: 0 !important; }
+.expressive-code .copy button { width: var(--button); height: var(--button); margin: 0; border-radius: var(--small-round); }
+.expressive-code .copy button > div::after { inset: 0; margin: auto; width: 1rem; height: 1rem; }
 @media (hover: hover) {
     .expressive-code .copy button { opacity: 0; }
     .expressive-code:hover .copy button, .expressive-code .copy button:focus-visible { opacity: 1; }
 }
+
+/* A program in another language, and beside it the same in snacc. */
+.sl-markdown-content { container: text / inline-size; }
+.sl-markdown-content .versus:not(:where(.not-content *)) { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-5); border-radius: var(--round); overflow: hidden; }
+@container text (min-width: 46rem) { .sl-markdown-content .versus:not(:where(.not-content *)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sl-markdown-content .versus > .expressive-code:not(:where(.not-content *)) { margin: 0; }
+.versus :is(.frame, pre) { height: 100%; }
+.versus .expressive-code pre { border-radius: 0; }
+.versus .expressive-code:first-child pre { background: color-mix(in srgb, var(--paper) 9%, var(--panel)); }
+.versus .expressive-code { --ec-codePadInl: var(--space-4); --ec-codeFontSize: var(--beside-code); }

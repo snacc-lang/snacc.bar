@@ -14,11 +14,10 @@ const file = join(checkout, 'editors/textmate/snacc.tmLanguage.json')
 export const snacc: LanguageRegistration = JSON.parse(JSON.stringify(Grammar.parse(JSON.parse(readFileSync(file, 'utf8')))))
 
 /** What the colours of a program are told apart by. The editor of the playground has the same, in the browser. */
-export const day = theme('day')
-export const kinds = { [code.word.day.hex]: 'word', [code.text.day.hex]: 'text', [code.type.day.hex]: 'type', [note.day]: 'note' }
+export const kinds = { [code.word.hex]: 'word', [code.text.hex]: 'text', [code.type.hex]: 'type', [note]: 'note' }
 
-const highlighter = await createHighlighterCore({ langs: [snacc, import('shiki/langs/sh.mjs')], themes: [day], engine: createOnigurumaEngine(import('shiki/wasm')) })
-const parted = parting(highlighter, 'snacc-day', kinds)
+const highlighter = await createHighlighterCore({ langs: [snacc, import('shiki/langs/sh.mjs')], themes: [theme], engine: createOnigurumaEngine(import('shiki/wasm')) })
+const parted = parting(highlighter, theme.name, kinds)
 
 /** The parts of each line. */
 export const coloured = (text: string, lang: 'snacc' | 'sh' = 'snacc'): Part[][] => parted(text, lang)

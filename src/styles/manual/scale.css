@@ -2,37 +2,40 @@
 :root {
     --small: 0.875rem;
     --code: 0.9375rem;
+    /* Of two programs side by side. */
+    --beside-code: 0.8125rem;
+    /* Of code within a text or a heading. */
+    --within: 0.94em;
     --body: 1.0625rem;
-    --third: 1.1875rem;
-    --second: 1.5rem;
-    --first: 2.25rem;
+    --third: 1.3125rem;
+    --second: 1.875rem;
+    --first: clamp(2.25rem, 5vw, 3.25rem);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
     --space-4: 1rem;
+    --space-5: 1.25rem;
     --space-6: 1.5rem;
     --space-8: 2rem;
+    --space-10: 2.5rem;
     --space-12: 3rem;
     --space-16: 4rem;
 
-    --tint: color-mix(in srgb, var(--text) 3.5%, var(--ground));
-    --hair: color-mix(in srgb, var(--text) 16%, transparent);
-    --line: color-mix(in srgb, var(--link) 40%, transparent);
-
     /* The columns: the contents, the text, and what is on the page. */
-    --contents: 15rem;
-    --measure: 42rem;
-    --beside: 13rem;
-    --gap: clamp(var(--space-8), 4vw, var(--space-16));
+    --contents: 16rem;
+    --measure: 56rem;
+    --line: 46rem;
+    --beside: 14rem;
+    --gap: clamp(var(--space-10), 4vw, var(--space-16));
     --whole: calc(var(--contents) + var(--measure) + var(--beside) + 2 * var(--gap));
-    --edge: max(var(--space-8), calc((100% - var(--whole)) / 2));
+    --edge: max(var(--space-6), calc((100vw - var(--whole)) / 2));
+    --head: 4.25rem;
 }
-html { font-size: 100%; }
 
 /* What Starlight calls them. */
 :root {
-    --sl-font: var(--serif);
+    --sl-font: var(--sans);
     --sl-font-mono: var(--mono);
     --sl-color-white: var(--text);
     --sl-color-gray-1: var(--text);
@@ -40,7 +43,7 @@ html { font-size: 100%; }
     --sl-color-gray-3: var(--quiet);
     --sl-color-gray-4: var(--quiet);
     --sl-color-gray-5: var(--hair);
-    --sl-color-gray-6: var(--hair);
+    --sl-color-gray-6: var(--tint);
     --sl-color-gray-7: var(--tint);
     --sl-color-black: var(--ground);
     --sl-color-accent-low: var(--tint);
@@ -50,8 +53,8 @@ html { font-size: 100%; }
     --sl-color-text-accent: var(--link);
     --sl-color-text-invert: var(--ground);
     --sl-color-bg: var(--ground);
-    --sl-color-bg-nav: var(--ground);
-    --sl-color-bg-sidebar: var(--ground);
+    --sl-color-bg-nav: var(--band);
+    --sl-color-bg-sidebar: var(--tint);
     --sl-color-bg-inline-code: transparent;
     --sl-color-hairline-light: var(--hair);
     --sl-color-hairline: var(--hair);
@@ -63,7 +66,7 @@ html { font-size: 100%; }
     --sl-text-base: var(--body);
     --sl-text-body: var(--body);
     --sl-text-code: var(--code);
-    --sl-text-code-sm: 1em;
+    --sl-text-code-sm: var(--within);
     --sl-text-lg: var(--body);
     --sl-text-sm: var(--small);
     --sl-text-xs: var(--small);
@@ -73,9 +76,9 @@ html { font-size: 100%; }
     --sl-text-h4: var(--body);
     --sl-text-h5: var(--body);
     --sl-line-height: 1.65;
-    --sl-line-height-headings: 1.25;
+    --sl-line-height-headings: 1.2;
     --sl-content-gap-y: var(--space-4);
     --sl-content-width: var(--measure);
     --sl-sidebar-width: var(--contents);
-    --sl-nav-height: 3.5rem;
+    --sl-nav-height: var(--head);
 }

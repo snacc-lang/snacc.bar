@@ -1,0 +1,10 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro'
+import { words } from '../../site/words'
+import Links from '../Links.astro'
+---
+<div class="masthead">
+  <a class="word" href="/">{words.name}</a>
+  <Search />
+  <Links menu="site" path={Astro.url.pathname} />
+</div>

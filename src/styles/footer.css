@@ -1,19 +1,20 @@
-/* The chipmunk sits on the line, and the links stand in the columns of a book below it. */
-.site { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 1.75rem 4.5rem; margin-top: 4rem; padding-bottom: 4rem; font-size: 1rem; line-height: 1.5; }
-.site picture { grid-column: 1 / -1; padding-right: 1rem; border-bottom: 1px solid var(--hair); }
-.site img { display: block; width: 9rem; height: auto; margin: 0 0 0 auto; }
+/* The ground at the end of a page, and the chipmunk that stands on it. */
+.site { margin-top: 4rem; }
+.site picture { padding-inline: var(--gutter); }
+.site img { display: block; width: 13rem; height: auto; margin: 0 0 -0.25rem auto; }
+.site .inside { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 2rem 4.5rem; padding: 3rem var(--gutter) 4rem; background: var(--panel); color: var(--on-panel); font-size: 0.9375rem; line-height: 1.5; }
 .site :is(p, h2) { margin: 0; }
-.site .name { font-size: 1.7rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.site .name { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .site .name + p { margin-top: 0.75rem; }
-.site .name a { color: inherit; text-decoration: none; }
+.site .name a { color: var(--field); text-decoration: none; }
 .site nav { display: grid; align-content: start; }
-.site nav h2 { margin-bottom: 0.4rem; font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
-.site nav a { padding-block: 0.25rem; }
-@media (max-width: 68rem) {
-    .site { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem; margin-top: 2.5rem; }
-    .site div { grid-column: 1 / -1; }
-    .site nav a { padding-block: 0.6rem; }
+.site nav h2 { margin-bottom: 0.25rem; color: var(--field); font-family: var(--sans); font-size: inherit; font-weight: 600; line-height: inherit; letter-spacing: 0; }
+.site nav a { padding-block: 0.25rem; color: inherit; text-decoration: none; }
+.site nav a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.site a:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+@media (max-width: 60rem) {
+    .site .inside { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem 1.5rem; }
+    .site .inside > div { grid-column: 1 / -1; }
+    .site nav a { padding-block: 0.625rem; }
 }
-@media (max-width: 34rem) {
-    .site { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (max-width: 34rem) { .site .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site img { width: 10rem; } }

@@ -1,12 +1,12 @@
 import { createHighlighterCoreSync } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
-import { day, grammar, kinds } from 'snacc:playground'
+import { grammar, kinds, theme } from 'snacc:playground'
 import { parting } from '../site/parts'
 
 /** A longer program is shown without colours, since all of it is coloured again with each letter. */
 const LONGEST = 50_000
 
-const parted = parting(createHighlighterCoreSync({ langs: [grammar], themes: [day], engine: createJavaScriptRegexEngine() }), 'snacc-day', kinds)
+const parted = parting(createHighlighterCoreSync({ langs: [grammar], themes: [theme], engine: createJavaScriptRegexEngine() }), theme.name, kinds)
 
 /** The pieces of a program that have a colour, in their order. */
 export function colours(text: string): { from: number; to: number; kind: string }[] {

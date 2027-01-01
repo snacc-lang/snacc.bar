@@ -1,6 +1,6 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { compiler, run } from './checkout'
 
 /** What `inside` gives, called with a directory that is there only for it. */
@@ -16,9 +16,13 @@ export async function within<T>(inside: (dir: string) => Promise<T>): Promise<T>
 /** One of the programs that the front page shows. */
 export const source = async (name: string) => (await readFile(`src/programs/${name}.sn`, 'utf8')).trimEnd()
 
-/** What the program prints. One that is refused, or that fails, is a mistake on the page. */
-export async function output(text: string): Promise<string> {
+/** What the program prints, started beside these files. One that is refused, or that fails, is a mistake on the page. */
+export async function output(text: string, beside: Record<string, string> = {}): Promise<string> {
   return within(async dir => {
+    for (const [name, content] of Object.entries(beside)) {
+      await mkdir(dirname(join(dir, name)), { recursive: true })
+      await writeFile(join(dir, name), content)
+    }
     await writeFile(join(dir, 'main.sn'), `${text}\n`)
     const said = await run(compiler, ['run', 'main.sn'], { cwd: dir })
     if (said.code !== 0) throw new Error(`this program fails:\n${text}\n\n${said.error}`)

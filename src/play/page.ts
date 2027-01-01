@@ -10,6 +10,10 @@ import { Paper } from './paper'
 /** What is going on. */
 type State = 'empty' | 'loading' | 'ready' | 'busy' | 'reading'
 
+/** Milliseconds without a key, until a program is run by itself. */
+const PAUSE = 400
+/** Milliseconds that something may take before the page says that it goes on. Most programs are done by then. */
+const PATIENCE = 400
 /** Letters of the output that somebody hears who does not see it. */
 const HEARD = 500
 
@@ -32,10 +36,13 @@ const [MINE, LINKED] = ['mine', 'linked']
 let mine = kept()
 let linked: string | undefined
 let isShown = false
+let pause: ReturnType<typeof setTimeout> | undefined
 
 const editor = new Editor(place, '', {
   'aria-label': 'Program', 'aria-describedby': 'keys', spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off', translate: 'no',
 }, () => {
+  clearTimeout(pause)
+  pause = setTimeout(begin, isShown ? 0 : PAUSE, 'run', true)
   // What the page shows by itself is nobody's work yet.
   if (isShown) return
   note.textContent = ''
@@ -81,23 +88,37 @@ addEventListener('hashchange', open)
 let now: State = 'empty'
 let took = 0
 /** What is waited for until the compiler is there. */
-let wanted: 'run' | 'format' | undefined
+let wanted: { what: 'run' | 'format'; isLive: boolean } | undefined
 let machine: Machine | undefined
+/** Whether the page began by itself, which nobody is told of. */
+let isLive = false
+/** Whether it has gone on for so long that somebody may want to end it. */
+let isLong = false
+let patience: ReturnType<typeof setTimeout> | undefined
 
 function turn(next: State, said = '') {
   now = next
   page.dataset['state'] = next
   const isBusy = next === 'busy' || next === 'reading'
-  run.ariaLabel = isBusy ? 'Stop' : 'Run'
-  run.title = isBusy ? 'Stop' : 'Run, Ctrl+Enter'
-  typing.hidden = next !== 'reading'
-  state.textContent = said
+  // Between two lines somebody goes on typing, so that the place for it stays.
+  if (!isBusy || next === 'reading') typing.hidden = !isBusy
+  const tell = () => {
+    isLong = isBusy
+    page.toggleAttribute('data-long', isBusy)
+    run.ariaLabel = isBusy ? 'Stop' : 'Run'
+    run.dataset['tip'] = isBusy ? 'End the program' : 'Ctrl + Enter'
+    state.textContent = said
+  }
+  clearTimeout(patience)
+  if (next === 'busy' && !isLong) patience = setTimeout(tell, PATIENCE)
+  else tell()
 }
 
 /** The end of a run, for the eye and for the ear. */
 function end(said: string) {
-  paper.settle()
+  paper.end()
   turn('ready', said)
+  if (isLive) return
   // On a phone it stands below the program.
   output.scrollIntoView({ block: 'nearest' })
   const all = paper.text.trim()
@@ -110,24 +131,26 @@ function hear(told: Heard) {
       paper.print(told.text)
       break
     case 'built':
+      editor.mark([])
       took = told.took
       turn('busy', 'Running')
       break
     case 'reads':
       paper.settle()
       turn('reading', 'Waiting for input')
-      line.focus()
+      if (!isLive) line.focus()
       break
     case 'refused':
       paper.refuse(told.said, told.refusals, point => editor.go(point))
-      editor.mark(told.refusals.filter(({ at }) => at.file === 'main.sn').map(({ at }) => at))
+      editor.mark(told.refusals.filter(({ at }) => at.file === 'main.sn').map(({ at, what }) => ({ ...at, what })))
       end(told.refusals.length === 1 ? '1 error' : told.refusals.length > 1 ? `${told.refusals.length} errors` : 'Failed')
       break
     case 'formatted': {
       const isSame = told.text === asked
       // Somebody may have gone on typing meanwhile.
       if (!isSame && editor.text === asked) editor.text = told.text
-      turn('ready')
+      paper.keep()
+      turn('ready', before)
       note.textContent = isSame ? 'Nothing to format' : 'Formatted'
       break
     }
@@ -149,18 +172,23 @@ function hear(told: Heard) {
 }
 
 let asked = ''
-function begin(what: 'run' | 'format') {
-  note.textContent = ''
+/** What was said of the output before the program is formatted, which leaves it as it is. */
+let before = ''
+function begin(what: 'run' | 'format', byItself = false) {
+  clearTimeout(pause)
+  if (!byItself) note.textContent = ''
   if (!machine) {
-    wanted = what
-    if (now !== 'loading') void fetched()
+    if (!byItself || !wanted) wanted = { what, isLive: byItself }
+    if (now !== 'loading' && !byItself) void fetched()
     return
   }
+  isLive = byItself
+  before = state.textContent
   if (now === 'busy' || now === 'reading') machine.stop()
-  paper.clear()
+  paper.renew()
   heard.textContent = ''
-  editor.mark([])
   asked = editor.text
+  if (what === 'run' && !isLive) typing.hidden = true
   turn('busy', what === 'run' ? 'Compiling' : 'Formatting')
   machine[what](asked, columns())
 }
@@ -183,9 +211,12 @@ async function fetched() {
   }
   turn('loading', 'Loading the compiler')
   try {
-    machine = new Machine(await load(compiler, part => { bar.value = part }), hear)
+    machine = new Machine(await load(compiler, part => {
+      bar.value = part
+      page.style.setProperty('--part', String(part))
+    }), hear)
     turn('ready')
-    if (wanted) begin(wanted)
+    if (wanted) begin(wanted.what, wanted.isLive)
   } catch (why) {
     turn('empty', 'No compiler')
     paper.note(text('The compiler did not load')(why), 'said')
@@ -194,7 +225,7 @@ async function fetched() {
 }
 
 run.addEventListener('click', () => {
-  if (now !== 'busy' && now !== 'reading') return begin('run')
+  if (!isLong) return begin('run')
   machine?.stop()
   end('Stopped')
 })
@@ -219,10 +250,12 @@ share.addEventListener('click', async () => {
 
 typing.addEventListener('submit', event => {
   event.preventDefault()
+  if (now !== 'reading') return
+  isLive = false
   paper.note(line.value, 'typed')
   give(line.value)
 })
-button('#over').addEventListener('click', () => give(undefined))
+button('#over').addEventListener('click', () => { if (now === 'reading') give(undefined) })
 function give(said: string | undefined) {
   line.value = ''
   turn('busy', 'Running')

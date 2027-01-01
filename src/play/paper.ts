@@ -9,6 +9,7 @@ export type Turns = (text: string) => Node | undefined
 export class Paper {
   private waiting = ''
   private asked = 0
+  private isOld = false
 
   constructor(private readonly element: HTMLElement) {}
 
@@ -16,7 +17,25 @@ export class Paper {
     cancelAnimationFrame(this.asked)
     this.asked = 0
     this.waiting = ''
+    this.isOld = false
     this.element.replaceChildren()
+  }
+
+  /** What is there stays until something new comes, so that nothing flashes while somebody writes. */
+  renew() {
+    this.settle()
+    this.isOld = true
+  }
+
+  /** What is there stays after all. */
+  keep() {
+    this.isOld = false
+  }
+
+  /** All has been printed. */
+  end() {
+    this.settle()
+    if (this.isOld) this.clear()
   }
 
   print(text: string) {
@@ -28,8 +47,9 @@ export class Paper {
   settle() {
     cancelAnimationFrame(this.asked)
     this.asked = 0
-    if (this.waiting) this.add(nodes(printed(this.waiting)))
+    const printing = this.waiting
     this.waiting = ''
+    if (printing) this.add(nodes(printed(printing)))
   }
 
   /** A line that the page says itself, or that somebody typed. */
@@ -63,6 +83,7 @@ export class Paper {
   }
 
   private add(parts: (Node | string)[]) {
+    if (this.isOld) this.clear()
     const isAtEnd = this.element.scrollTop + this.element.clientHeight >= this.element.scrollHeight - 4
     this.element.append(...parts)
     if (isAtEnd) this.element.scrollTop = this.element.scrollHeight

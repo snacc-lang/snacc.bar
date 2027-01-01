@@ -1,22 +1,38 @@
-/* The entrance is a list of all there is, over the width that other pages give to their own contents too. */
-@media (min-width: 72rem) { .main-pane:has(.parts) .sl-container { max-width: none; } }
-.main-pane:has(.parts) p { max-width: var(--measure); }
-.parts { display: grid; gap: var(--space-8); margin-top: var(--space-8) !important; }
-.parts section { margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--hair); }
-.parts h2 { margin: 0 !important; font-size: var(--third) !important; }
-.parts h2 a { color: inherit !important; text-decoration: none; }
-.parts h2 a:hover { text-decoration: underline; }
-.parts p { margin: var(--space-1) 0 0 !important; color: var(--quiet); font-size: var(--code); line-height: 1.5; }
-.parts ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 var(--space-6); margin: var(--space-4) 0 0 !important; padding: 0 !important; font-size: var(--code); line-height: 1.5; list-style: none; }
-.parts li { margin: 0 !important; }
-.parts li a { display: block; padding-block: var(--space-1); color: inherit !important; text-decoration: none; }
-.parts li a:hover { color: var(--link) !important; text-decoration: underline; }
-@media (max-width: 49.99rem) {
-    .parts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .parts li a { padding-block: var(--space-3); }
-}
+/* The entrance has no contents beside it, since it is them: its title on the field, where to begin, and all there is. */
+html:not([data-has-sidebar]) { --side: max(clamp(var(--space-5), 5vw, 6rem), calc((100vw - var(--wide)) / 2)); }
+html:not([data-has-sidebar]) .header .masthead { padding-inline: var(--side); }
+html:not([data-has-sidebar]) .main-frame { padding-inline: 0; }
+html:not([data-has-sidebar]) .main-pane { padding: 0; }
+html:not([data-has-sidebar]) .sl-container { max-width: none; }
+html:not([data-has-sidebar]) .content-panel { margin: 0; padding-inline: var(--side); }
+html:not([data-has-sidebar]) .content-panel:first-child { padding-block: var(--space-12) calc(var(--space-16) * 2); background: var(--band); color: var(--on-band); }
+html:not([data-has-sidebar]) .content-panel h1 { color: inherit; }
+html:not([data-has-sidebar]) .lead { max-width: 38rem; }
 
-.site { font-size: var(--code); }
-.site nav h2 { font-size: var(--code); }
-.site nav a { color: var(--quiet); text-decoration: none; }
-.site nav a:hover { color: var(--text); text-decoration: underline; }
+/* They stand half on the field. */
+.sl-markdown-content .first { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: calc(-1 * var(--space-16)); }
+.sl-markdown-content .first a:not(:where(.not-content *)) { display: grid; align-content: start; gap: var(--space-2); margin: 0; padding: var(--space-6); border-radius: var(--round); background: var(--panel); color: var(--on-panel); font-size: var(--code); line-height: 1.5; text-decoration: none; transition: translate 0.2s var(--ease); }
+.sl-markdown-content .first a:hover:not(:where(.not-content *)) { color: var(--on-panel); }
+.sl-markdown-content .first b { color: var(--field); font-family: var(--serif); font-size: var(--third); line-height: 1.25; }
+.sl-markdown-content .first a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+.sl-markdown-content .parts { display: grid; gap: var(--space-12); margin-top: var(--space-16); }
+.sl-markdown-content .parts section { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-4) var(--gap); margin: 0; }
+.sl-markdown-content .parts :is(h2, p, ul, li, div):not(:where(.not-content *)) { margin: 0; }
+.sl-markdown-content .parts h2:not(:where(.not-content *)) { font-size: var(--third); }
+.sl-markdown-content .parts h2 a:not(:where(.not-content *)) { color: inherit; text-decoration: none; }
+.sl-markdown-content .parts h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.sl-markdown-content .parts p:not(:where(.not-content *)) { margin-top: var(--space-2); color: var(--quiet); font-size: var(--code); line-height: 1.5; }
+.sl-markdown-content .parts ul:not(:where(.not-content *)) { columns: 3; column-gap: var(--space-8); padding: 0; font-size: var(--code); line-height: 1.5; list-style: none; }
+.sl-markdown-content .parts li { break-inside: avoid; }
+.sl-markdown-content .parts li a:not(:where(.not-content *)) { display: block; padding-block: var(--space-1); color: inherit; text-decoration: none; }
+.sl-markdown-content .parts li a:hover:not(:where(.not-content *)) { color: var(--link); text-decoration: underline; }
+html:not([data-has-sidebar]) .sl-markdown-content > p { margin-top: var(--space-12); }
+@media (max-width: 60rem) {
+    .sl-markdown-content .first, .sl-markdown-content .parts section { grid-template-columns: minmax(0, 1fr); }
+    .sl-markdown-content .parts ul:not(:where(.not-content *)) { columns: 2; }
+    .sl-markdown-content .parts li a:not(:where(.not-content *)) { padding-block: var(--space-3); }
+}
+html:not([data-has-sidebar]) main > footer, html:not([data-has-sidebar]) footer .meta { margin-top: var(--space-6); }
+/* What belongs to the whole site goes over the whole width. */
+html:not([data-has-sidebar]) .site { margin-inline: calc(-1 * var(--side)); }

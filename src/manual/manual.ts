@@ -8,6 +8,9 @@ import { library, slug, type Module } from './library'
 /** A place in the contents: a page, or a heading of one with pages below it. `to` is its address, and `about` what the page above says of it. */
 export type Part = { title: string; to: string; file?: string; about?: string | undefined; parts: Part[] }
 
+/** What somebody may come from. A program in one of these stands beside the one in snacc that comes next. */
+const OTHERS = new Set(['rust', 'go', 'python', 'c'])
+
 /** The guides to the tools, below which the codes stand. */
 const TOOLS = 'docs/tools/README.md'
 
@@ -69,16 +72,24 @@ export class Manual {
       out += guide.text.slice(at, from) + text
       at = to
     }
-    for (const block of guide.tree.children.slice(1)) {
+    const blocks = guide.tree.children.slice(1)
+    for (const [i, block] of blocks.entries()) {
+      const [start, end] = span(block)
+      const isOther = (one: RootContent | undefined) => one?.type === 'code' && OTHERS.has(one.lang ?? '')
+      if (isOther(block)) {
+        if (blocks[i + 1]?.type !== 'code') throw new Error(`${guide.file} has a program in another language with none in snacc behind it`)
+        put(start, start, '<div class="versus">\n\n')
+      }
+      if (isOther(blocks[i - 1])) put(end, end, '\n\n</div>')
       const other = instead(block)
       const name = block.type === 'heading' && this.moved.get(block)
       if (other !== undefined) put(...span(block), other)
       else if (name) put(span(block)[1], span(block)[1], ` {#${name}}`)
       else for (const link of links(block)) {
         const to = this.address(guide.file, link.url)
-        const [from, end] = span(link)
-        const url = guide.text.lastIndexOf(`](${link.url}`, end) + 2
-        if (url < from) throw new Error(`${guide.file} has a link to ${link.url} that is written in no known way`)
+        const [first, last] = span(link)
+        const url = guide.text.lastIndexOf(`](${link.url}`, last) + 2
+        if (url < first) throw new Error(`${guide.file} has a link to ${link.url} that is written in no known way`)
         if (to) put(url, url + link.url.length, to)
       }
     }

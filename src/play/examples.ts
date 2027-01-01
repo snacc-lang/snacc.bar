@@ -24,7 +24,7 @@ export async function shelves(): Promise<Shelf[]> {
   }
   if (sections.length === 0) throw new Error(`${TOUR} has no program`)
   return [
-    { title: 'Introduction', examples: [{ title: 'Ten days of acorns', text: `${await source('acorns')}\n` }, { title: 'What animals eat', text: `${await source('animals')}\n` }] },
+    { title: 'Introduction', examples: [{ title: 'Ten days of acorns', text: `${await source('acorns')}\n` }, { title: 'What was found', text: `${await source('snacks')}\n` }] },
     { title: tour.title, examples: sections },
     { title: 'With input', examples: [{ title: 'Guess a number', text: await readFile(join(checkout, 'examples/small/guess.sn'), 'utf8') }] },
   ]

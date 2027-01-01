@@ -22,4 +22,4 @@ main := (sys: System) {
 = Mascot
 #grid(columns: (1.3fr, 1fr), gutter: 12mm, align: horizon,
   animal("pair", width: 100%),
-  [#caption("Eastern chipmunk", "Tamias striatus", "Two thirds of natural size.", fill: accent)])
+  [#caption("Eastern chipmunk", "Tamias striatus", "Two thirds of natural size.")])

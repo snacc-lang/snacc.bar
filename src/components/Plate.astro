@@ -7,7 +7,7 @@ interface Props { light: ImageMetadata; dark: ImageMetadata; alt: string; widths
 const { light, dark, alt, widths, sizes, class: name, loading = 'eager' } = Astro.props
 
 async function sources(src: ImageMetadata) {
-  const smaller = await Promise.all(widths.filter(width => width < src.width).map(async width => `${(await getImage({ src, width, format: 'webp', quality: 82 })).src} ${width}w`))
+  const smaller = await Promise.all(widths.filter(width => width < src.width).map(async width => `${(await getImage({ src, width, format: 'webp', quality: 62 })).src} ${width}w`))
   return [...smaller, `${src.src} ${src.width}w`].join(', ')
 }
 const [day, night] = await Promise.all([sources(light), sources(dark)])

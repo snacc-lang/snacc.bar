@@ -1,5 +1,8 @@
 ---
 import '../styles/play.css'
+import night from '../../made/scene/single-dark.webp'
+import day from '../../made/scene/single.webp'
+import Plate from '../components/Plate.astro'
 import Page from '../layouts/Page.astro'
 import { shelves } from '../play/examples'
 import { LIMITS } from '../play/limits'
@@ -9,13 +12,10 @@ const all = await shelves()
 /** The number of an example is its place among all. */
 const starts = all.map((_, i) => all.slice(0, i).reduce((sum, { examples }) => sum + examples.length, 0))
 ---
-<Page page={{ path: '/play/', ...words.page.play }}>
+<Page page={{ path: '/play/', ...words.page.play }} kind="app">
 <div class="play" data-state="loading">
-  <header>
-    <h1>Playground</h1>
-    <p>Programs run in your browser. Nothing is sent anywhere.</p>
-  </header>
-  <section aria-label="Program">
+  <h1 class="unseen">Playground</h1>
+  <section class="program" aria-label="Program">
     <div class="bar">
       <select id="choice" aria-label="Program to show" autocomplete="off">
         <option value="mine" data-own hidden>Your program</option>
@@ -25,25 +25,29 @@ const starts = all.map((_, i) => all.slice(0, i).reduce((sum, { examples }) => s
         ))}
       </select>
       <p id="note" role="status"></p>
-      <button type="button" id="format" aria-label="Format" title="Format"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h6"/></svg></button>
-      <button type="button" id="share" aria-label="Copy a link to this program" title="Copy a link to this program"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a2.7 2.7 0 0 0 3.8 0l2.3-2.3a2.7 2.7 0 0 0-3.8-3.8l-.9.9M9.2 6.8a2.7 2.7 0 0 0-3.8 0L3.1 9.1a2.7 2.7 0 0 0 3.8 3.8l.9-.9"/></svg></button>
-      <button type="button" id="run" aria-label="Run" title="Run, Ctrl+Enter" aria-keyshortcuts="Control+Enter Meta+Enter"><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l8.5-5.5z"/></svg><svg class="halt" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button>
+      <button type="button" id="format" aria-label="Format" data-tip="Format"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h6"/></svg></button>
+      <button type="button" id="share" aria-label="Copy a link to this program" data-tip="Copy a link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 9.2a2.7 2.7 0 0 0 3.8 0l2.3-2.3a2.7 2.7 0 0 0-3.8-3.8l-.9.9M9.2 6.8a2.7 2.7 0 0 0-3.8 0L3.1 9.1a2.7 2.7 0 0 0 3.8 3.8l.9-.9"/></svg></button>
+      <button type="button" id="run" aria-label="Run" data-tip="Ctrl + Enter" aria-keyshortcuts="Control+Enter Meta+Enter">
+        <span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l8.5-5.5z"/></svg>Run</span>
+        <span class="halt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg>Stop</span>
+      </button>
     </div>
     <div id="editor"></div>
     <p id="keys" class="unseen">Tab indents. Press Escape and then Tab to leave the editor.</p>
   </section>
-  <section aria-labelledby="printed">
+  <section class="result printed" aria-labelledby="printed">
     <div class="bar">
       <h2 id="printed">Output</h2>
       <p id="state"></p>
-      <progress max="1" aria-label="Loading the compiler"></progress>
+      <progress class="unseen" max="1" aria-label="Loading the compiler"></progress>
     </div>
     <div class="paper">
       <pre id="output" tabindex="0" aria-labelledby="printed"></pre>
+      <div class="print" aria-hidden="true">{['all', 'there'].map(part => <Plate class={part} light={day} dark={night} alt="" widths={[480, 800]} sizes="(max-width: 60rem) 60vw, 26rem" />)}</div>
       <form id="typing" hidden>
-        <input id="line" aria-label="Input for the program" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength={LIMITS.line / 4}>
-        <button aria-label="Send" title="Send, Enter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 3v5.5h-10M6.5 5.5l-3 3 3 3"/></svg></button>
-        <button type="button" id="over" aria-label="End of input" title="End of input"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h7M7 5l3 3-3 3M13 3v10"/></svg></button>
+        <input id="line" aria-label="Input for the program" placeholder="Type a line for the program" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength={LIMITS.line / 4}>
+        <button aria-label="Send" data-tip="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 3v5.5h-10M6.5 5.5l-3 3 3 3"/></svg></button>
+        <button type="button" id="over" aria-label="End of input" data-tip="End of input"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h7M7 5l3 3-3 3M13 3v10"/></svg></button>
       </form>
     </div>
     <p id="heard" class="unseen" role="status"></p>

@@ -2,12 +2,14 @@
 # Makes everything in `made` from the prints in `cut/prints`, and the icons in `public`.
 set -eu
 cd "$(dirname "$0")"
+# Only the fonts that are kept here, so that it looks the same everywhere.
+export TYPST_FONT_PATHS="$PWD/fonts" TYPST_IGNORE_SYSTEM_FONTS=true
 made=../made
-mkdir -p $made/midnight $made/mono $made/social $made/print $made/desk $made/pages
+mkdir -p $made/colour $made/mono $made/social $made/print $made/desk $made/pages
 
 # One line for each picture: palette, piece, pixels for an inch, file.
 list() {
-    for palette in midnight mono; do
+    for palette in colour mono; do
         for piece in word logo small pair single portrait; do
             for kind in "" -dark; do
                 echo $palette $piece$kind 72 $palette/$piece$kind.svg
@@ -19,20 +21,27 @@ list() {
         echo $palette stickers 72 print/stickers-$palette.pdf
     done
     for kind in "" -dark; do
-        for piece in avatar square; do echo midnight $piece$kind 288 social/$piece$kind.png; done
-        for piece in card banner; do echo midnight $piece$kind 144 social/$piece$kind.png; done
-        echo midnight desk$kind 144 desk/desk$kind.png
-        echo midnight phone$kind 144 desk/phone$kind.png
+        for piece in avatar square; do echo colour $piece$kind 288 social/$piece$kind.png; done
+        for piece in card banner; do echo colour $piece$kind 144 social/$piece$kind.png; done
+        echo colour desk$kind 144 desk/desk$kind.png
+        echo colour phone$kind 144 desk/phone$kind.png
     done
-    echo midnight maskable 288 social/maskable.png
+    echo colour maskable 288 social/maskable.png
+    for kind in "" -dark; do echo colour letter$kind 72 colour/letter$kind.svg; done
 }
-list | xargs -P 4 -L 1 sh -c 'typst compile --root .. --input palette=$0 --input piece=$1 --ppi $2 pieces.typ ../made/$3'
+list | xargs -P "$(nproc)" -L 1 sh -c 'typst compile --root .. --input palette=$0 --input piece=$1 --ppi $2 pieces.typ ../made/$3'
 
 # The papers, and their pages as pictures for the page of the brand.
-for piece in guide templates/talk templates/report; do
-    typst compile --root .. $piece.typ $made/${piece##*/}.pdf
-    typst compile --root .. --ppi 110 $piece.typ "$made/pages/${piece##*/}-{p}.png"
-done
-typst compile --root .. --ppi 200 --input piece=stickers pieces.typ "$made/pages/stickers-{p}.png"
+papers() {
+    for piece in guide templates/talk templates/report; do
+        echo 110 $piece.typ $made/${piece##*/}.pdf
+        echo 110 $piece.typ "$made/pages/${piece##*/}-{p}.png"
+    done
+    echo 200 pieces.typ "$made/pages/stickers-{p}.png"
+}
+papers | xargs -P "$(nproc)" -L 1 sh -c 'typst compile --root .. --input piece=stickers --ppi $0 $1 "$2"'
 
-node icons.ts
+# These read the palette from the root, as the site does.
+cd ..
+node brand/icons.ts
+node brand/scene.ts

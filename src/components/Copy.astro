@@ -1,0 +1,15 @@
+---
+// Puts the code of its figure on the clipboard.
+---
+<button type="button" class="copy" data-tip="Copy" aria-label="Copy"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="sheet" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="tick" d="M3 8.5l3.5 3.5L13 4.5"/></svg></button>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.plate .copy')) {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.plate')?.querySelector('pre')?.textContent
+      if (!code) throw new Error('there is no code to copy')
+      await navigator.clipboard.writeText(code)
+      button.dataset['tip'] = 'Copied'
+      button.addEventListener('pointerleave', () => { button.dataset['tip'] = 'Copy' }, { once: true })
+    })
+  }
+</script>

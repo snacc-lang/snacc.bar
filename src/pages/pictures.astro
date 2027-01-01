@@ -1,9 +1,10 @@
 ---
+import '../styles/brand-page.css'
 import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
 import chipmunk from '../assets/brand/chipmunk.txt?raw'
 import Page from '../layouts/Page.astro'
-import { accent, glow, ink, paper } from '../site/palette'
+import { accent, field, glow, ink, paper } from '../site/palette'
 import { words } from '../site/words'
 
 const drawn = import.meta.glob<{ default: ImageMetadata }>('/made/**/*.png', { eager: true })
@@ -15,91 +16,95 @@ function picture(name: string): ImageMetadata {
 }
 
 const colours = [
-  { class: 'on-ink', colour: ink, use: 'Text on light, dark background' },
-  { class: 'on-paper', colour: paper, use: 'Light background, text on dark' },
-  { class: 'on-accent', colour: accent, use: 'Links and captions, on light' },
-  { class: 'on-glow', colour: glow, use: 'Links and captions, on dark' },
+  { role: 'field', colour: field, use: 'The ground of the brand, and of what a program prints' },
+  { role: 'ink', colour: ink, use: 'Text, prints, and the ground of code' },
+  { role: 'paper', colour: paper, use: 'Pages to read' },
+  { role: 'accent', colour: accent, use: 'Links, on light' },
+  { role: 'glow', colour: glow, use: 'Links, on dark' },
 ]
-const palettes = [{ name: 'midnight', title: 'Midnight', note: 'Default palette' }, { name: 'mono', title: 'Mono', note: 'One-colour use' }]
 const pieces = [
-  { file: 'logo', name: 'Logo' }, { file: 'small', name: 'Logo, small', alt: 'Small logo' }, { file: 'word', name: 'Wordmark' },
-  { file: 'pair', name: 'Pair' }, { file: 'single', name: 'Single' }, { file: 'portrait', name: 'Portrait' },
+  { file: 'logo', name: 'Logo', use: 'The default, from 240 pixels wide' }, { file: 'small', name: 'Small logo', use: 'From 100 pixels wide' }, { file: 'word', name: 'Wordmark', use: 'Below that, and in a line of text' },
+  { file: 'pair', name: 'Pair', use: 'The animals on their own' }, { file: 'single', name: 'Single', use: 'For a narrow place' }, { file: 'portrait', name: 'Portrait', use: 'Icons and avatars, from 48 pixels' },
 ]
-const media: { name: string; file: string; shows?: string; others: Record<string, string> }[] = [
-  { name: 'Link preview', file: 'social/card.png', others: { Dark: 'social/card-dark.png' } },
-  { name: 'Banner', file: 'social/banner.png', others: { Dark: 'social/banner-dark.png' } },
-  { name: 'Wallpaper', file: 'desk/desk-dark.png', others: { Light: 'desk/desk.png', Phone: 'desk/phone.png', 'Phone, dark': 'desk/phone-dark.png' } },
-  { name: 'Guide', file: 'guide.pdf', shows: 'pages/guide-3', others: {} },
-  { name: 'Slides', file: 'talk.pdf', shows: 'pages/talk-1', others: {} },
-  { name: 'Report', file: 'report.pdf', shows: 'pages/report-1', others: {} },
+const kinds = [{ id: 'light', set: 'colour', end: '' }, { id: 'dark', set: 'colour', end: '-dark' }, { id: 'black', set: 'mono', end: '' }, { id: 'white', set: 'mono', end: '-dark' }]
+type Thing = { name: string; about: string; shows: string; files: Record<string, string> }
+const things: Thing[] = [
+  { name: 'Link preview', about: '1280 by 640 pixels', shows: 'social/card', files: { Light: 'social/card.png', Dark: 'social/card-dark.png' } },
+  { name: 'Banner', about: '1500 by 500 pixels, for a profile', shows: 'social/banner', files: { Light: 'social/banner.png', Dark: 'social/banner-dark.png' } },
+  { name: 'Wallpaper', about: '4K, and for a phone', shows: 'desk/desk-dark', files: { Dark: 'desk/desk-dark.png', Light: 'desk/desk.png', 'Phone, dark': 'desk/phone-dark.png', 'Phone, light': 'desk/phone.png' } },
+  { name: 'Slides', about: 'A template in Typst', shows: 'pages/talk-1', files: { PDF: 'talk.pdf' } },
+  { name: 'Stickers', about: 'With 3 mm to cut off', shows: 'pages/stickers-3', files: { Colour: 'print/stickers-colour.pdf', Mono: 'print/stickers-mono.pdf' } },
+  { name: 'Guide', about: 'All of this on a few pages', shows: 'pages/guide-1', files: { PDF: 'guide.pdf' } },
 ]
-const prints: { name: string; file: string; shows: string; night?: boolean; others: Record<string, string> }[] = [
-  { name: 'Stickers', file: 'print/stickers-midnight.pdf', shows: 'pages/stickers-3', others: { Mono: 'print/stickers-mono.pdf' } },
-  { name: 'Shirt', file: 'print/midnight-dark.pdf', shows: 'midnight/logo-dark', night: true, others: { Light: 'print/midnight.pdf', Mono: 'print/mono.pdf' } },
-]
-const tile = { width: 640, sizes: '(max-width: 34rem) 100vw, 24rem' }
+const avatars = [{ name: 'Round', about: 'For sites that cut a circle', file: 'avatar' }, { name: 'Square', about: 'For all others', file: 'square' }]
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 ---
-<Page page={{ path: '/pictures/', ...words.page.pictures }}>
-<header class="title spread">
-  <div>
-    <h1>Brand assets</h1>
-    <p>Each image links to its source file.</p>
-  </div>
+<Page page={{ path: '/pictures/', ...words.page.pictures }} kind="plain">
+<header class="title">
+  <h1>Brand</h1>
+  <p>Take what you need for a talk, a post or a package. Say what you mean with it in your own words, and leave the animals as they were engraved.</p>
 </header>
+<div class="both">
+  <a class="day" href="/made/colour/logo.svg"><Image src={picture('colour/logo')} alt="Logo, on light" width={720} loading="eager" /></a>
+  <a class="night" href="/made/colour/logo-dark.svg"><Image src={picture('colour/logo-dark')} alt="Logo, on dark" width={720} loading="eager" /></a>
+</div>
 
-<section class="kit">
-  <header><h2>Colours</h2><p>From Werner's Nomenclature of Colours</p></header>
-  <div class="colours">
-    {colours.map(({ class: name, colour, use }) => <div class={name}><b>{upper(colour.name)}</b><span>{use}<br><code>{colour.hex}</code></span></div>)}
+<section class="wide" id="colours">
+  <div class="lead"><h2>Colours</h2><p>Two do most of the work and change places at night. The others stay small: white to read on, and one colour for links on each ground.</p></div>
+  <ul class="colours">
+    {colours.map(({ role, colour, use }) => <li class={role}><b>{upper(colour.name)}</b><code>{colour.hex}</code><span>{use}</span></li>)}
+  </ul>
+</section>
+
+<section class="wide" id="type">
+  <div class="lead"><h2>Type</h2><p>Morris Fuller Benton drew Century Schoolbook and Franklin Gothic for the same foundry. We use free versions of both. Code stands on {ink.name}, and what it prints on {field.name}.</p></div>
+  <div class="faces">
+    <div class="serif"><span>Aa</span><b>Century Schoolbook</b><p>TeX Gyre Schola Bold, for the name and headings</p></div>
+    <div class="sans"><span>Aa</span><b>Franklin Gothic</b><p>Libre Franklin, for everything to read</p></div>
+    <div class="mono"><span>Aa</span><b>Commit Mono</b><p>For code</p></div>
   </div>
 </section>
 
-{palettes.map(palette => (
-  <section class="kit">
-    <header><h2>{palette.title}</h2><p>{palette.note}</p></header>
-    <div class="tiles">
-      {pieces.map(({ file, name, alt = name }) => (
-        <figure>
-          <div class={`halves ${palette.name}`}>
-            {[{ end: '', on: 'light' }, { end: '-dark', on: 'dark' }].map(({ end, on }) => (
-              <a href={`/made/${palette.name}/${file}${end}.svg`}><Image src={picture(`${palette.name}/${file}${end}`)} alt={`${alt}, on ${on}`} width={420} /></a>
-            ))}
-          </div>
-          <figcaption><b>{name}</b><a href={`/made/${palette.name}/${file}.png`}>PNG</a><a href={`/made/${palette.name}/${file}-dark.png`}>PNG, dark</a></figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-))}
-
-<section class="kit">
-  <header><h2>Media and templates</h2></header>
-  <div class="tiles">
-    {media.map(({ name, file, shows = file.replace('.png', ''), others }) => (
+<section class="wide" id="pieces">
+  <div class="lead"><h2>Logo and animals</h2><p>Each one comes for light and dark grounds, in colour, and in black and white for places that have colours of their own. The name is always in small letters, and the letter n is how much room it wants on every side.</p></div>
+  <fieldset class="kinds">
+    <legend class="unseen">Version</legend>
+    {kinds.map(({ id }, i) => <label><input type="radio" name="kind" value={id} checked={i === 0}>{upper(id)}</label>)}
+  </fieldset>
+  <div class="pieces">
+    {pieces.map(({ file, name, use }) => (
       <figure>
-        <a href={`/made/${file}`}><Image src={picture(shows)} alt={name} {...tile} /></a>
-        <figcaption><b>{name}</b>{Object.entries(others).map(([label, to]) => <a href={`/made/${to}`}>{label}</a>)}</figcaption>
-      </figure>
-    ))}
-    <figure>
-      <div class="avatars">
-        <a href="/made/social/avatar.png"><Image src={picture('social/avatar')} alt="Avatar, round" width={320} /></a>
-        <a href="/made/social/square.png"><Image src={picture('social/square')} alt="Avatar, square" width={320} /></a>
-      </div>
-      <figcaption><b>Avatar</b><a href="/made/social/avatar-dark.png">Round, dark</a><a href="/made/social/square-dark.png">Square, dark</a><span>Round for sites that cut a circle, square for the others.</span></figcaption>
-    </figure>
-    {prints.map(({ name, file, shows, night, others }) => (
-      <figure>
-        <a href={`/made/${file}`} class:list={{ night }}><Image src={picture(shows)} alt={name} {...tile} /></a>
-        <figcaption><b>{name}</b>{Object.entries(others).map(([label, to]) => <a href={`/made/${to}`}>{label}</a>)}</figcaption>
+        {kinds.map(({ id, set, end }) => <div class={`tile ${id}`}><Image src={picture(`${set}/${file}${end}`)} alt={`${name}, ${id}`} width={480} /></div>)}
+        <figcaption><b>{name}</b><p>{use}</p></figcaption>
+        {kinds.map(({ id, set, end }) => <p class={`files ${id}`}>{['svg', 'png'].map(kind => <a href={`/made/${set}/${file}${end}.${kind}`} aria-label={`${name}, ${id}, ${kind.toUpperCase()}`}>{kind.toUpperCase()}</a>)}</p>)}
       </figure>
     ))}
   </div>
 </section>
 
-<section class="kit">
-  <header><h2>Terminal</h2><p>Braille, 64 columns</p></header>
+<section class="wide" id="things">
+  <div class="lead"><h2>Ready to use</h2><p>The repository of this site has the templates for slides and reports, and a command that makes a card with a title of your own.</p></div>
+  <div class="things">
+    {things.map(({ name, about, shows, files }) => (
+      <figure>
+        <a class="tile" href={`/made/${Object.values(files)[0]}`}><Image src={picture(shows)} alt={name} width={640} sizes="(max-width: 34rem) 100vw, 24rem" /></a>
+        <figcaption><b>{name}</b><p>{about}</p></figcaption>
+        <p class="files">{Object.entries(files).map(([label, to]) => <a href={`/made/${to}`}>{label}</a>)}</p>
+      </figure>
+    ))}
+  </div>
+  <div class="avatars">
+    {avatars.map(({ name, about, file }) => (
+      <figure>
+        <Image class={file} src={picture(`social/${file}`)} alt={`${name} avatar`} width={240} />
+        <figcaption><b>{name} avatar</b><p>{about}</p><p class="files"><a href={`/made/social/${file}.png`}>Light</a><a href={`/made/social/${file}-dark.png`}>Dark</a></p></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="wide" id="terminal">
+  <div class="lead"><h2>Terminal</h2><p>For a place that has only letters: 64 columns of braille.</p></div>
   <pre class="terminal" role="img" aria-label="The chipmunk, in braille">{chipmunk.trimEnd()}</pre>
 </section>
 </Page>

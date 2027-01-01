@@ -9,7 +9,7 @@ import { reference, sentence } from './reference'
 /** Letters of a description, of which most searches show fewer. */
 const LONGEST = 200
 
-type Page = { id: string; data: { title: string; description: string; module?: true; lead?: string; editUrl: string | false; tableOfContents?: false | { minHeadingLevel: number; maxHeadingLevel: number } }; body: string }
+type Page = { id: string; data: { title: string; description: string; module?: true; template?: 'splash'; lead?: string; editUrl: string | false; tableOfContents?: false | { minHeadingLevel: number; maxHeadingLevel: number } }; body: string }
 
 /** The docs and the library of a checkout of snacc as pages of the manual. */
 export function manualLoader(): Loader {
@@ -44,7 +44,7 @@ export function pages(manual: Manual): Page[] {
   if (!start) throw new Error('there are no docs')
   const modules = [...manual.modules.values()]
   return [
-    { id: start.slug, data: { title: words.page.manual.title, description: words.page.manual.about ?? '', editUrl: source(start.file), tableOfContents: false }, body: entrance(manual) },
+    { id: start.slug, data: { title: words.page.manual.title, description: words.page.manual.about ?? '', template: 'splash', lead: words.page.manual.about ?? '', editUrl: source(start.file), tableOfContents: false }, body: entrance(manual) },
     ...rest.map(guide => ({ id: guide.slug, data: { title: guide.title, description: short(guide.about || `${guide.title}.`), editUrl: source(guide.file) }, body: manual.body(guide) })),
     ...modules.map(module => {
       const [guide] = manual.of(module)

@@ -1,4 +1,4 @@
-// The way down the front page: the plate is cut in rings, the camera goes into an eye, and its pupil opens on the introduction until that fills the window.
+// The way down the front page: the plate is cut in rings, the camera goes into an eye, and its pupil, in which the introduction stands, grows until it fills the window.
 // Without this script, or for somebody who wants less motion, the introduction stands below the plate.
 // Only transforms, opacities and one canvas change from frame to frame, so that nothing large is painted again.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -7,12 +7,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         if (!found) throw new Error(`the front page has no ${name}`)
         return found
     }
-    const [dive, stage, forest, title, scene, opening, book] = [find('.dive'), find('.stage'), find('.forest'), find('h1'), find('.scene'), find('.opening'), find('.opening .spread')]
+    const [dive, stage, forest, title, scene, opening, book] = [find('.dive'), find('.stage'), find('.forest'), find('h1'), find('.scene'), find('.opening'), find('.opening .inside')]
     const root = document.documentElement
     const EYE = { x: 395 / 1564, y: 499 / 938, r: 17 / 1564 } // on the plate, its radius by the width
     const CLOSE = 13 // how much larger the eye is in the end
     const DEPTH: [HTMLElement, number][] = [[forest, 0.72], [title, 0.8], [scene, 1]]
-    const RINGS = [0.72, 0.52, 0.34, 0.18, 0.08] // how much of the space between two is filled, from the disc outwards
+    const RINGS = [0.6, 0.38, 0.2, 0.08] // how much of the space between two is filled, from the pupil outwards
     const CUT = 1700 // milliseconds
     const WAY = 1.9 // windows to scroll until the introduction fills the window
     const HELD = 0.3 // from this part of the way on the introduction stands still behind the plate
@@ -41,9 +41,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const high = innerHeight, wide = root.clientWidth, sharp = Math.min(devicePixelRatio, 1.5)
         const picture = find('.scene img'), plate = { wide: picture.offsetWidth, high: picture.offsetHeight }
         const top = Math.min(0, high - stage.offsetHeight)
-        const ground = getComputedStyle(document.body).backgroundColor
-        const [ink, paper] = [getComputedStyle(root).getPropertyValue('--ink'), getComputedStyle(root).getPropertyValue('--paper')]
-        return { sharp, wide, high, plate, top, ground, ink, paper, left: opening.getBoundingClientRect().left, length: high * WAY, begin: dive.offsetTop - top, eye: { x: EYE.x * plate.wide, y: EYE.y * plate.high + stage.offsetHeight - plate.high } }
+        const ground = getComputedStyle(stage).backgroundColor
+        const light = getComputedStyle(root).getPropertyValue('--field')
+        return { sharp, wide, high, plate, top, ground, light, length: high * WAY, begin: dive.offsetTop - top, eye: { x: EYE.x * plate.wide, y: EYE.y * plate.high + stage.offsetHeight - plate.high } }
     }
     let box = sizes(), now = -1, began: number | undefined
     const measure = () => {
@@ -66,7 +66,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const rings = (x: number, y: number, r: number, gap: number) => {
         for (const [i, thick] of RINGS.entries()) {
             pen.lineWidth = gap * thick
-            circle(x, y, r + gap * (i + 0.6 + thick / 2))
+            circle(x, y, r + gap * (i + 0.8 + thick / 2))
             pen.stroke()
         }
     }
@@ -87,7 +87,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         pen.restore()
     }
     const draw = (time: number) => {
-        const { wide, high, plate, eye, top, ink, paper } = box
+        const { wide, high, plate, eye, top, light } = box
         const near = part(now, 0, 0.92), large = Math.exp(Math.log(CLOSE) * near ** 1.25)
         for (const [layer, depth] of DEPTH) {
             const size = large ** depth, way = 1 - 1 / size
@@ -95,34 +95,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         }
         const way = 1 - 1 / large, far = Math.hypot(wide, high) / 2 * 1.25
         const [x, y] = [eye.x + (wide / 2 - eye.x) * way, eye.y + top + (high / 2 - eye.y - top) * way]
-        const pupil = part(now, 0.36, 0.56), open = part(now, 0.5, 0.97), cut = smooth(part(time - (began ?? time), 0, CUT))
+        // The pupil first grows in the eye as it was cut, and then over the window.
+        const pupil = smooth(part(now, 0.34, 0.56)), open = part(now, 0.5, 0.97), cut = smooth(part(time - (began ?? time), 0, CUT))
+        const hole = Math.max(EYE.r * plate.wide * large * 0.9 * pupil, far * open ** 1.8)
         const covers = cut < 1 || (pupil > 0 && open < 1)
-        const hole = far * open ** 1.8
         set(cover, 'visibility', covers ? 'visible' : 'hidden')
         if (covers) {
             pen.clearRect(0, 0, wide, high)
             if (cut < 1) uncut(eye.x, eye.y + dive.offsetTop - scrollY, cut)
             if (pupil) {
-                const gap = 0.022 * Math.min(wide, high), inner = gap * smooth(part(open, 0, 0.3))
-                const edge = Math.max(EYE.r * plate.wide * large * 0.9 - gap * (1 - pupil), hole + inner * (RINGS.length + 0.8))
-                pen.fillStyle = pen.strokeStyle = ink
-                circle(x, y, edge)
-                pen.fill()
-                rings(x, y, edge, gap * pupil)
-                if (open) {
-                    // These are of paper, since at night the ground is ink as well.
-                    pen.strokeStyle = paper
-                    rings(x, y, hole, inner)
-                    pen.globalCompositeOperation = 'destination-out'
-                    circle(x, y, hole)
-                    pen.fill()
-                    pen.globalCompositeOperation = 'source-over'
-                }
+                pen.strokeStyle = light
+                rings(x, y, hole, 0.018 * Math.min(wide, high) * pupil)
             }
         }
-        // The introduction is seen through the hole, and comes nearer with the plate.
+        // What stands in the pupil comes nearer with the plate, and is there once there is room for it.
         const size = open < 1 ? 1 - (1 - FAR) * (1 - open) ** 2 : 1
-        set(opening, 'clip-path', open < 1 ? `circle(${hole}px at ${x - box.left}px ${y}px)` : '')
+        set(opening, 'clip-path', open < 1 ? `circle(${hole}px at ${x}px ${y}px)` : '')
+        set(book, 'opacity', String(smooth(part(open, 0.08, 0.5))))
         // What is behind it would shine through between two parts of the page. It stays drawn, so that the way back is smooth.
         set(stage, 'opacity', open < 1 ? '1' : '0')
         set(book, 'transform', size < 1 ? `scale(${size})` : '')

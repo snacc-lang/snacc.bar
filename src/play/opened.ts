@@ -14,7 +14,7 @@ export function opened(): ExpressiveCodePlugin {
     hooks: {
       postprocessRenderedBlock: async ({ codeBlock, renderData }) => {
         if (!codeBlock.metaOptions.getBoolean(RUNS)) return
-        renderData.blockAst.children.push(h('a', { class: 'open', href: await address(codeBlock.code), title: 'Open in the playground', ariaLabel: 'Open in the playground' }))
+        renderData.blockAst.children.push(h('a', { class: 'open', href: await address(codeBlock.code), dataTip: 'Open in the playground', ariaLabel: 'Open in the playground' }))
       },
     },
   })

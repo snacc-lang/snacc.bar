@@ -31,8 +31,6 @@ jobs:
         with: { node-version: 24, cache: pnpm, cache-dependency-path: snacc.bar/pnpm-lock.yaml }
       - name: What the pictures are made with
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fontconfig fonts-texgyre fonts-lmodern >/dev/null
           cd "$RUNNER_TEMP" && mkdir -p tools
           curl -fsSL -o typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
           echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  typst.tar.xz" | sha256sum -c

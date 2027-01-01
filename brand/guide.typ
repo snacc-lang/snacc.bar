@@ -3,50 +3,25 @@
 
 #set document(title: "The snacc brand", date: none)
 #set page(width: 240mm, height: 150mm, margin: (x: 18mm, y: 16mm), fill: paper)
-#set text(font: serif, size: 10pt, fill: ink, lang: "en")
-#set par(leading: 0.7em, spacing: 1em)
-#show heading: set text(size: 21pt, weight: "bold", tracking: -0.02em)
-#show heading: set block(below: 1.1em)
-#set list(marker: text(fill: accent)[•], spacing: 0.8em)
-#show raw: set text(font: mono, size: 10pt)
+#show: written.with(10pt)
+#show heading: set text(size: 22pt)
+#show heading: set block(below: 1em)
 
-#let note(body) = text(size: 8.5pt, fill: accent, body)
-#let shade(fill, body, ..size) = block(fill: fill, width: 100%, ..size, align(center + horizon, body))
+#let note(body) = text(size: 8.5pt, fill: ink.transparentize(25%), body)
+#let on(fill, body, ..size) = block(fill: fill, width: 100%, radius: 2mm, ..size, align(center + horizon, body))
 
 // Cover
-#page(margin: 0pt)[
+#page(margin: 0pt, fill: field)[
   #edge(dx: 24mm)
   #place(left + horizon, dx: 18mm, dy: -4mm, wordmark(82pt))
-  #place(left + bottom, dx: 18mm, dy: -16mm, note[Brand guide])
+  #place(left + bottom, dx: 18mm, dy: -16mm)[Brand guide]
 ]
 
-= Concept
-#grid(columns: (1fr, 1.25fr), gutter: 14mm,
-  [
-    The style is a plate in a field guide: engraving, caption, ink on paper.
-
-    *Genuine.* Only 19th-century engravings, cut out and never redrawn.
-
-    *Plain.* Few parts, each with a job.
-
-    Where there is room for one line, it is:
-
-    #text(size: 12.5pt)[#emph(tagline)]
-  ],
-  align(center + horizon, [
-    #animal("pair", width: 100%)
-    #v(2mm)
-    #caption("Eastern chipmunk", "Tamias striatus", "Two thirds of natural size.")
-    #v(-1mm)
-    #note[Gustav Mützel, for Brehms Tierleben]
-  ]))
-
-#pagebreak()
 = Logo
-#grid(columns: (1.5fr, 1fr, 1fr), rows: (62mm, auto), column-gutter: 8mm, row-gutter: 4mm,
-  align(center + horizon, standing(78pt)),
-  align(center + horizon, standing(46pt, name: "single")),
-  align(center + horizon, stack(dir: ltr, spacing: 8mm, portrait(30mm), align(horizon, initial(10mm)))),
+#grid(columns: (1.5fr, 1fr, 1fr), column-gutter: 5mm, row-gutter: 4mm,
+  on(field, height: 62mm, standing(70pt)),
+  on(field, height: 62mm, standing(42pt, name: "single")),
+  on(ink, height: 62mm, stack(dir: ltr, spacing: 6mm, portrait(26mm), align(horizon, initial(10mm, dark: true)))),
   [*Pair.* The default. At least 60 mm or 240 px wide.],
   [*Single.* Down to 25 mm or 100 px. Below that, the wordmark alone.],
   [*Portrait.* Icons and avatars. Below 48 px, the letter.],
@@ -55,23 +30,35 @@
 Clear space: the width of the letter n on every side. The name is always lowercase, also at the start of a sentence.
 
 #pagebreak()
-= Colour and typography
-#let swatch(name, colour, on, use) = block(fill: colour, width: 100%, height: 34mm, inset: 4mm, stroke: if colour == paper { 0.5pt + ink }, text(fill: on)[
-  *#(upper(name.first()) + name.slice(1))* \ #text(font: mono, size: 9pt, colour.to-hex())
+= Colour
+#let swatch(colour, on, use) = block(fill: rgb(colour.hex), width: 100%, height: 72mm, inset: 4mm, stroke: if rgb(colour.hex) == paper { 0.5pt + ink.transparentize(75%) }, text(fill: on)[
+  *#(upper(colour.name.first()) + colour.name.slice(1))* \ #text(font: mono, size: 9.5pt, colour.hex)
   #v(1fr)
   #text(size: 8.5pt, use)
 ])
-#grid(columns: (1fr,) * 4, gutter: 5mm,
-  swatch(palette.ink.name, ink, paper, [Text, dark background]),
-  swatch(palette.paper.name, paper, ink, [Light background, print on dark]),
-  swatch(palette.accent.name, accent, paper, [Captions and links, on light]),
-  swatch(palette.glow.name, glow, ink, [Captions and links, on dark]))
-#v(4mm)
+#grid(columns: (5fr, 4fr, 2fr, 1.6fr, 1.6fr), gutter: 0pt,
+  swatch(palette.field, ink, [The ground of the brand, and of what a program prints]),
+  swatch(palette.ink, field, [Text, prints, and the ground of code]),
+  swatch(palette.paper, ink, [Pages to read]),
+  swatch(palette.accent, paper, [Links, on light]),
+  swatch(palette.glow, ink, [Links, on dark]))
+#v(1fr)
+By night the two large ones change places: the ground is #palette.ink.name, and the lines are #palette.field.name.
+#v(-1mm)
+#note[*Mono*, black and white, is for one-colour printing and for pages with their own colours.]
+
+#pagebreak()
+= Typography
 #grid(columns: (1.15fr, 1fr), gutter: 12mm,
   [
-    #text(size: 25pt, weight: "bold", tracking: -0.02em)[Century Schoolbook]
+    #v(2mm)
+    #text(font: serif, size: 24pt, weight: "bold", tracking: -0.02em)[Century Schoolbook]
+    #v(-3mm)
+    TeX Gyre Schola Bold, for the name and for headings.
+    #v(5mm)
+    #text(size: 22pt)[Franklin Gothic]
     #v(-2mm)
-    Set in TeX Gyre Schola, its free version: bold for the name and headings, regular for text, _italic_ for Latin names.
+    Libre Franklin, for everything that is read. Both were drawn by Morris Fuller Benton, for the same foundry.
   ],
   [
     ```
@@ -80,47 +67,41 @@ Clear space: the width of the letter n on every side. The name is always lowerca
         total += n * n
     }
     ```
-    Code: Latin Modern Mono, no highlighting.
+    #v(-2mm)
+    #block(fill: field, radius: 0.5em, inset: 1em, width: 100%, text(font: mono, size: 1.05em)[385])
+    Commit Mono. Code stands on #palette.ink.name, and what it prints on #palette.field.name.
   ])
-#v(1fr)
-#note[Colours from Werner's Nomenclature of Colours. One accent at a time, never on an animal.]
-#v(-1mm)
-#note[*Mono*, black and white, is for one-colour printing and for pages with their own colours.]
 
 #pagebreak()
 = Usage
-#grid(columns: (90mm, 1fr, 1fr), gutter: 6mm,
-  box(stroke: 0.5pt + ink, image("../made/social/card.png", width: 100%)),
-  shade(ink, height: 45mm, standing(38pt, dark: true)),
-  shade(black, height: 45mm, image("../made/mono/logo-dark.png", width: 38mm)),
+#grid(columns: (90mm, 1fr, 1fr), gutter: 5mm,
+  image("../made/social/card.png", width: 100%),
+  on(ink, height: 45mm, standing(38pt, dark: true)),
+  on(black, height: 45mm, image("../made/mono/logo-dark.png", width: 38mm)),
 )
-#v(2mm)
+#v(3mm)
 #grid(columns: (1fr, 1fr), gutter: 12mm,
   [
     *Do*
-    - Caption every animal: name, Latin name, one fact.
-    - Show it whole or as the portrait.
+    - Use the engravings as they are: cut out, never redrawn.
+    - Show an animal whole, or as the portrait.
     - Print in one colour: the lines on light, the highlights on dark.
   ],
   [
     *Don't*
-    - Invert an animal.
-    - Rotate, flip, colour, redraw or decorate it.
+    - Invert an animal. Its eyes turn white.
+    - Rotate, flip or decorate it.
     - Place it on a photograph.
     - Add animals from other sources than Brehms Tierleben.
   ])
-#v(1fr)
 
 #pagebreak()
 = Files
 #set text(size: 9pt)
-#show raw: set text(size: 9pt)
 #table(columns: (auto, auto, 1fr), stroke: none, inset: (x: 0mm, y: 1.35mm), column-gutter: 7mm,
-  table.hline(stroke: 0.5pt),
   table.header([*Use*], [*File*], [*Contents*]),
-  table.hline(stroke: 0.5pt),
-  [Page, readme], [`midnight/logo`, `small`, `word`], [Logos, each with a `-dark` version],
-  [Figure], [`midnight/pair`, `single`, `portrait`], [Animals, transparent background],
+  [Page, readme], [`colour/logo`, `small`, `word`], [Logos, each with a `-dark` version],
+  [Figure], [`colour/pair`, `single`, `portrait`], [Animals, transparent background],
   [One colour], [`mono/`], [The same in black and white],
   [Icons], [`public/`], [Favicon, touch icon, icons of the web manifest],
   [Website], [`src/`], [Source of snacc.bar],
@@ -131,7 +112,6 @@ Clear space: the width of the letter n on every side. The name is always lowerca
   [Shirt, sticker], [`print/`], [Vector PDF. Stickers have 3 mm bleed],
   [Wallpaper], [`desk/`], [4K and phone],
   [Terminal], [`src/assets/brand/chipmunk.txt`], [Mascot in braille],
-  table.hline(stroke: 0.5pt),
 )
 #v(1fr)
 #note[Files without a folder are in `made`, and `pnpm draw` makes them from `brand`.]

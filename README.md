@@ -1,6 +1,6 @@
 <h1 align="center">
-  <img src="made/midnight/logo.png#gh-light-mode-only" alt="snacc" width="380">
-  <img src="made/midnight/logo-dark.png#gh-dark-mode-only" alt="snacc" width="380">
+  <img src="made/colour/logo.png#gh-light-mode-only" alt="snacc" width="380">
+  <img src="made/colour/logo-dark.png#gh-dark-mode-only" alt="snacc" width="380">
 </h1>
 
 The website and the brand of [snacc](https://github.com/snacc-lang/snacc), a friendly little programming language. It's live at [snacc.bar](https://snacc.bar).
@@ -20,7 +20,7 @@ You need Node 24, pnpm, [Typst](https://typst.app), and a checkout of snacc next
 
 ```sh
 pnpm install
-pnpm draw     # all pictures, a few seconds
+pnpm draw     # all pictures, about 20 seconds
 pnpm playground   # the compiler for /play/, half a minute
 pnpm build    # the whole site, in dist
 pnpm test     # is it still true?
@@ -32,7 +32,7 @@ The build runs the programs on the front page and puts in what they print, so th
 
 Without `pnpm playground` everything else still works, and `/play/` says what it lacks. Run it again when your checkout has a newer compiler. The tests of the page want a browser, which `pnpm exec playwright-core install --only-shell chromium` gets.
 
-`draw` also wants TeX Gyre Schola and Latin Modern installed.
+The colours are in `brand/palettes.json` and nowhere else. Change them there and run `pnpm draw`: the site, the prints, the icons and the cards all follow.
 
 You don't have to publish anything: what lands on `main` and passes the tests goes online by itself, and every night the site picks up what's new in snacc's docs.
 
@@ -44,10 +44,10 @@ Need a card for a post? `./brand/title "Title" "Note" card.png`. For slides, cop
 
 - The cut-outs next to it (`pair.png`, `single.png`, `third.png`, `acorns.png`) are from SAM 2.1, which found the animals, and ViTMatte, which did the fur hair by hair.
 - The prints in `brand/cut/prints` are those cut-outs traced with potrace, once for light and once for dark grounds.
-- The layers of the front page (`src/assets/scene`) are the same scan, taken apart into the forest and the animals.
+- The layers of the front page (`brand/cut/scene`) are the same scan, taken apart into the forest and the animals. They have no colour, only light. `brand/scene.ts` prints them in the palette.
 - The braille chipmunk is `src/assets/brand/chipmunk.txt`.
 
-The favicon is the `letter` piece of `brand/pieces.typ`. If the engraving or the colours change, these have to be made again.
+If the engraving changes, these have to be made again. The favicon is the `letter` piece of `brand/pieces.typ`, and `pnpm draw` makes it.
 
 ## License
 
@@ -55,4 +55,4 @@ The code is under [the Unlicense](LICENSE).
 
 The chipmunks were engraved by Gustav Mützel (1839 to 1893) for Brehms Tierleben, and the engraving is in the public domain.
 
-The fonts are TeX Gyre Schola and Latin Modern Mono, under the [GUST Font License](brand/GUST-FONT-LICENSE.txt). The ones in `src/assets/fonts` are the same fonts, most of them converted to WOFF2.
+The fonts are TeX Gyre Schola, under the [GUST Font License](brand/fonts/TEX-GYRE-SCHOLA-LICENSE.txt), and [Libre Franklin](brand/fonts/LIBRE-FRANKLIN-LICENSE.txt) and [Commit Mono](brand/fonts/COMMIT-MONO-LICENSE.txt), under the SIL Open Font License. `src/assets/fonts` has the same ones as WOFF2, with only the letters that the site needs.

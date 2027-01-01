@@ -1,0 +1,11 @@
+---
+// Where the rest of the site is. In the head of a page they stand in a row, or on a phone behind a button.
+import { nav } from '../site/links'
+
+interface Props { path: string; menu?: string }
+const { path, menu } = Astro.props
+---
+{menu && <button type="button" class="menu" popovertarget={menu} aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12"/><path d="M2 10.5h12"/></svg></button>}
+<nav class="links" id={menu} popover={menu ? 'auto' : undefined} aria-label="Site">
+  {nav.map(({ label, to, first }) => <a href={path === '/' ? to.replace(/^\/#/, '#') : to} class:list={{ go: first }} aria-current={to !== '/' && path.startsWith(to) ? 'page' : undefined}>{label}</a>)}
+</nav>

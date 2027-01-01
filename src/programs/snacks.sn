@@ -1,0 +1,15 @@
+Snack := Acorn | Seeds(int) | Leftovers(str)
+
+describe := (snack: Snack) -> str {
+    snack is {
+        Acorn => "an acorn"
+        Seeds(n) => "{n} seeds"
+        Leftovers(from) => "leftovers from {from}"
+    }
+}
+
+main := (sys: System) {
+    for snack in [Acorn, Seeds(12), Leftovers("lunch")] {
+        sys.stdout.print("found {describe(snack)}")
+    }
+}

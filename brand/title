@@ -4,4 +4,5 @@ set -eu
 [ $# -eq 3 ] || { echo 'usage: title "Title" "Note" file.png' >&2; exit 2; }
 case $3 in /*) to=$3 ;; *) to=$PWD/$3 ;; esac
 cd "$(dirname "$0")"
+export TYPST_FONT_PATHS="$PWD/fonts" TYPST_IGNORE_SYSTEM_FONTS=true
 exec typst compile --root .. --ppi 144 --input piece=title --input title="$1" --input note="$2" pieces.typ "$to"

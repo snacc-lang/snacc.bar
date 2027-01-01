@@ -80,6 +80,27 @@ describe.runIf(existsSync(MODULE))('the playground', () => {
     expect(await page.getByRole('button', { name: 'Run' }).count()).toBe(1)
   }))
 
+  test('runs what somebody writes, without being asked', () => visit(async page => {
+    await page.waitForFunction(() => document.querySelector('#output')?.textContent?.includes('55 acorns'))
+    await write(page, acorns.replace('1..11', '1..4'))
+    await page.waitForFunction(() => document.querySelector('#output')?.textContent === 'the chipmunk has 6 acorns\n')
+    await write(page, wrong)
+    await page.waitForFunction(() => document.querySelector('#state')?.textContent === '1 error')
+    expect(await page.locator('.remark').textContent()).toContain('cannot change immutable')
+    expect(await said(page, '#heard')).toBe('')
+  }))
+
+  test('has a print where there is no output, and none where there is', () => visit(async page => {
+    const shown = () => page.locator('.print').evaluate(print => getComputedStyle(print).opacity)
+    await write(page, 'main := (sys: System) { }\n')
+    await play(page)
+    expect(await said(page, '#output')).toBe('')
+    await expect.poll(shown).toBe('1')
+    await write(page, acorns)
+    await play(page)
+    await expect.poll(shown).toBe('0')
+  }))
+
   test('shows a refusal, and where it is', () => visit(async page => {
     await write(page, wrong)
     await play(page)
@@ -164,6 +185,8 @@ describe.runIf(existsSync(MODULE))('the playground', () => {
 
   test('opens the program of a page', () => visit(async page => {
     await page.goto(`${address}/manual/tour/`)
+    const places = await page.locator('.frame:has(.open)').first().evaluate(frame => ['.open', '.copy button'].map(name => frame.querySelector(name)?.getBoundingClientRect()).map(box => [box?.top, box?.height]))
+    expect(places[0]).toEqual(places[1])
     await page.locator('a.open').nth(3).click()
     await is(page, 'ready')
     expect(await program(page)).toContain('Shape := Circle')
@@ -192,6 +215,21 @@ describe.runIf(existsSync(MODULE))('the playground', () => {
     await page.unroute('**/*.wasm')
     await page.click('#run')
     await page.waitForFunction(() => document.querySelector('#output')?.textContent?.includes('55 acorns'))
+    await context.close()
+  })
+
+  test.each([360, 768, 1024, 1440, 2560])('no page is wider than a window of %i, and no code is broken', async width => {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    for (const path of ['/', '/pictures/', '/manual/', '/manual/guide/coming/', '/manual/std/lists/']) {
+      await page.goto(address + path)
+      expect(await wide(), path).toBe(0)
+      expect(await page.locator('.expressive-code').evaluateAll(all => all.filter(({ clientWidth, parentElement }) => clientWidth > (parentElement?.clientWidth ?? 0)).length), path).toBe(0)
+      expect(await page.locator('pre:not(.signature)').evaluateAll(all => all.filter(pre => getComputedStyle(pre.querySelector('.code') ?? pre).whiteSpace !== 'pre').length), path).toBe(0)
+    }
+    await page.evaluate(() => document.body.append(Object.assign(document.createElement('div'), { style: 'width: 200vw; height: 1px' })))
+    expect(await wide()).toBeGreaterThan(0)
     await context.close()
   })
 

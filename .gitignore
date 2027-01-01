@@ -6,10 +6,10 @@ dist/
 built/
 # `brand/draw` makes these. Kept is only what is shown without drawing.
 made/*
-!made/midnight/
-made/midnight/*
-!made/midnight/logo.png
-!made/midnight/logo-dark.png
+!made/colour/
+made/colour/*
+!made/colour/logo.png
+!made/colour/logo-dark.png
 !made/social/
 made/social/*
 !made/social/card.png

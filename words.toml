@@ -1,7 +1,7 @@
 # What snacc is called and what is said of it. The pages, the pictures and the manifest take it from here.
 name = "snacc"
 line = "A friendly little programming language."
-about = "A friendly little programming language, written in itself. The compiler is one file with the library and all tools inside."
+about = "A friendly little programming language. One file holds the compiler, the library and all tools, and what it builds runs without anything installed."
 address = "https://snacc.bar"
 source = "https://github.com/snacc-lang/snacc"
 license = "https://unlicense.org"
@@ -16,15 +16,15 @@ title = "snacc, a friendly little programming language"
 
 [page.manual]
 title = "Documentation"
-about = "Everything about snacc: how to install it, a tour in short programs, a cookbook, the language and its library."
+about = "Install snacc, take the tour, and look up the language, the library and every command and error."
 
 [page.pictures]
 title = "The snacc brand"
-about = "The chipmunks of snacc, to take along: logos, colours, wallpapers, stickers and templates."
+about = "Logos, colours, type and templates of snacc, and the chipmunks to go with them."
 
 [page.play]
 title = "Playground"
-about = "Write a snacc program and run it in your browser. Nothing is sent anywhere."
+about = "Write a snacc program and run it in your browser. The whole compiler runs on the page, so nothing is sent anywhere."
 
 [page.404]
 title = "Not found"

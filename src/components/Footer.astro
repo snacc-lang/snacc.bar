@@ -1,21 +1,23 @@
 ---
 import '../styles/footer.css'
-import dark from '../assets/scene/single-dark.webp'
-import light from '../assets/scene/single.webp'
+import dark from '../../made/scene/single-dark.webp'
+import light from '../../made/scene/single.webp'
 import { footer } from '../site/links'
 import { words } from '../site/words'
 import Plate from './Plate.astro'
 ---
 <footer class="site">
-  <Plate {light} {dark} alt="" widths={[320, 640]} sizes="10rem" loading="lazy" />
-  <div>
-    <p class="name"><a href="/">{words.name}</a></p>
-    <p>{words.line.replace(/\.$/, '')}</p>
+  <Plate {light} {dark} alt="" widths={[320, 640]} sizes="13rem" loading="lazy" />
+  <div class="inside">
+    <div>
+      <p class="name"><a href="/">{words.name}</a></p>
+      <p>{words.line.replace(/\.$/, '')}</p>
+    </div>
+    {footer.map(({ title, links }) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        {links.map(({ label, to }) => <a href={to}>{label}</a>)}
+      </nav>
+    ))}
   </div>
-  {footer.map(({ title, links }) => (
-    <nav aria-label={title}>
-      <h2>{title}</h2>
-      {links.map(({ label, to }) => <a href={to}>{label}</a>)}
-    </nav>
-  ))}
 </footer>
