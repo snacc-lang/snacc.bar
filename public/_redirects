@@ -3,8 +3,8 @@
 /docs /manual/ 301
 /tour /manual/tour/ 301
 /sitemap.xml /sitemap-index.xml 301
-/install.sh https://github.com/snacc-lang/snacc/releases/download/v0.1.0-alpha.1/install.sh 302
-/install.ps1 https://github.com/snacc-lang/snacc/releases/download/v0.1.0-alpha.1/install.ps1 302
+/install.sh https://github.com/snacc-lang/snacc/releases/download/v0.1.0-alpha.2/install.sh 302
+/install.ps1 https://github.com/snacc-lang/snacc/releases/download/v0.1.0-alpha.2/install.ps1 302
 
 # Where the pages of the manual were before it was made with Starlight.
 /manual/core.html /manual/core/ 301
