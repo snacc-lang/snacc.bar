@@ -484,7 +484,9 @@
 /manual/std/stats.html /manual/std/stats/ 301
 /manual/std/strings.html /manual/std/strings/ 301
 /manual/std/tasks.html /manual/std/tasks/ 301
-/manual/std/tasks/semaphore.html /manual/std/tasks/semaphore/ 301
+/manual/std/tasks/semaphore /manual/std/tasks/ 301
+/manual/std/tasks/semaphore/ /manual/std/tasks/ 301
+/manual/std/tasks/semaphore.html /manual/std/tasks/ 301
 /manual/std/terminal.html /manual/std/terminal/ 301
 /manual/std/terminal/ask.html /manual/std/terminal/ask/ 301
 /manual/std/terminal/line.html /manual/std/terminal/line/ 301

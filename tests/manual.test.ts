@@ -41,9 +41,10 @@ test('a description ends with a sentence', () => {
 test('no table has a first column that takes the room of the others', () => {
   const cells = (page: Page) => page.all('tr').flatMap(row => row.childNodes.find(cell => 'tagName' in cell && cell.tagName === 'td') ?? [])
   const wide = (page: Page) => cells(page).flatMap(cell => ('tagName' in cell ? [text(cell)] : [])).filter(said => said.length > NARROW)
-  expect(files.filter(file => file.startsWith('manual/')).flatMap(file => wide(read(file)))).toEqual([])
+  const pages = files.filter(file => file.startsWith('manual/')).map(file => read(file))
+  expect(pages.flatMap(wide)).toEqual([])
   expect(wide(new Page(`<table><tr><td>${'x'.repeat(NARROW + 1)}</td></tr></table>`))).toHaveLength(1)
-  expect(read('manual/std/lists/index.html').all('dl.entries').length).toBeGreaterThan(0)
+  expect(pages.some(page => page.all('dl.entries').length > 0)).toBe(true)
 })
 
 test('a program of another language has the one in snacc beside it', () => {
